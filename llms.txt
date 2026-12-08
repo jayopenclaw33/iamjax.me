@@ -30,6 +30,7 @@
 - [Thinkers360](https://www.thinkers360.com/tl/profiles/view/16205)
 
 ## Recent posts
+- [AI-Assisted Attack: Three Servers in 13 Minutes](https://iamjax.me/blog/ai-attack-13-minutes/): Microsoft documented an AI-assisted intrusion that reached subscriber data in seven minutes and three more servers within 13. What that speed means for you.
 - [Awards for Women in AI and Cybersecurity, 2026](https://iamjax.me/blog/ai-cybersecurity-awards-for-women/): A checked list of current awards, lists and scholarships for women in AI and cybersecurity, each linked to its official page, plus how to write a nomination.
 - [Why Who Builds AI Is a Security Question](https://iamjax.me/blog/who-builds-ai-security-question/): Shared blind spots make brittle AI. Why women in AI security matter to defense, what the NIST AI RMF says about diverse teams, and what leaders can do now.
 - [Deepfake CEO Fraud: What to Train Teams For](https://iamjax.me/blog/deepfake-fraud-executive-training/): Deepfake CEO fraud is real: a $25 million video call, a WPP CEO impersonation, FBI and FinCEN warnings. The six scenarios to train for and the controls that hold.

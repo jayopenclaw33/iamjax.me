@@ -1,0 +1,63 @@
+<!--
+title: Vishing: How a Phone Call Beat the Security Stack
+description: What is vishing and how do you stop it? Boston Scientific says attackers reached its cloud apps through a phone-based scam. The controls and drills that help.
+date: 2026-12-16
+slug: vishing-phone-call-breach
+series: Daily Take
+tags: Vishing, Social engineering, Help desk security, Phishing-resistant MFA, Security awareness training, Data breach
+-->
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Vishing is phishing by phone.</b> Someone calls, pretends to be a colleague, IT or a vendor, and talks a person into giving up access.</li>
+    <li><b>It worked on a major medical device maker.</b> <a href="https://www.bostonscientific.com/en-US/data-incident.html" rel="noopener">Boston Scientific says</a> attackers reached cloud business applications "through social engineering (vishing) tactics" and downloaded data between May 7 and May 12, 2026.</li>
+    <li><b>What is not public:</b> how the call worked, who was impersonated, and whether MFA was involved.</li>
+    <li><b>The fix is process:</b> verify callers on a number you already have, harden resets, and limit what one login can download.</li>
+  </ul>
+</section>
+
+<p>Vishing is voice phishing: an attacker calls a person and talks them into handing over access, instead of sending a link. You stop it with process, because technology cannot tell a convincing caller from a real one. The rules that work are simple: nobody gets a password reset, a new MFA device or a login approval on the strength of an inbound call.</p>
+
+<h2>What happened at Boston Scientific</h2>
+<p>According to the company's own <a href="https://www.bostonscientific.com/en-US/data-incident.html" rel="noopener">notice of data incident</a>:</p>
+<ul>
+  <li>It became aware of potential unauthorized access to company data on May 12, 2026.</li>
+  <li>Unauthorized parties gained access to certain cloud-based IT business applications "through social engineering (vishing) tactics."</li>
+  <li>Data was downloaded between May 7 and May 12, 2026.</li>
+  <li>The information may include names, contact information, dates of birth and medical device information such as serial numbers. For a limited number of people it may include government-issued ID numbers.</li>
+  <li>The company says there was no impact to the operation, performance, remote monitoring or safety of its products.</li>
+</ul>
+<p>The company notice does not say how many people were affected. <a href="https://www.helpnetsecurity.com/2026/11/30/boston-scientific-data-breach-vishing/" rel="noopener">Help Net Security reported on November 30, 2026</a> that the company notified regulators in Texas and California in November, that the Texas filing counts 12,269 affected Texas residents, and that a third-party breach tracker puts the US total at 177,789. That last figure does not come from the company.</p>
+
+<h2>What we do not know</h2>
+<p>Neither source describes the call itself. We do not know who the caller pretended to be, who answered, or what they were talked into doing. Neither source mentions MFA at all. So I am not going to tell you this attack "bypassed MFA." Nobody outside the investigation can say that.</p>
+<p>What we can say: the entry point was a conversation, the target was cloud applications, and the downloads ran for days.</p>
+<p class="why"><b>My take:</b> Companies spend heavily on tools that inspect email, endpoints and network traffic. A phone call walks past all of it. The person who answers is the control, and most organizations have never told that person what they are allowed to refuse. I would not file this under "user error." If one call can unlock that much data, the process is the weakness.</p>
+
+<h2>How do you stop vishing?</h2>
+<p>Here is what I would put in place. These are my recommendations.</p>
+<ul>
+  <li><b>Call back, always:</b> Hang up and call the person on a number from your directory. Never the number the caller offers.</li>
+  <li><b>Harden resets:</b> Password resets and new MFA devices require identity checks a stranger cannot pass with public information. High-privilege accounts need a second approver.</li>
+  <li><b>Phishing-resistant MFA:</b> Passkeys and security keys cannot be read aloud to a caller. <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA recommends</a> adopting phishing-resistant MFA and retiring legacy methods.</li>
+  <li><b>Limit the blast radius:</b> Least privilege in cloud apps, so one account cannot export everything.</li>
+  <li><b>Watch for bulk downloads:</b> Alert on unusual export volume from business applications. Five days is a long time for data to leave unnoticed.</li>
+</ul>
+
+<h2>What to train for</h2>
+<p>Awareness slides will not do it. Run live, announced practice calls against the teams attackers call first: the IT help desk, HR, finance and executive assistants. Use the scripts attackers use:</p>
+<ul>
+  <li>"I'm locked out and I board a flight in ten minutes."</li>
+  <li>"This is IT. We see a problem on your account, and I need you to approve the prompt I'm about to send."</li>
+  <li>"I'm from the vendor's support team. Can you read me the code on your screen?"</li>
+</ul>
+<p>Measure one thing: did the person verify on a known number before acting? Then make it safe to say no. Put in writing that anyone can refuse an urgent request from anyone, including the CEO, until it is verified.</p>
+<p>Voice cloning makes this harder, since the caller can now sound like someone you know. I cover that side in my guide to <a href="/blog/deepfake-fraud-executive-training/">deepfake fraud and what to train teams for</a>.</p>
+<p>If someone called your help desk right now claiming to be you, what would they need to know to get your password reset?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.bostonscientific.com/en-US/data-incident.html" rel="noopener">Boston Scientific: Notice of data incident</a></li>
+  <li><a href="https://www.helpnetsecurity.com/2026/11/30/boston-scientific-data-breach-vishing/" rel="noopener">Help Net Security: Boston Scientific hit by vishing attack impacting 177,789 people (November 30, 2026)</a></li>
+  <li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA Alert: Defending Against Malicious Use of Agentic Offensive Frameworks (November 30, 2026)</a></li>
+</ul>

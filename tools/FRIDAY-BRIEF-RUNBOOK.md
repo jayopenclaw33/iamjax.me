@@ -8,8 +8,11 @@ on the condition that every fact is sourced. Accuracy beats volume, always.
 Use web search in extended mode (very recent news). Open every source you cite and
 confirm its date is inside the window.
 
-- **CISA KEV additions.** Fetch
+- **CISA KEV additions.** Fetch CISA's own GitHub copy of the catalog,
+  `https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json`
+  (the cisa.gov copy at
   `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`
+  is the same file but is often blocked from cloud runs; use it only if GitHub fails),
   and list entries whose `dateAdded` is in the window. Pick the 2 to 4 that matter most.
   Every CVE ID, vendor, product and date you publish must match this JSON exactly.
 - **2 to 3 confirmed incidents.** Use reputable outlets only: CISA, vendor advisories,

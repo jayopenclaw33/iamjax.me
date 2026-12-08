@@ -1,0 +1,40 @@
+# Releases queued posts. Posts in content/posts/ dated today or earlier (US Eastern) are
+# built and committed; future-dated posts wait. Content is reviewed in a pull request
+# before it reaches main, so this job only publishes what was already approved.
+name: Daily publish
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 5:17 AM EST / 6:17 AM EDT, every day
+    - cron: "17 16 * * *"   # midday retry; a no-op when the morning run worked
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: python3 -I tools/build.py
+      - name: Check feeds parse
+        run: python3 -I -c "import xml.dom.minidom as x; x.parse('feed.xml'); x.parse('sitemap.xml')"
+      - name: Commit and push if anything changed
+        id: commit
+        run: |
+          git add -A blog feed.xml sitemap.xml llms.txt index.html
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing new to publish."; exit 0
+          fi
+          new=$(git diff --cached --name-only --diff-filter=A -- 'blog/*/index.html' | sed -E 's#^blog/([^/]+)/index.html$#https://iamjax.me/blog/\1/#' | tr '\n' ' ')
+          git -c user.name="iamjax-publisher" -c user.email="actions@users.noreply.github.com" commit -q -m "Daily publish $(TZ=America/New_York date +%F)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"; echo "new=$new" >> "$GITHUB_OUTPUT"
+      - name: Tell Bing and other IndexNow engines
+        if: steps.commit.outputs.changed == 'true' && steps.commit.outputs.new != ''
+        run: |
+          sleep 120
+          tools/indexnow.sh https://iamjax.me/ https://iamjax.me/blog/ ${{ steps.commit.outputs.new }} || true
