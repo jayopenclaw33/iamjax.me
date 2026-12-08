@@ -6,139 +6,8 @@
   <atom:link href="https://iamjax.me/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 17 Nov 2026 12:00:00 +0000</lastBuildDate>
   <image><url>https://iamjax.me/assets/img/og-jax-scott.jpg</url><title>Security Briefs and Guides by Jax Scott</title><link>https://iamjax.me/blog/</link></image>
-  <item>
-    <title>AI-Assisted Attack: Three Servers in 13 Minutes</title>
-    <link>https://iamjax.me/blog/ai-attack-13-minutes/</link>
-    <guid isPermaLink="true">https://iamjax.me/blog/ai-attack-13-minutes/</guid>
-    <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
-    <dc:creator>Jax Scott</dc:creator>
-    <description>Microsoft documented an AI-assisted intrusion that reached subscriber data in seven minutes and three more servers within 13. What that speed means for you.</description>
-    <category>AI-assisted attacks</category><category>Agentic AI security</category><category>CyberStrikeAI</category><category>Linux security</category><category>Incident response</category><category>Detection</category>
-    <content:encoded><![CDATA[<section class="card tldr">
-  <h2>The short version</h2>
-  <ul>
-    <li><b>Minutes, with a human still involved.</b> In an intrusion <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft documented on December 1, 2026</a>, an attacker queried subscriber records about seven minutes in and had web shells on three more servers within 13.</li>
-    <li><b>The techniques were familiar.</b> Microsoft names no new vulnerability. The change is how fast failed attempts were retried and corrected.</li>
-    <li><b>Microsoft does not call it autonomous.</b> It says the evidence does not establish complete autonomy.</li>
-    <li><b>Your clock is the problem.</b> If containment needs a meeting, you are responding to an attack that already finished.</li>
-  </ul>
-</section>
-
-<p>An AI-assisted attacker can move from one compromised server to your customer data and three more machines in under a quarter of an hour. That is a documented case, published by Microsoft on December 1, 2026. Nothing in it required a new exploit. It required speed, and AI supplied the speed.</p>
-
-<h2>How fast can AI-assisted attackers move?</h2>
-<p>In the case Microsoft investigated, fast enough that a human analyst reading the first alert would still be reading it when the attacker reached the next server. The victim was an internet service provider. <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft's timeline</a>:</p>
-<ul>
-  <li><b>About 7 minutes:</b> Queried subscriber records</li>
-  <li><b>Within 13 minutes:</b> Uploaded PHP shells to three peer servers</li>
-  <li><b>Within a few hours:</b> Everything, from first recovered console contact to containment</li>
-</ul>
-<p>The operation gained command execution through a custom PHP application on a Linux server. Microsoft does not name a specific vulnerability. Compromised hosts talked to a console running CyberStrikeAI, which Microsoft describes as an AI-native platform built for authorized penetration testing. A tool built for defenders, in an attacker's hands.</p>
-
-<h2>What Microsoft did and did not say</h2>
-<p>I want to be careful here, because this story will get exaggerated.</p>
-<p>Microsoft assesses that AI capabilities assisted portions of the operation. It also says the evidence "does not establish complete autonomy or a continuous end-to-end command-and-control session." It could not tell how the work was split between the operator and the AI.</p>
-<p>Microsoft also saw seven more intrusions with similar naming and command patterns. It is explicit that those are not confirmed CyberStrikeAI operations and not confirmed as one campaign.</p>
-<p>So this is a person with a very fast assistant. When a command failed, the operation changed accounts, ports and routes and tried again, the kind of trial and error that used to cost an attacker hours.</p>
-<p class="why"><b>My take:</b> Everyone will focus on whether the AI was "autonomous." I'm more concerned about the seven minutes. Most incident response plans I have seen assume a human reads the alert, opens a ticket and escalates. That process is measured in hours. The attacker's is now measured in minutes, and the gap between those two numbers is where you lose the data.</p>
-
-<h2>What defenders should do with this</h2>
-<p>Microsoft's guidance is long. These are the parts I would act on first:</p>
-<ul>
-  <li><b>Shrink what the internet can touch.</b> Patch internet-facing applications, restrict admin interfaces to trusted networks, and block unauthorized uploads and code changes.</li>
-  <li><b>Make one server worth less.</b> Run applications under least-privileged service accounts so a single web app cannot read your databases and identity systems.</li>
-  <li><b>Lock down server-to-server paths.</b> The three peer servers fell because the first one could reach them. Limit which servers can talk to each other and where they can connect outbound.</li>
-  <li><b>Detect tempo.</b> Look for bursts of varied commands, failed techniques retried with small changes, and next steps that follow too quickly for a person typing.</li>
-  <li><b>Do not declare victory early.</b> Microsoft's line is blunt: "Deleting one shell or script does not establish recovery." Check scheduled tasks, authorized keys, new accounts and listeners before you call it clean.</li>
-</ul>
-<p>I would add one more, as my own opinion: decide now which containment actions your team can take without asking permission. Isolating a web server at 2 a.m. should be a pre-approved step, with review afterward.</p>
-
-<h2>The visibility question</h2>
-<p>AI did not create the weak PHP application or the flat network behind it. It gave the attacker the ability to exploit both before anyone looked up. Detection alone is not enough anymore if the response still waits on a human chain of approval.</p>
-<p>This is the same theme I cover in my keynote <a href="/speaker/">Agentic AI: When Your Model Becomes an Insider Threat</a>: you cannot defend what you cannot see, and you cannot see at human speed anymore.</p>
-<p>If an alert fired on one of your application servers tonight, how many minutes would pass before someone was allowed to pull it off the network?</p>
-
-<h2>Sources</h2>
-<ul>
-  <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft Security Blog: Threat actors use AI-assisted framework to target Linux systems (December 1, 2026)</a></li>
-</ul>]]></content:encoded>
-  </item>
-  <item>
-    <title>Awards for Women in AI and Cybersecurity, 2026</title>
-    <link>https://iamjax.me/blog/ai-cybersecurity-awards-for-women/</link>
-    <guid isPermaLink="true">https://iamjax.me/blog/ai-cybersecurity-awards-for-women/</guid>
-    <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
-    <dc:creator>Jax Scott</dc:creator>
-    <description>A checked list of current awards, lists and scholarships for women in AI and cybersecurity, each linked to its official page, plus how to write a nomination.</description>
-    <category>Women in AI</category><category>Women in cybersecurity</category><category>AI awards for women</category><category>Cybersecurity awards</category><category>Scholarships</category><category>Nominations</category>
-    <content:encoded><![CDATA[<section class="card tldr">
-  <h2>The short version</h2>
-  <ul>
-    <li><b>Cybersecurity:</b> SC Media's Women in IT Security, the Most Inspiring Women in Cyber Awards, and the Cybersecurity Leader category of the Women in Tech and AI Awards.</li>
-    <li><b>AI:</b> the Women in AI (WAI) Awards in North America and Asia Pacific, and the VentureBeat Women in AI Awards.</li>
-    <li><b>Scholarships:</b> WiCyS conference scholarships and ESET's Women in Cybersecurity Scholarship.</li>
-    <li><b>Most cycles below have closed for this year.</b> Bookmark the official pages and write the nomination now, while the work is fresh.</li>
-  </ul>
-</section>
-
-<p>People search for "AI awards for women" and "top women in AI" because recognition opens doors: speaking slots, board seats, budget. I would rather you nominate someone than wait to be noticed. Here is where to do it.</p>
-<p>I only included programs I could confirm on the organizer's own site or announcement. Dates appear only where that official page states them. Programs change every year, so check the official page before you write.</p>
-
-<h2>Women in cybersecurity awards</h2>
-
-<h3>SC Media Women in IT Security</h3>
-<p>Run by CyberRisk Alliance and its news brand SC Media. The 2025 edition was the program's 12th year, with honorees in four categories: Cybersecurity Veterans, Power Players, Advocates and Women to Watch, chosen by a panel of judges, according to the <a href="https://www.cyberriskalliance.com/press-release/cyberrisk-alliance-announces-honorees-for-the-2025-women-in-it-security-program" rel="noopener">2025 honorees announcement</a>. Program news lives on the <a href="https://www.scworld.com/women-in-it-security" rel="noopener">SC Media Women in IT Security page</a>.</p>
-
-<h3>Most Inspiring Women in Cyber Awards</h3>
-<p>A UK program run through IT Security Guru. Nominations for the 2026 awards opened in November 2025, and the physical ceremony took place on February 26, 2026, per the <a href="https://www.itsecurityguru.org/2025/11/25/nominations-open-for-the-most-inspiring-women-in-cyber-awards-2026/" rel="noopener">official nominations announcement</a>. Watch the same site for the next cycle.</p>
-
-<h3>Women in Tech and AI Awards: Cybersecurity Leader of the Year</h3>
-<p>WomenTech Network runs a global, virtual awards program with a Cybersecurity Leader of the Year category and a Responsible AI Leader of the Year category. Its <a href="https://www.womentech.net/women-in-tech-ai-awards" rel="noopener">official awards page</a> lists a virtual ceremony on December 3, 2026. A participation fee applies per category, so read the terms first.</p>
-
-<h2>Women in AI awards</h2>
-
-<h3>Women in AI (WAI) Awards North America</h3>
-<p>Run by Women in AI for women working in AI in Canada, the US and Mexico. Self-nominations are accepted. The <a href="https://www.womeninai.co/waiawardsna" rel="noopener">official page</a> promotes the next edition in Toronto in June 2027 and has an expression of interest form. The <a href="https://www.womeninai.co/na-awards-category" rel="noopener">category list</a> includes Trailblazer, Executive Leader, Rising Star and the AI for Good Award (Responsible AI Leader of the Year).</p>
-
-<h3>Women in AI (WAI) Awards Asia Pacific</h3>
-<p>The same organization's APAC awards have a category called AI in Cybersecurity (Risk Management) and another called AI in Defence and Intelligence. The <a href="https://www.womeninai.co/waiawards2026apac" rel="noopener">2026 APAC page</a> lists applications as closed on June 21, 2026, with the awards night on September 3, 2026, in Sydney.</p>
-
-<h3>VentureBeat Women in AI Awards</h3>
-<p>The public submits nominees and VentureBeat picks winners in AI Entrepreneur, AI Research, AI Mentorship, Responsibility and Ethics of AI, and Rising Star. The seventh annual winners were <a href="https://venturebeat.com/ai/announcing-the-winners-of-venturebeats-7th-annual-women-in-ai-awards" rel="noopener">announced at VB Transform in San Francisco</a> in June 2025. Watch VentureBeat for the next call.</p>
-
-<h2>Scholarships worth nominating for</h2>
-
-<h3>WiCyS conference scholarships</h3>
-<p>Women in CyberSecurity (WiCyS) offers scholarships to its annual conference, covering registration, meals and two nights of shared lodging, less a $75 processing fee. Per the <a href="https://www.wicys.org/events/wicys-2027/wicys-2027-scholarships/" rel="noopener">WiCyS 2027 scholarships page</a>, applications for the March 17 to 19, 2027 conference in Denver closed on September 30, 2026.</p>
-
-<h3>ESET Women in Cybersecurity Scholarship</h3>
-<p>For US citizens or permanent residents studying STEM or a cybersecurity field at an accredited college. The <a href="https://www.eset.com/us/women-in-cybersecurity-scholarship/" rel="noopener">official page</a> says the 2026 season has wrapped up; that cycle's deadline was April 8, 2026.</p>
-
-<h2>How to write a nomination judges remember</h2>
-<ul>
-  <li><b>Lead with outcomes.</b> "Cut phishing losses" beats "passionate about security." Use numbers the nominee can stand behind.</li>
-  <li><b>Show who she lifted.</b> Most of these programs ask about mentoring and community. Name the people and programs.</li>
-  <li><b>Match the category.</b> Read the criteria and answer them in order. Judges score against the rubric, not the vibe.</li>
-  <li><b>Get her permission and her facts.</b> A nomination with a wrong title or date undercuts everything else.</li>
-  <li><b>Nominate yourself if the rules allow it.</b> Several do. Waiting to be noticed is not a strategy.</li>
-</ul>
-<p class="why"><b>My take:</b> Recognition is not vanity in this field. It is how the next person finds out someone like her does this work. If you know a woman doing serious AI security work, nominate her this cycle.</p>
-
-<h2>Sources</h2>
-<ul>
-  <li><a href="https://www.cyberriskalliance.com/press-release/cyberrisk-alliance-announces-honorees-for-the-2025-women-in-it-security-program" rel="noopener">CyberRisk Alliance: 2025 Women in IT Security honorees</a></li>
-  <li><a href="https://www.scworld.com/women-in-it-security" rel="noopener">SC Media: Women in IT Security</a></li>
-  <li><a href="https://www.itsecurityguru.org/2025/11/25/nominations-open-for-the-most-inspiring-women-in-cyber-awards-2026/" rel="noopener">IT Security Guru: Most Inspiring Women in Cyber Awards 2026 nominations</a></li>
-  <li><a href="https://www.womentech.net/women-in-tech-ai-awards" rel="noopener">WomenTech Network: Women in Tech and AI Awards 2026</a></li>
-  <li><a href="https://www.womeninai.co/waiawardsna" rel="noopener">Women in AI: WAI Awards North America</a> and <a href="https://www.womeninai.co/na-awards-category" rel="noopener">categories</a></li>
-  <li><a href="https://www.womeninai.co/waiawards2026apac" rel="noopener">Women in AI: WAI Awards 2026 APAC</a></li>
-  <li><a href="https://venturebeat.com/ai/announcing-the-winners-of-venturebeats-7th-annual-women-in-ai-awards" rel="noopener">VentureBeat: 7th annual Women in AI Awards winners</a></li>
-  <li><a href="https://www.wicys.org/events/wicys-2027/wicys-2027-scholarships/" rel="noopener">WiCyS 2027 scholarships</a></li>
-  <li><a href="https://www.eset.com/us/women-in-cybersecurity-scholarship/" rel="noopener">ESET Women in Cybersecurity Scholarship</a></li>
-</ul>]]></content:encoded>
-  </item>
   <item>
     <title>Why Who Builds AI Is a Security Question</title>
     <link>https://iamjax.me/blog/who-builds-ai-security-question/</link>
@@ -251,6 +120,80 @@
   <li><a href="https://www.ic3.gov/PSA/2025/PSA250515" rel="noopener">FBI IC3 PSA I-051525: Senior US officials impersonated in malicious messaging campaign</a></li>
   <li><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI IC3 2025 Internet Crime Report</a></li>
   <li><a href="https://fincen.gov/system/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf" rel="noopener">FinCEN Alert FIN-2024-Alert004 on deepfake media fraud</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>Awards for Women in AI and Cybersecurity, 2026</title>
+    <link>https://iamjax.me/blog/ai-cybersecurity-awards-for-women/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/ai-cybersecurity-awards-for-women/</guid>
+    <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>A checked list of current awards, lists and scholarships for women in AI and cybersecurity, each linked to its official page, plus how to write a nomination.</description>
+    <category>Women in AI</category><category>Women in cybersecurity</category><category>AI awards for women</category><category>Cybersecurity awards</category><category>Scholarships</category><category>Nominations</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Cybersecurity:</b> SC Media's Women in IT Security, the Most Inspiring Women in Cyber Awards, and the Cybersecurity Leader category of the Women in Tech and AI Awards.</li>
+    <li><b>AI:</b> the Women in AI (WAI) Awards in North America and Asia Pacific, and the VentureBeat Women in AI Awards.</li>
+    <li><b>Scholarships:</b> WiCyS conference scholarships and ESET's Women in Cybersecurity Scholarship.</li>
+    <li><b>Most cycles below have closed for this year.</b> Bookmark the official pages and write the nomination now, while the work is fresh.</li>
+  </ul>
+</section>
+
+<p>People search for "AI awards for women" and "top women in AI" because recognition opens doors: speaking slots, board seats, budget. I would rather you nominate someone than wait to be noticed. Here is where to do it.</p>
+<p>I only included programs I could confirm on the organizer's own site or announcement. Dates appear only where that official page states them. Programs change every year, so check the official page before you write.</p>
+
+<h2>Women in cybersecurity awards</h2>
+
+<h3>SC Media Women in IT Security</h3>
+<p>Run by CyberRisk Alliance and its news brand SC Media. The 2025 edition was the program's 12th year, with honorees in four categories: Cybersecurity Veterans, Power Players, Advocates and Women to Watch, chosen by a panel of judges, according to the <a href="https://www.cyberriskalliance.com/press-release/cyberrisk-alliance-announces-honorees-for-the-2025-women-in-it-security-program" rel="noopener">2025 honorees announcement</a>. Program news lives on the <a href="https://www.scworld.com/women-in-it-security" rel="noopener">SC Media Women in IT Security page</a>.</p>
+
+<h3>Most Inspiring Women in Cyber Awards</h3>
+<p>A UK program run through IT Security Guru. Nominations for the 2026 awards opened in November 2025, and the physical ceremony took place on February 26, 2026, per the <a href="https://www.itsecurityguru.org/2025/11/25/nominations-open-for-the-most-inspiring-women-in-cyber-awards-2026/" rel="noopener">official nominations announcement</a>. Watch the same site for the next cycle.</p>
+
+<h3>Women in Tech and AI Awards: Cybersecurity Leader of the Year</h3>
+<p>WomenTech Network runs a global, virtual awards program with a Cybersecurity Leader of the Year category and a Responsible AI Leader of the Year category. Its <a href="https://www.womentech.net/women-in-tech-ai-awards" rel="noopener">official awards page</a> lists a virtual ceremony on December 3, 2026. A participation fee applies per category, so read the terms first.</p>
+
+<h2>Women in AI awards</h2>
+
+<h3>Women in AI (WAI) Awards North America</h3>
+<p>Run by Women in AI for women working in AI in Canada, the US and Mexico. Self-nominations are accepted. The <a href="https://www.womeninai.co/waiawardsna" rel="noopener">official page</a> promotes the next edition in Toronto in June 2027 and has an expression of interest form. The <a href="https://www.womeninai.co/na-awards-category" rel="noopener">category list</a> includes Trailblazer, Executive Leader, Rising Star and the AI for Good Award (Responsible AI Leader of the Year).</p>
+
+<h3>Women in AI (WAI) Awards Asia Pacific</h3>
+<p>The same organization's APAC awards have a category called AI in Cybersecurity (Risk Management) and another called AI in Defence and Intelligence. The <a href="https://www.womeninai.co/waiawards2026apac" rel="noopener">2026 APAC page</a> lists applications as closed on June 21, 2026, with the awards night on September 3, 2026, in Sydney.</p>
+
+<h3>VentureBeat Women in AI Awards</h3>
+<p>The public submits nominees and VentureBeat picks winners in AI Entrepreneur, AI Research, AI Mentorship, Responsibility and Ethics of AI, and Rising Star. The seventh annual winners were <a href="https://venturebeat.com/ai/announcing-the-winners-of-venturebeats-7th-annual-women-in-ai-awards" rel="noopener">announced at VB Transform in San Francisco</a> in June 2025. Watch VentureBeat for the next call.</p>
+
+<h2>Scholarships worth nominating for</h2>
+
+<h3>WiCyS conference scholarships</h3>
+<p>Women in CyberSecurity (WiCyS) offers scholarships to its annual conference, covering registration, meals and two nights of shared lodging, less a $75 processing fee. Per the <a href="https://www.wicys.org/events/wicys-2027/wicys-2027-scholarships/" rel="noopener">WiCyS 2027 scholarships page</a>, applications for the March 17 to 19, 2027 conference in Denver closed on September 30, 2026.</p>
+
+<h3>ESET Women in Cybersecurity Scholarship</h3>
+<p>For US citizens or permanent residents studying STEM or a cybersecurity field at an accredited college. The <a href="https://www.eset.com/us/women-in-cybersecurity-scholarship/" rel="noopener">official page</a> says the 2026 season has wrapped up; that cycle's deadline was April 8, 2026.</p>
+
+<h2>How to write a nomination judges remember</h2>
+<ul>
+  <li><b>Lead with outcomes.</b> "Cut phishing losses" beats "passionate about security." Use numbers the nominee can stand behind.</li>
+  <li><b>Show who she lifted.</b> Most of these programs ask about mentoring and community. Name the people and programs.</li>
+  <li><b>Match the category.</b> Read the criteria and answer them in order. Judges score against the rubric, not the vibe.</li>
+  <li><b>Get her permission and her facts.</b> A nomination with a wrong title or date undercuts everything else.</li>
+  <li><b>Nominate yourself if the rules allow it.</b> Several do. Waiting to be noticed is not a strategy.</li>
+</ul>
+<p class="why"><b>My take:</b> Recognition is not vanity in this field. It is how the next person finds out someone like her does this work. If you know a woman doing serious AI security work, nominate her this cycle.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.cyberriskalliance.com/press-release/cyberrisk-alliance-announces-honorees-for-the-2025-women-in-it-security-program" rel="noopener">CyberRisk Alliance: 2025 Women in IT Security honorees</a></li>
+  <li><a href="https://www.scworld.com/women-in-it-security" rel="noopener">SC Media: Women in IT Security</a></li>
+  <li><a href="https://www.itsecurityguru.org/2025/11/25/nominations-open-for-the-most-inspiring-women-in-cyber-awards-2026/" rel="noopener">IT Security Guru: Most Inspiring Women in Cyber Awards 2026 nominations</a></li>
+  <li><a href="https://www.womentech.net/women-in-tech-ai-awards" rel="noopener">WomenTech Network: Women in Tech and AI Awards 2026</a></li>
+  <li><a href="https://www.womeninai.co/waiawardsna" rel="noopener">Women in AI: WAI Awards North America</a> and <a href="https://www.womeninai.co/na-awards-category" rel="noopener">categories</a></li>
+  <li><a href="https://www.womeninai.co/waiawards2026apac" rel="noopener">Women in AI: WAI Awards 2026 APAC</a></li>
+  <li><a href="https://venturebeat.com/ai/announcing-the-winners-of-venturebeats-7th-annual-women-in-ai-awards" rel="noopener">VentureBeat: 7th annual Women in AI Awards winners</a></li>
+  <li><a href="https://www.wicys.org/events/wicys-2027/wicys-2027-scholarships/" rel="noopener">WiCyS 2027 scholarships</a></li>
+  <li><a href="https://www.eset.com/us/women-in-cybersecurity-scholarship/" rel="noopener">ESET Women in Cybersecurity Scholarship</a></li>
 </ul>]]></content:encoded>
   </item>
   <item>

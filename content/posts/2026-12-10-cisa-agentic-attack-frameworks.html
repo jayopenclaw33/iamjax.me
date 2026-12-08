@@ -9,7 +9,7 @@ tags: CISA, Agentic AI security, AI-powered attacks, Patch management, Phishing-
 <section class="card tldr">
   <h2>The short version</h2>
   <ul>
-    <li><b>CISA has responded to numerous incidents</b> involving agentic offensive frameworks, according to <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">its alert</a>, posted November 30, 2026 and updated December 8.</li>
+    <li><b>CISA has responded to numerous incidents</b> involving agentic offensive frameworks, according to <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">its alert</a>, last revised December 8, 2026.</li>
     <li><b>The tools do not change the techniques.</b> CISA says they do not change attacker tactics or the vulnerabilities targeted. They raise speed and scale.</li>
     <li><b>The fixes are basics:</b> less exposure, faster patching, phishing-resistant MFA, least privilege, segmentation, logging and a rehearsed response plan.</li>
     <li><b>My take:</b> the basics were always the answer. AI removed the grace period for skipping them.</li>
@@ -20,12 +20,12 @@ tags: CISA, Agentic AI security, AI-powered attacks, Patch management, Phishing-
 
 <h2>What is an agentic offensive framework?</h2>
 <p>CISA defines agentic offensive frameworks, or AOFs, as offensive frameworks driven by large language models that use AI agents to automate stages of an attack. (The alert's own term for the technology is "super intelligence." I am going to keep calling it AI.) It names five examples: ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI.</p>
-<p>Several of these started life as penetration testing tools. Microsoft documented one of them in a real intrusion on December 1, where an attacker <a href="/blog/ai-attack-13-minutes/">reached three more servers within 13 minutes</a>.</p>
+<p>Microsoft describes one of them, CyberStrikeAI, as a platform built for authorized penetration testing. In a report published December 1, it documented an intrusion where an attacker <a href="/blog/ai-attack-13-minutes/">reached three more servers within 13 minutes</a>.</p>
 <p>As of November 2026, CISA says it has observed and responded to numerous incidents involving these frameworks in the United States. The Canadian Centre for Cyber Security contributed to the alert.</p>
 
 <h2>The sentence that matters most</h2>
-<p>CISA writes that AOFs "do not change the tactics, techniques, and procedures (TTPs)" attackers use, or the vulnerabilities they target. What changes is how many organizations get targeted and how many attack paths get tried.</p>
-<p>Read that twice. The attacker is still coming through the unpatched edge device, the reused password and the over-privileged service account. There are now far more attempts, against far more organizations, and no pause between them.</p>
+<p>CISA writes that AOFs "do not change the tactics, techniques, and procedures (TTPs)" attackers use, or the vulnerabilities they target. What changes is how many organizations get targeted and how varied the attack paths are.</p>
+<p>The attacker is still coming through the unpatched edge device, the reused password and the over-privileged service account. The same attacker can now try more paths against more organizations.</p>
 <p class="why"><b>My take:</b> For years, small and mid-sized organizations survived on obscurity. Nobody had time to work through every path into a 200-person company. An agent has time. If your security plan depends on being too small or too boring to bother with, that plan expired this year.</p>
 
 <h2>What should we do about AI-powered attacks?</h2>
@@ -42,16 +42,16 @@ tags: CISA, Agentic AI security, AI-powered attacks, Patch management, Phishing-
   <li><b>List everything you expose to the internet.</b> Every login page, admin console, VPN and forgotten test server. If nobody can name an owner for one, take it offline.</li>
   <li><b>Pick who can pull the plug.</b> CISA asks you to designate people authorized to perform pre-approved, tested containment actions. Write down their names and what they may do without a meeting.</li>
   <li><b>Check where your logs go.</b> If they live only on the server that gets compromised, you will have no record of what happened.</li>
-  <li><b>Run one tabletop.</b> CISA lists the scenarios: a public-facing exploit, an identity compromise, API authorization abuse, and exposed secrets or credentials. Pick one and walk it through.</li>
+  <li><b>Run one exercise.</b> CISA lists the scenarios to rehearse: a public-facing exploit, an identity compromise, API authorization abuse, and exposed secrets or credentials. Pick one and walk it through.</li>
 </ul>
 <p>If you want an outside read on where you stand, my team at TheZaraAI runs <a href="https://thezaraai.com/assessments/" rel="noopener">security assessments</a> against exactly these fundamentals.</p>
 
 <h2>The bottom line</h2>
-<p>AI did not create most of these weaknesses. It is giving attackers the ability to exploit them at a scale that changes the equation. The good news in CISA's alert is that the defense is known. The bad news is that "we will get to it next quarter" has stopped being a safe answer.</p>
+<p>AI did not create most of these weaknesses. It is giving attackers the ability to exploit them faster and against more organizations at once. CISA's alert shows the defense is known. "We will get to it next quarter" has stopped being a safe answer.</p>
 <p>Which of the basics on that list has been on your to-do list the longest?</p>
 
 <h2>Sources</h2>
 <ul>
-  <li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA Alert: Defending Against Malicious Use of Agentic Offensive Frameworks (November 30, 2026, revised December 8, 2026)</a></li>
+  <li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA Alert: Defending Against Malicious Use of Agentic Offensive Frameworks (last revised December 8, 2026)</a></li>
   <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft Security Blog: Threat actors use AI-assisted framework to target Linux systems (December 1, 2026)</a></li>
 </ul>

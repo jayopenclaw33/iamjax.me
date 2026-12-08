@@ -7,11 +7,16 @@ before merge, and released by date. Accuracy beats volume, always.
 
 - A post is a file in `content/posts/YYYY-MM-DD-slug.html` (front matter comment, then HTML body).
 - `python3 -I tools/build.py` only builds posts whose `date` is today or earlier
-  (US Eastern time). A post dated in the future stays in the queue and is not public.
+  (US Eastern time). A post dated in the future stays in the queue: it has no page and is not linked or listed
+  anywhere on the site (its source file is still readable in the repository).
 - The GitHub Actions workflow `.github/workflows/daily-publish.yml` runs the build every
   morning and commits the generated pages. Nothing else is needed to publish a queued post.
 - To add to the queue: write posts with future dates, open a draft PR, get them reviewed, merge.
 - Keep at least 5 days of posts in the queue.
+- Never edit files under `blog/` or the block between the BRIEFS markers in `index.html` by hand:
+  the daily build rewrites them. Fix the source in `content/posts/` instead.
+- To unpublish a post, delete its source file (or move its date into the future) through a
+  reviewed pull request. The next build removes its page.
 
 ## Voice: this is Jax, not a brand
 

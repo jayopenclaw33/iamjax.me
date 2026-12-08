@@ -28,6 +28,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import sys
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
@@ -40,8 +41,8 @@ AUTHOR = "Jax Scott"
 BLOG_NAME = "Security Briefs and Guides"
 BLOG_DESC = ("The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, "
              "from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.")
-SPEAKER_UPDATED = "2026-11-17"  # bump when speaker/index.html changes
-WOMEN_UPDATED = "2026-11-17"  # bump when women-in-ai-security/index.html changes
+SPEAKER_UPDATED = "2026-12-08"  # bump when speaker/index.html changes
+WOMEN_UPDATED = "2026-12-08"  # bump when women-in-ai-security/index.html changes
 PERSON_ID = f"{SITE}/#jax"  # the Person entity defined in index.html JSON-LD
 REQUIRED = ("title", "description", "date")
 EM_DASH = "—"
@@ -115,6 +116,8 @@ def parse_post(path):
             sys.exit(f"{path.name}: missing '{k}'")
     meta["date_obj"] = dt.date.fromisoformat(meta["date"])
     meta["slug"] = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem) + "-" + meta["date"]
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", meta["slug"]):
+        sys.exit(f"{path.name}: slug must be lowercase letters, digits and hyphens")
     meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
     meta["body"] = m.group(2).strip()
     meta["url"] = f"{SITE}/blog/{meta['slug']}/"
@@ -238,7 +241,7 @@ def blog_index(posts):
 {NAV}
 <header class="article-hero wrap">
   <p class="crumbs"><a href="/">Home</a> / {BLOG_NAME}</p>
-  <p class="kicker">Briefs every Friday, plus guides</p>
+  <p class="kicker">Daily takes, guides and the Friday brief</p>
   <h1 style="max-width:16ch">Security <span class="serif grad">Briefs</span> and Guides</h1>
   <p class="lede">{BLOG_DESC}</p>
   <a class="rss" href="/feed.xml">{RSS_ICON}Subscribe via RSS</a>
@@ -333,7 +336,7 @@ def llms(posts):
         f"- [Women in AI security]({SITE}/women-in-ai-security/): Jax's work as a woman leader in AI security, "
         "her women in cyber and AI keynote, and an FAQ",
         f"- [Book Jax to speak]({SITE}/#book): speaking enquiries go to jax@thezaraai.com",
-        f"- [{BLOG_NAME}]({SITE}/blog/): weekly cybersecurity and AI security news analysis, published Fridays",
+        f"- [{BLOG_NAME}]({SITE}/blog/): short daily takes, guides and the weekly Friday Security Brief on cybersecurity and AI security",
         f"- [RSS feed]({SITE}/feed.xml)",
         "- [TheZaraAI](https://thezaraai.com): Jax's company, for consulting and implementation work",
         "",
@@ -352,7 +355,8 @@ def llms(posts):
 def update_home(posts):
     path = ROOT / "index.html"
     src = path.read_text(encoding="utf-8")
-    cards = "\n".join(brief_card(p) for p in posts[:3])  # the three newest posts of any kind or '<p class="lede">The first brief lands Friday.</p>'
+    # the three newest posts of any kind
+    cards = "\n".join(brief_card(p) for p in posts[:3]) or '<p class="lede">The first post lands soon.</p>'
     new, n = re.subn(r"(<!-- BRIEFS:START -->).*?(<!-- BRIEFS:END -->)", lambda m: f"{m.group(1)}\n{cards}\n{m.group(2)}", src, flags=re.S)
     if n != 1:
         sys.exit("index.html: BRIEFS markers not found")
@@ -362,7 +366,10 @@ def update_home(posts):
 def build_date():
     override = os.environ.get("BUILD_DATE")
     if override:
-        return dt.date.fromisoformat(override)
+        try:
+            return dt.date.fromisoformat(override)
+        except ValueError:
+            sys.exit(f"BUILD_DATE must be YYYY-MM-DD, got {override!r}")
     try:
         return dt.datetime.now(ZoneInfo("America/New_York")).date()
     except Exception:  # no time zone data on this machine: fall back to fixed US Eastern Standard Time
@@ -370,7 +377,8 @@ def build_date():
 
 
 def main():
-    every = sorted((parse_post(f) for f in POSTS_DIR.glob("*.html")), key=lambda p: p["date"], reverse=True)
+    # Newest first; the slug breaks ties so the order never depends on the file system.
+    every = sorted((parse_post(f) for f in POSTS_DIR.glob("*.html")), key=lambda p: (p["date"], p["slug"]), reverse=True)
     all_slugs = [p["slug"] for p in every]
     if len(all_slugs) != len(set(all_slugs)):
         sys.exit("duplicate post slugs")
@@ -384,6 +392,10 @@ def main():
         out = BLOG_DIR / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(post_page(p), encoding="utf-8")
+    # Remove pages for posts that are no longer due (deleted, or re-dated into the future).
+    for d in BLOG_DIR.iterdir():
+        if d.is_dir() and d.name not in slugs:
+            shutil.rmtree(d)
     (BLOG_DIR / "index.html").write_text(blog_index(posts), encoding="utf-8")
     (ROOT / "feed.xml").write_text(feed(posts), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(posts), encoding="utf-8")

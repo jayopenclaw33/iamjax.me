@@ -1,32 +1,58 @@
+# Search engines and AI assistants are welcome. /content/ and /tools/ hold build sources, not pages.
+
 User-agent: *
 Allow: /
+Disallow: /content/
+Disallow: /tools/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /content/
+Disallow: /tools/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /content/
+Disallow: /tools/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /content/
+Disallow: /tools/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /content/
+Disallow: /tools/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /content/
+Disallow: /tools/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /content/
+Disallow: /tools/
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /content/
+Disallow: /tools/
 
 User-agent: YouBot
 Allow: /
-
-Sitemap: https://iamjax.me/sitemap.xml
-
-User-agent: *
 Disallow: /content/
 Disallow: /tools/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /content/
+Disallow: /tools/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /content/
+Disallow: /tools/
+
+Sitemap: https://iamjax.me/sitemap.xml

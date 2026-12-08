@@ -9,45 +9,46 @@ tags: Post-quantum cryptography, PQC migration, NSA, NCSC, NIST, Cryptographic a
 <section class="card tldr">
   <h2>The short version</h2>
   <ul>
-    <li><b>Nothing you run was broken.</b> The <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener">UK NCSC says</a> the new research is no threat to the standardised, deployed algorithms ML-KEM and ML-DSA.</li>
-    <li><b>US agencies agree on the near term.</b> A <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" rel="noopener">joint statement</a> from the Office of the National Cyber Director, NSA and CISA says the advances "do not present an immediate and widespread threat."</li>
-    <li><b>The plan did not change. The patience did.</b> Both governments still want you migrating, on dates already published.</li>
+    <li><b>The new post-quantum standards were not broken.</b> The <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener">UK NCSC says</a> the new research is no threat to the standardised, deployed algorithms ML-KEM and ML-DSA.</li>
+    <li><b>The US statement is broader and vaguer.</b> A <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" rel="noopener">joint statement</a> from the Office of the National Cyber Director, NSA and CISA says AI companies disclosed discoveries that "impact the security of some cryptography currently in use" but "do not present an immediate and widespread threat." It names no algorithms.</li>
+    <li><b>The UK's dates stand. The US is speeding up.</b> The NCSC says its advice is unchanged. The US statement says the administration "has further accelerated" its post-quantum work.</li>
     <li><b>This quarter:</b> find out where your encryption lives and ask your vendors for their post-quantum roadmap.</li>
   </ul>
 </section>
 
-<p>You do not need to panic about post-quantum cryptography this month, and you do need to start the inventory work if you have not. That is the honest reading of what the UK and US governments said in the first days of December 2026. The encryption protecting your business today was not broken.</p>
+<p>You do not need to panic about post-quantum cryptography this month, and you do need to start the inventory work if you have not. That is my reading of what the UK and US governments said in early December 2026. The UK says the new post-quantum standards hold. The US says some cryptography in use today is affected, has not said which, and sees no immediate and widespread threat.</p>
 
 <h2>What set this off</h2>
 <p>According to the <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener">NCSC's statement of December 1, 2026</a>, Anthropic published four papers on cryptography describing discoveries made by frontier AI. One is a theoretical advance in analysing a mathematical problem that sits underneath the new post-quantum standards.</p>
 <p>Those standards are the ones <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" rel="noopener">NIST released in August 2024</a>: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). The first two are built on lattice mathematics, which is why research on lattice problems made people nervous.</p>
+<p>The US statements name neither the research nor the algorithms, so nobody outside government can say they are about the same papers.</p>
 
 <h2>What the agencies actually said</h2>
 <ul>
-  <li><b>UK NCSC, December 1:</b> The work is significant in theory. It is no threat to standardised, deployed ML-KEM and ML-DSA, and "the resources needed to turn this into a practical cryptographic attack are enormous." Also: "Our advice to organisations remains unchanged."</li>
-  <li><b>ONCD, NSA and CISA, December 2:</b> US AI companies disclosed discoveries that affect the security of some cryptography in use. The advances "do not present an immediate and widespread threat to that cryptography." Industry and government should upgrade digital infrastructure quickly.</li>
-  <li><b>NSA, as reported by CSO Online:</b> Told owners and operators of National Security Systems to "immediately accelerate" their move to post-quantum cryptography.</li>
+  <li><b>UK NCSC, December 1:</b> The work is significant in theory but no threat to standardised, deployed ML-KEM and ML-DSA, and "the resources needed to turn this into a practical cryptographic attack are enormous and far beyond the capabilities of any realistic future computer." Also: "Our advice to organisations remains unchanged."</li>
+  <li><b>ONCD, NSA and CISA, December 2:</b> American AI companies disclosed discoveries that "impact the security of some cryptography currently in use." The advances "do not present an immediate and widespread threat to that cryptography."</li>
+  <li><b>NSA, as reported by CSO Online:</b> Told owners, operators and vendors of National Security Systems to "immediately accelerate" their move to post-quantum cryptography. CSO Online also reports that NSA's advisory tells organizations to flag elliptic curves other than P-384 or P-521 during inventory, which cryptographer Filippo Valsorda reads as a sign the common 256-bit curves are affected. NSA has not confirmed that.</li>
 </ul>
-<p>One note on sourcing: I read the joint statement on CISA's site. For NSA's separate release I am relying on <a href="https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html" rel="noopener">CSO Online's December 3 report</a>, and that release is aimed at national security systems, not at every business.</p>
+<p>One note on sourcing: NSA's separate release is quoted from <a href="https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html" rel="noopener">CSO Online's December 3 report</a> and is aimed at national security systems, not every business.</p>
 
 <h2>Do I need to worry about post-quantum cryptography now?</h2>
-<p>Worry, no. Plan, yes. The dates are already public:</p>
+<p>Panic, no. Plan, yes, and watch for the detail the US has not published yet. The dates are already public:</p>
 <ul>
   <li><b>NIST</b> says it will deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035.</li>
   <li><b>The NCSC's <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">migration timeline</a></b> asks organizations to define goals and finish a full discovery exercise by 2028, complete the highest-priority migrations by 2031, and finish everything by 2035.</li>
 </ul>
-<p class="why"><b>My take:</b> The headline was "AI found a crack in post-quantum encryption." The real lesson is quieter and more useful. AI is now doing original mathematics, and the assumptions under our cryptography can shift faster than anyone planned for. The answer to that is being able to change your encryption without rebuilding your company. Most organizations cannot, because they do not know where their encryption is.</p>
+<p class="why"><b>My take:</b> The headlines made it sound like AI cracked post-quantum encryption. AI is now doing original mathematics, and the assumptions under our cryptography can shift faster than anyone planned for. The answer to that is being able to change your encryption without rebuilding your company. Most organizations cannot, because they do not know where their encryption is.</p>
 
 <h2>What a normal company should do this quarter</h2>
-<p>You are not going to swap algorithms yourself. Your vendors will, and your job is to be ready when they do. My short list, built on the NCSC's advice to develop clear visibility of your data, assets and suppliers:</p>
+<p>Your vendors will swap the algorithms. Your job is to be ready when they do. My short list, built on the NCSC's advice to develop clear visibility of your data, assets and suppliers:</p>
 <ol>
   <li><b>Build the inventory.</b> List where encryption protects something that matters: your website and VPN, email, backups, customer databases, code signing, and anything a vendor hosts for you.</li>
-  <li><b>Mark what must stay secret for years.</b> Health records, contracts, legal files and intellectual property. Data that is stolen today can be stored and decrypted later, so long-lived secrets move to the front of the line.</li>
+  <li><b>Mark what must stay secret for years.</b> Health records, contracts, legal files and intellectual property. Data stolen today can be decrypted later, so long-lived secrets go first.</li>
   <li><b>Ask your top vendors one question.</b> "What is your roadmap for ML-KEM and ML-DSA support, and what do we need to do on our side?"</li>
-  <li><b>Put it in the budget.</b> The NCSC specifically says business plans should include the investment this transition requires.</li>
-  <li><b>Stop buying dead ends.</b> For any new system, ask whether its cryptography can be updated without replacing it. That is what cryptographic agility means.</li>
+  <li><b>Put it in the budget.</b> The NCSC says business plans should include the investment this transition requires.</li>
+  <li><b>Stop buying dead ends.</b> For any new system, ask whether its cryptography can be updated without replacing it.</li>
 </ol>
-<p>You cannot protect, or upgrade, what you have not found. Boards are starting to ask about this, which I cover in <a href="/speaker/">Communicating AI Risk to Boards and the C-Suite</a>.</p>
+<p>This belongs on a board agenda, which I cover in <a href="/speaker/">Communicating AI Risk to Boards and the C-Suite</a>.</p>
 <p>If a vendor told you tomorrow that an algorithm had to be replaced within 90 days, would you know which of your systems use it?</p>
 
 <h2>Sources</h2>

@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write   # to ask GitHub Pages to rebuild after the commit
 concurrency:
   group: daily-publish
   cancel-in-progress: false
@@ -17,7 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: main
       - name: Build
         run: python3 -I tools/build.py
       - name: Check feeds parse
@@ -30,11 +33,22 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing new to publish."; exit 0
           fi
           new=$(git diff --cached --name-only --diff-filter=A -- 'blog/*/index.html' | sed -E 's#^blog/([^/]+)/index.html$#https://iamjax.me/blog/\1/#' | tr '\n' ' ')
-          git -c user.name="iamjax-publisher" -c user.email="actions@users.noreply.github.com" commit -q -m "Daily publish $(TZ=America/New_York date +%F)"
-          git push
+          git config user.name "iamjax-publisher"; git config user.email "actions@users.noreply.github.com"
+          git commit -q -m "Daily publish $(TZ=America/New_York date +%F)"
+          git pull -q --rebase origin main
+          git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"; echo "new=$new" >> "$GITHUB_OUTPUT"
+      - name: Ask GitHub Pages to rebuild
+        # A push made with the workflow token does not start a Pages build on its own.
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq .status
       - name: Tell Bing and other IndexNow engines
         if: steps.commit.outputs.changed == 'true' && steps.commit.outputs.new != ''
+        env:
+          NEW_URLS: ${{ steps.commit.outputs.new }}   # slugs are limited to a-z, 0-9 and hyphens by build.py
         run: |
           sleep 120
-          tools/indexnow.sh https://iamjax.me/ https://iamjax.me/blog/ ${{ steps.commit.outputs.new }} || true
+          # shellcheck disable=SC2086
+          tools/indexnow.sh https://iamjax.me/ https://iamjax.me/blog/ $NEW_URLS || true
