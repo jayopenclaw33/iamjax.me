@@ -6,8 +6,65 @@
   <atom:link href="https://iamjax.me/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 17 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
   <image><url>https://iamjax.me/assets/img/og-jax-scott.jpg</url><title>Security Briefs and Guides by Jax Scott</title><link>https://iamjax.me/blog/</link></image>
+  <item>
+    <title>AI-Assisted Attack: Three Servers in 13 Minutes</title>
+    <link>https://iamjax.me/blog/ai-attack-13-minutes/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/ai-attack-13-minutes/</guid>
+    <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>Microsoft documented an AI-assisted intrusion that reached subscriber data in about seven minutes and three more servers within 13. What that speed means.</description>
+    <category>AI-assisted attacks</category><category>Agentic AI security</category><category>CyberStrikeAI</category><category>Linux security</category><category>Incident response</category><category>Detection</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Minutes, with a human still involved.</b> In an intrusion <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft documented on December 1, 2026</a>, an attacker queried subscriber records about seven minutes after the first recovered command and had web shells on three more servers within 13.</li>
+    <li><b>The techniques were familiar.</b> Microsoft names no new vulnerability. The change is how fast failed attempts were retried and corrected.</li>
+    <li><b>Microsoft does not call it autonomous.</b> It says the evidence does not establish complete autonomy.</li>
+    <li><b>Your clock is the problem.</b> If containment needs a meeting, you are responding to an attack that already finished.</li>
+  </ul>
+</section>
+
+<p>An AI-assisted attacker can move from one compromised server to your customer data and three more machines in under a quarter of an hour. That is a documented case, published by Microsoft on December 1, 2026. The attacker used no new exploit and still moved that fast, with AI handling the retries.</p>
+
+<h2>How fast can AI-assisted attackers move?</h2>
+<p>In the case Microsoft investigated, fast enough that a human analyst reading the first alert would still be reading it when the attacker reached the next server. The victim was an internet service provider. <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft's timeline</a>:</p>
+<ul>
+  <li><b>About 7 minutes:</b> Queried subscriber records</li>
+  <li><b>Within 13 minutes:</b> Uploaded PHP shells to three peer servers</li>
+  <li><b>Within a few hours:</b> Everything, from first recovered console contact to containment</li>
+</ul>
+<p>The operation gained command execution through a custom PHP application on a Linux server. Microsoft does not name a specific vulnerability. Compromised hosts talked to a console running CyberStrikeAI, which Microsoft describes as an AI-native platform built for authorized penetration testing. A tool built for defenders, in an attacker's hands.</p>
+
+<h2>What Microsoft did and did not say</h2>
+<p>I want to be careful here, because this story will get exaggerated.</p>
+<p>Microsoft assesses that AI capabilities assisted portions of the operation. It also says the evidence "does not establish complete autonomy or a continuous end-to-end command-and-control session." It could not tell how the work was split between the operator and the AI.</p>
+<p>Microsoft also saw seven more intrusions with similar naming and command patterns. It is explicit that those are not confirmed CyberStrikeAI operations and not confirmed as one campaign.</p>
+<p>So this is a person with a very fast assistant. When a command failed, the operation changed accounts, ports and routes and tried again, the kind of trial and error that used to cost an attacker hours.</p>
+<p class="why"><b>My take:</b> The debate will be about whether the AI was "autonomous." The number I care about is the seven minutes. Most incident response plans I have seen assume a human reads the alert, opens a ticket and escalates. That process is measured in hours. The attacker's is now measured in minutes, and the gap between those two numbers is where you lose the data.</p>
+
+<h2>What defenders should do with this</h2>
+<p>Microsoft's guidance is long. These are the parts I would act on first:</p>
+<ul>
+  <li><b>Shrink what the internet can touch.</b> Patch internet-facing applications, restrict admin interfaces to trusted networks, and block unauthorized uploads and code changes.</li>
+  <li><b>Make one server worth less.</b> Run applications under least-privileged service accounts so a single web app cannot read your databases and identity systems.</li>
+  <li><b>Lock down server-to-server paths.</b> The three peer servers were reached from the first one. Limit which servers can talk to each other and where they can connect outbound.</li>
+  <li><b>Detect tempo.</b> Look for bursts of varied commands, failed techniques retried with small changes, and next steps that follow too quickly for a person typing.</li>
+  <li><b>Do not declare victory early.</b> Microsoft's line is blunt: "Deleting one shell or script does not establish recovery." Check scheduled tasks, authorized keys, new accounts and listeners before you call it clean.</li>
+</ul>
+<p>I would add one more, as my own opinion: decide now which containment actions your team can take without asking permission. Isolating a web server at 2 a.m. should be a pre-approved step, with review afterward.</p>
+
+<h2>The visibility question</h2>
+<p>The weak PHP application and the open paths between servers were there before any AI showed up. AI let the attacker use both before anyone looked up. Detection alone is not enough anymore if the response still waits on a human chain of approval.</p>
+<p>This is the same theme I cover in my keynote <a href="/speaker/">Agentic AI: When Your Model Becomes an Insider Threat</a>: you cannot defend what you cannot see, and you cannot see at human speed anymore.</p>
+<p>If an alert fired on one of your application servers tonight, how many minutes would pass before someone was allowed to pull it off the network?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft Security Blog: Threat actors use AI-assisted framework to target Linux systems (December 1, 2026)</a></li>
+</ul>]]></content:encoded>
+  </item>
   <item>
     <title>Why Who Builds AI Is a Security Question</title>
     <link>https://iamjax.me/blog/who-builds-ai-security-question/</link>

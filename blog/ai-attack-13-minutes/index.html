@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-Assisted Attack: Three Servers in 13 Minutes | Jax Scott</title>
+<meta name="description" content="Microsoft documented an AI-assisted intrusion that reached subscriber data in about seven minutes and three more servers within 13. What that speed means.">
+<link rel="canonical" href="https://iamjax.me/blog/ai-attack-13-minutes/">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="AI-Assisted Attack: Three Servers in 13 Minutes | Jax Scott">
+<meta property="og:description" content="Microsoft documented an AI-assisted intrusion that reached subscriber data in about seven minutes and three more servers within 13. What that speed means.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iamjax.me/blog/ai-attack-13-minutes/">
+<meta property="og:image" content="https://iamjax.me/assets/img/og-jax-scott.jpg">
+<meta property="og:image:alt" content="Jax Scott, AI security keynote speaker">
+<meta property="og:site_name" content="Jax Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@the_Zaraai">
+<link rel="alternate" type="application/rss+xml" title="Security Briefs and Guides by Jax Scott" href="https://iamjax.me/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8b96a'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='url(%23g)'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-12-08"><meta name="author" content="Jax Scott"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI-Assisted Attack: Three Servers in 13 Minutes", "description": "Microsoft documented an AI-assisted intrusion that reached subscriber data in about seven minutes and three more servers within 13. What that speed means.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://iamjax.me/blog/ai-attack-13-minutes/", "url": "https://iamjax.me/blog/ai-attack-13-minutes/", "image": "https://iamjax.me/assets/img/og-jax-scott.jpg", "keywords": "AI-assisted attacks, Agentic AI security, CyberStrikeAI, Linux security, Incident response, Detection", "about": [{"@type": "Thing", "name": "AI-assisted attacks"}, {"@type": "Thing", "name": "Agentic AI security"}, {"@type": "Thing", "name": "CyberStrikeAI"}, {"@type": "Thing", "name": "Linux security"}, {"@type": "Thing", "name": "Incident response"}, {"@type": "Thing", "name": "Detection"}], "inLanguage": "en-US", "isPartOf": {"@type": "Blog", "name": "Security Briefs and Guides", "url": "https://iamjax.me/blog/"}, "author": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/", "jobTitle": "AI Security Keynote Speaker and Founder of TheZaraAI", "worksFor": {"@type": "Organization", "name": "TheZaraAI", "url": "https://thezaraai.com"}}, "publisher": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamjax.me/"}, {"@type": "ListItem", "position": 2, "name": "Security Briefs and Guides", "item": "https://iamjax.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "AI-Assisted Attack: Three Servers in 13 Minutes", "item": "https://iamjax.me/blog/ai-attack-13-minutes/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="mesh" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><span class="dot"></span>Jax Scott</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#talks">Talks</a></li>
+    <li><a href="/speaker/">Speaker Kit</a></li>
+    <li><a href="/blog/">Security Brief</a></li>
+    <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="/#book">Book Jax</a>
+</nav>
+<header class="article-hero wrap" style="max-width:760px">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Security Briefs and Guides</a></p>
+  <p class="kicker">Daily Take &middot; <time datetime="2026-12-08">December 8, 2026</time></p>
+  <h1>AI-Assisted Attack: Three Servers in 13 Minutes</h1>
+  <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
+    <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
+</header>
+<main id="main" class="article">
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Minutes, with a human still involved.</b> In an intrusion <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft documented on December 1, 2026</a>, an attacker queried subscriber records about seven minutes after the first recovered command and had web shells on three more servers within 13.</li>
+    <li><b>The techniques were familiar.</b> Microsoft names no new vulnerability. The change is how fast failed attempts were retried and corrected.</li>
+    <li><b>Microsoft does not call it autonomous.</b> It says the evidence does not establish complete autonomy.</li>
+    <li><b>Your clock is the problem.</b> If containment needs a meeting, you are responding to an attack that already finished.</li>
+  </ul>
+</section>
+
+<p>An AI-assisted attacker can move from one compromised server to your customer data and three more machines in under a quarter of an hour. That is a documented case, published by Microsoft on December 1, 2026. The attacker used no new exploit and still moved that fast, with AI handling the retries.</p>
+
+<h2>How fast can AI-assisted attackers move?</h2>
+<p>In the case Microsoft investigated, fast enough that a human analyst reading the first alert would still be reading it when the attacker reached the next server. The victim was an internet service provider. <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft's timeline</a>:</p>
+<ul>
+  <li><b>About 7 minutes:</b> Queried subscriber records</li>
+  <li><b>Within 13 minutes:</b> Uploaded PHP shells to three peer servers</li>
+  <li><b>Within a few hours:</b> Everything, from first recovered console contact to containment</li>
+</ul>
+<p>The operation gained command execution through a custom PHP application on a Linux server. Microsoft does not name a specific vulnerability. Compromised hosts talked to a console running CyberStrikeAI, which Microsoft describes as an AI-native platform built for authorized penetration testing. A tool built for defenders, in an attacker's hands.</p>
+
+<h2>What Microsoft did and did not say</h2>
+<p>I want to be careful here, because this story will get exaggerated.</p>
+<p>Microsoft assesses that AI capabilities assisted portions of the operation. It also says the evidence "does not establish complete autonomy or a continuous end-to-end command-and-control session." It could not tell how the work was split between the operator and the AI.</p>
+<p>Microsoft also saw seven more intrusions with similar naming and command patterns. It is explicit that those are not confirmed CyberStrikeAI operations and not confirmed as one campaign.</p>
+<p>So this is a person with a very fast assistant. When a command failed, the operation changed accounts, ports and routes and tried again, the kind of trial and error that used to cost an attacker hours.</p>
+<p class="why"><b>My take:</b> The debate will be about whether the AI was "autonomous." The number I care about is the seven minutes. Most incident response plans I have seen assume a human reads the alert, opens a ticket and escalates. That process is measured in hours. The attacker's is now measured in minutes, and the gap between those two numbers is where you lose the data.</p>
+
+<h2>What defenders should do with this</h2>
+<p>Microsoft's guidance is long. These are the parts I would act on first:</p>
+<ul>
+  <li><b>Shrink what the internet can touch.</b> Patch internet-facing applications, restrict admin interfaces to trusted networks, and block unauthorized uploads and code changes.</li>
+  <li><b>Make one server worth less.</b> Run applications under least-privileged service accounts so a single web app cannot read your databases and identity systems.</li>
+  <li><b>Lock down server-to-server paths.</b> The three peer servers were reached from the first one. Limit which servers can talk to each other and where they can connect outbound.</li>
+  <li><b>Detect tempo.</b> Look for bursts of varied commands, failed techniques retried with small changes, and next steps that follow too quickly for a person typing.</li>
+  <li><b>Do not declare victory early.</b> Microsoft's line is blunt: "Deleting one shell or script does not establish recovery." Check scheduled tasks, authorized keys, new accounts and listeners before you call it clean.</li>
+</ul>
+<p>I would add one more, as my own opinion: decide now which containment actions your team can take without asking permission. Isolating a web server at 2 a.m. should be a pre-approved step, with review afterward.</p>
+
+<h2>The visibility question</h2>
+<p>The weak PHP application and the open paths between servers were there before any AI showed up. AI let the attacker use both before anyone looked up. Detection alone is not enough anymore if the response still waits on a human chain of approval.</p>
+<p>This is the same theme I cover in my keynote <a href="/speaker/">Agentic AI: When Your Model Becomes an Insider Threat</a>: you cannot defend what you cannot see, and you cannot see at human speed anymore.</p>
+<p>If an alert fired on one of your application servers tonight, how many minutes would pass before someone was allowed to pull it off the network?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft Security Blog: Threat actors use AI-assisted framework to target Linux systems (December 1, 2026)</a></li>
+</ul>
+<ul class="tags"><li>AI-assisted attacks</li><li>Agentic AI security</li><li>CyberStrikeAI</li><li>Linux security</li><li>Incident response</li><li>Detection</li></ul>
+<div class="card cta-box">
+  <p class="kicker">Need this in front of your team?</p>
+  <p style="font-size:1.15rem;color:var(--ink)">I brief boards, security teams and conference stages on exactly this kind of threat. For hands-on help securing your AI, my team at TheZaraAI does the work.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="/#book">Book Jax to speak</a><a class="btn btn-ghost" href="https://thezaraai.com" rel="noopener">Visit TheZaraAI &#8599;</a></div>
+</div>
+<p style="margin-top:2rem"><a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7v-2zm0-7a16 16 0 0 1 16 16h-2A14 14 0 0 0 4 6V4zm2 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Subscribe to the Security Briefs and Guides RSS feed</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h4>Jax Scott</h4><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h4>Work</h4><ul>
+        <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
+        <li><a href="/#book">Book a keynote</a></li>
+        <li><a href="/speaker/">Speaker kit and bios</a></li>
+        <li><a href="/women-in-ai-security/">Women in AI security</a></li>
+        <li><a href="/#talks">Talks</a></li></ul></div>
+      <div><h4>Read + listen</h4><ul>
+        <li><a href="/blog/">Friday Security Brief</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/#podcast">2 Cyber Chicks</a></li>
+        <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
+        <li><a href="/legal/privacy.html">Privacy</a></li>
+        <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    </div>
+    <p class="big grad">IAMJAX.ME</p>
+    <p class="copy">&copy; <span data-year>2026</span> Jax Scott. Speaking enquiries: <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
