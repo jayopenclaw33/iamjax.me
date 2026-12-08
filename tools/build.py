@@ -16,16 +16,22 @@ front-matter comment, then an HTML body fragment:
     <section class="tldr card">...</section>
     <h2>...</h2> ...
 
+A post dated after today (US Eastern) is not built: it waits in the queue and
+goes live on its date when the daily build runs (see tools/DAILY-POST-RUNBOOK.md).
+
 The build fails if any page contains an em dash (house style) or if a post is
 missing a required field. Standard library only.
 """
 import datetime as dt
 import html
 import json
+import os
 import pathlib
 import re
+import shutil
 import sys
 from email.utils import format_datetime
+from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://iamjax.me"
@@ -35,8 +41,8 @@ AUTHOR = "Jax Scott"
 BLOG_NAME = "Security Briefs and Guides"
 BLOG_DESC = ("The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, "
              "from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.")
-SPEAKER_UPDATED = "2026-11-17"  # bump when speaker/index.html changes
-WOMEN_UPDATED = "2026-11-17"  # bump when women-in-ai-security/index.html changes
+SPEAKER_UPDATED = "2026-12-08"  # bump when speaker/index.html changes
+WOMEN_UPDATED = "2026-12-08"  # bump when women-in-ai-security/index.html changes
 PERSON_ID = f"{SITE}/#jax"  # the Person entity defined in index.html JSON-LD
 REQUIRED = ("title", "description", "date")
 EM_DASH = "—"
@@ -81,6 +87,8 @@ FOOT = '''<footer class="foot">
         <li><a href="/#podcast">2 Cyber Chicks</a></li>
         <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
       <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
         <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
         <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
         <li><a href="/legal/privacy.html">Privacy</a></li>
@@ -108,6 +116,8 @@ def parse_post(path):
             sys.exit(f"{path.name}: missing '{k}'")
     meta["date_obj"] = dt.date.fromisoformat(meta["date"])
     meta["slug"] = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem) + "-" + meta["date"]
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", meta["slug"]):
+        sys.exit(f"{path.name}: slug must be lowercase letters, digits and hyphens")
     meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
     meta["body"] = m.group(2).strip()
     meta["url"] = f"{SITE}/blog/{meta['slug']}/"
@@ -231,7 +241,7 @@ def blog_index(posts):
 {NAV}
 <header class="article-hero wrap">
   <p class="crumbs"><a href="/">Home</a> / {BLOG_NAME}</p>
-  <p class="kicker">Briefs every Friday, plus guides</p>
+  <p class="kicker">Daily takes, guides and the Friday brief</p>
   <h1 style="max-width:16ch">Security <span class="serif grad">Briefs</span> and Guides</h1>
   <p class="lede">{BLOG_DESC}</p>
   <a class="rss" href="/feed.xml">{RSS_ICON}Subscribe via RSS</a>
@@ -267,7 +277,7 @@ def feed(posts):
     {cats}
     <content:encoded><![CDATA[{p["body"].replace("]]>", "]]&gt;")}]]></content:encoded>
   </item>''')
-    built = rfc822(posts[0]["date_obj"]) if posts else rfc822(dt.date.today())
+    built = rfc822(posts[0]["date_obj"]) if posts else rfc822(build_date())
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
@@ -285,8 +295,9 @@ def feed(posts):
 
 
 def sitemap(posts):
-    today = dt.date.today().isoformat()
-    urls = [(f"{SITE}/", today, "1.0"), (f"{SITE}/speaker/", SPEAKER_UPDATED, "0.9"),
+    today = build_date().isoformat()
+    home = posts[0]["date"] if posts else today  # the homepage lists the newest posts, so it changes with them
+    urls = [(f"{SITE}/", home, "1.0"), (f"{SITE}/speaker/", SPEAKER_UPDATED, "0.9"),
             (f"{SITE}/women-in-ai-security/", WOMEN_UPDATED, "0.9"),
             (f"{SITE}/blog/", posts[0]["date"] if posts else today, "0.9")]
     urls += [(p["url"], p["date"], "0.8") for p in posts]
@@ -325,7 +336,7 @@ def llms(posts):
         f"- [Women in AI security]({SITE}/women-in-ai-security/): Jax's work as a woman leader in AI security, "
         "her women in cyber and AI keynote, and an FAQ",
         f"- [Book Jax to speak]({SITE}/#book): speaking enquiries go to jax@thezaraai.com",
-        f"- [{BLOG_NAME}]({SITE}/blog/): weekly cybersecurity and AI security news analysis, published Fridays",
+        f"- [{BLOG_NAME}]({SITE}/blog/): short daily takes, guides and the weekly Friday Security Brief on cybersecurity and AI security",
         f"- [RSS feed]({SITE}/feed.xml)",
         "- [TheZaraAI](https://thezaraai.com): Jax's company, for consulting and implementation work",
         "",
@@ -344,23 +355,47 @@ def llms(posts):
 def update_home(posts):
     path = ROOT / "index.html"
     src = path.read_text(encoding="utf-8")
-    briefs = [p for p in posts if "series" not in p]  # the homepage block shows Friday briefs only
-    cards = "\n".join(brief_card(p) for p in briefs[:3]) or '<p class="lede">The first brief lands Friday.</p>'
+    # the three newest posts of any kind
+    cards = "\n".join(brief_card(p) for p in posts[:3]) or '<p class="lede">The first post lands soon.</p>'
     new, n = re.subn(r"(<!-- BRIEFS:START -->).*?(<!-- BRIEFS:END -->)", lambda m: f"{m.group(1)}\n{cards}\n{m.group(2)}", src, flags=re.S)
     if n != 1:
         sys.exit("index.html: BRIEFS markers not found")
     path.write_text(new, encoding="utf-8")
 
 
+def build_date():
+    override = os.environ.get("BUILD_DATE")
+    if override:
+        try:
+            return dt.date.fromisoformat(override)
+        except ValueError:
+            sys.exit(f"BUILD_DATE must be YYYY-MM-DD, got {override!r}")
+    try:
+        return dt.datetime.now(ZoneInfo("America/New_York")).date()
+    except Exception:  # no time zone data on this machine: fall back to fixed US Eastern Standard Time
+        return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
+
+
 def main():
-    posts = sorted((parse_post(f) for f in POSTS_DIR.glob("*.html")), key=lambda p: p["date"], reverse=True)
-    slugs = [p["slug"] for p in posts]
-    if len(slugs) != len(set(slugs)):
+    # Newest first; the slug breaks ties so the order never depends on the file system.
+    every = sorted((parse_post(f) for f in POSTS_DIR.glob("*.html")), key=lambda p: (p["date"], p["slug"]), reverse=True)
+    all_slugs = [p["slug"] for p in every]
+    if len(all_slugs) != len(set(all_slugs)):
         sys.exit("duplicate post slugs")
+    # Scheduled release: a post dated after today (US Eastern) stays in the queue, unbuilt.
+    # BUILD_DATE=YYYY-MM-DD overrides "today" for tests and previews.
+    today = build_date()
+    posts = [p for p in every if p["date_obj"] <= today]
+    queued = [p for p in every if p["date_obj"] > today]
+    slugs = [p["slug"] for p in posts]
     for p in posts:
         out = BLOG_DIR / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(post_page(p), encoding="utf-8")
+    # Remove pages for posts that are no longer due (deleted, or re-dated into the future).
+    for d in BLOG_DIR.iterdir():
+        if d.is_dir() and d.name not in slugs:
+            shutil.rmtree(d)
     (BLOG_DIR / "index.html").write_text(blog_index(posts), encoding="utf-8")
     (ROOT / "feed.xml").write_text(feed(posts), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(posts), encoding="utf-8")
@@ -374,6 +409,8 @@ def main():
     if bad:
         sys.exit("em dash found (house style forbids them): " + ", ".join(bad))
     print(f"built {len(posts)} post(s): " + ", ".join(slugs))
+    if queued:
+        print(f"queued {len(queued)} future post(s): " + ", ".join(f'{p["date"]} {p["slug"]}' for p in reversed(queued)))
 
 
 if __name__ == "__main__":

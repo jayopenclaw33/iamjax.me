@@ -1,0 +1,57 @@
+<!--
+title: CISA on AI Attack Frameworks: The Fixes Are Basics
+description: CISA says AI-driven attack frameworks do not change attacker techniques, only speed and scale. What the alert recommends, and what to do about AI attacks.
+date: 2026-12-10
+slug: cisa-agentic-attack-frameworks
+series: Daily Take
+tags: CISA, Agentic AI security, AI-powered attacks, Patch management, Phishing-resistant MFA, Incident response
+-->
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>CISA has responded to numerous incidents</b> involving agentic offensive frameworks, according to <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">its alert</a>, last revised December 8, 2026.</li>
+    <li><b>The tools do not change the techniques.</b> CISA says they do not change attacker tactics or the vulnerabilities targeted. They raise speed and scale.</li>
+    <li><b>The fixes are basics:</b> less exposure, faster patching, phishing-resistant MFA, least privilege, segmentation, logging and a rehearsed response plan.</li>
+    <li><b>My take:</b> the basics were always the answer. AI removed the grace period for skipping them.</li>
+  </ul>
+</section>
+
+<p>If you are asking what to do about AI-powered attacks, the US government's answer is to do the security basics faster and more completely than you do today. CISA's alert on agentic offensive frameworks does not recommend a new product category. It recommends less exposure, quicker patching, stronger login protection and a response plan you have actually practiced.</p>
+
+<h2>What is an agentic offensive framework?</h2>
+<p>CISA defines agentic offensive frameworks, or AOFs, as offensive frameworks driven by large language models that use AI agents to automate stages of an attack. (The alert's own term for the technology is "super intelligence." I am going to keep calling it AI.) It names five examples: ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI.</p>
+<p>Microsoft describes one of them, CyberStrikeAI, as a platform built for authorized penetration testing. In a report published December 1, it documented an intrusion where an attacker <a href="/blog/ai-attack-13-minutes/">reached three more servers within 13 minutes</a>.</p>
+<p>As of November 2026, CISA says it has observed and responded to numerous incidents involving these frameworks in the United States. The Canadian Centre for Cyber Security contributed to the alert.</p>
+
+<h2>The sentence that matters most</h2>
+<p>CISA writes that AOFs "do not change the tactics, techniques, and procedures (TTPs)" attackers use, or the vulnerabilities they target. What changes is how many organizations get targeted and how varied the attack paths are.</p>
+<p>The attacker is still coming through the unpatched edge device, the reused password and the over-privileged service account. The same attacker can now try more paths against more organizations.</p>
+<p class="why"><b>My take:</b> For years, small and mid-sized organizations survived on obscurity. Nobody had time to work through every path into a 200-person company. An agent has time. If your security plan depends on being too small or too boring to bother with, that plan expired this year.</p>
+
+<h2>What should we do about AI-powered attacks?</h2>
+<p>CISA groups its recommendations into three areas. In plain words:</p>
+<ul>
+  <li><b>Reduce exposure:</b> Limit internet-facing assets. Patch promptly, highest risk first. Adopt phishing-resistant MFA. Apply least privilege. Segment networks.</li>
+  <li><b>Detect better:</b> Collect logs and send them somewhere defenders watch and attackers cannot tamper with. Look for high-volume bursts of activity, disabled security tools and unusual outbound traffic.</li>
+  <li><b>Practice response:</b> Create and rehearse incident response plans. Identify system owners who can take pre-approved containment actions. Practice collecting forensic evidence.</li>
+</ul>
+<p>None of this is new. All of it is harder than it sounds, which is why it is still not done in most places.</p>
+
+<h2>Where I would start on Monday</h2>
+<ul>
+  <li><b>List everything you expose to the internet.</b> Every login page, admin console, VPN and forgotten test server. If nobody can name an owner for one, take it offline.</li>
+  <li><b>Pick who can pull the plug.</b> CISA asks you to designate people authorized to perform pre-approved, tested containment actions. Write down their names and what they may do without a meeting.</li>
+  <li><b>Check where your logs go.</b> If they live only on the server that gets compromised, you will have no record of what happened.</li>
+  <li><b>Run one exercise.</b> CISA lists the scenarios to rehearse: a public-facing exploit, an identity compromise, API authorization abuse, and exposed secrets or credentials. Pick one and walk it through.</li>
+</ul>
+<p>If you want an outside read on where you stand, my team at TheZaraAI runs <a href="https://thezaraai.com/assessments/" rel="noopener">security assessments</a> against exactly these fundamentals.</p>
+
+<h2>The bottom line</h2>
+<p>AI did not create most of these weaknesses. It is giving attackers the ability to exploit them faster and against more organizations at once. CISA's alert shows the defense is known. "We will get to it next quarter" has stopped being a safe answer.</p>
+<p>Which of the basics on that list has been on your to-do list the longest?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA Alert: Defending Against Malicious Use of Agentic Offensive Frameworks (last revised December 8, 2026)</a></li>
+  <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft Security Blog: Threat actors use AI-assisted framework to target Linux systems (December 1, 2026)</a></li>
+</ul>
