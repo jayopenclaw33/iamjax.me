@@ -109,7 +109,7 @@ This job commits straight to `main` of the repo it was started in (the TheZaraAI
 
 Covers the coming Monday through Sunday. A date is covered if any file in `content/posts/` other than `*-friday-security-brief.html` has that date in its filename. For each of the seven dates:
 - Not covered: research and write one post (rules above), then its letter.
-- Covered, but `content/substack/` has no letter with that date and slug: write only the letter, from the post.
+- Covered, but `content/substack/` has no letter with that date: write only the letter, from the post. Name it with the post's date and the `slug` in the post's front matter (a post's file name can differ from its slug).
 - Post and letter both exist: leave them alone.
 
 Mix for a week of new posts: four or five news takes from the past seven days (primary sources, dated inside the window) and two or three personal-brand guides or essays aimed at the search terms in the brand list (women in AI security, veterans in cyber, AI security speaker, early career). Put news takes on the earliest dates and guides or essays on the later ones, and write changeable facts with an "as of" date. Check the Friday Security Brief and the last 14 days of posts so nothing is covered twice. The daily post on a Friday is a different topic from the brief.
@@ -136,6 +136,9 @@ The site is served from `jayopenclaw33/iamjax.me`. The cloud jobs (weekly batch,
 - It keeps the two repos identical. When the live repo moves (daily publisher, a merged pull request), it updates the copy. When the copy has new commits, it merges them into the live repo and then asks the daily publisher to run.
 - It carries only commits that add files named `content/posts/YYYY-MM-DD-slug.html` or `content/substack/YYYY-MM-DD-slug.html`. An edit, a delete, a change under `tools/` or `.github/`, or a commit that includes build output is refused, and nothing moves until a person looks. So a cloud job must commit new post and letter files and nothing else.
 - Before pushing it builds the site with the new files. If the build fails, nothing is pushed.
-- Log: `~/Library/Logs/iamjax-sync.log`. A line starting `REFUSED` or `BUILD FAILED` needs a person. Tests: `tools/test-sync-mirror.sh` (run in Docker, see its first lines).
+- It refuses merge commits too, so a cloud job always uses `git pull --rebase`, never a merge.
+- The daily publisher workflow is switched off on the copy (and only runs when the repo is `jayopenclaw33/iamjax.me`), because build output committed on the copy would be refused.
+- If the Mac has been asleep the copy can be behind the live site. Before choosing dates or topics, a cloud job also checks what is already published at `https://iamjax.me/feed.xml`.
+- Log: `~/Library/Logs/iamjax-sync.log`. A line starting `REFUSED`, `BUILD FAILED` or `FAILED` needs a person (a refusal also shows a Mac notification). A refused commit stays on the copy, so every later run refuses too. After looking, clear it by running the installed script once by hand with `DISCARD_MIRROR=1`: the live files stay exactly as they are, both repos are brought level without a force push, and anything worth keeping is added again by pull request. Tests: `tools/test-sync-mirror.sh` (run in Docker, see its first lines).
 
 This arrangement ends when the site is served from the TheZaraAI repo.
