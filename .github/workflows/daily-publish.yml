@@ -1,6 +1,7 @@
 # Releases queued posts. Posts in content/posts/ dated today or earlier (US Eastern) are
-# built and committed; future-dated posts wait. Content is reviewed in a pull request
-# before it reaches main, so this job only publishes what was already approved.
+# built and committed; future-dated posts wait. Content reaches main through a reviewed pull
+# request or through the scheduled writing jobs Jax approved (see tools/DAILY-POST-RUNBOOK.md);
+# this job only releases what is already on main.
 name: Daily publish
 on:
   schedule:
