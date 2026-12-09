@@ -1,0 +1,29 @@
+<!--
+title: Seven minutes to your customer data
+subtitle: Microsoft documented an AI-assisted intrusion that reached three more servers within 13 minutes. My read on what that does to a response plan.
+date: 2026-12-08
+slug: ai-attack-13-minutes
+post_url: https://iamjax.me/blog/ai-attack-13-minutes/
+kind: daily
+cta: business
+-->
+<p>The timeline in this one is the whole story.</p>
+<p>On December 1, 2026, <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/">Microsoft published its investigation</a> of an intrusion at an internet service provider. About seven minutes after the first command Microsoft recovered, the attacker was querying subscriber records. Within 13 minutes, PHP shells had been uploaded to three more servers.</p>
+<p>Two details matter as much as the speed.</p>
+<p>First, Microsoft names no new vulnerability. The way in was a custom PHP application on a Linux server. The compromised hosts talked to a console running CyberStrikeAI, which Microsoft describes as an AI-native platform built for authorized penetration testing. When a command failed, the operation switched accounts, ports and routes and went again.</p>
+<p>Second, Microsoft does not call this an autonomous attack. It says the evidence "does not establish complete autonomy or a continuous end-to-end command-and-control session." So be careful with the headlines you pass along. My read is that this was a person with a very fast assistant.</p>
+<p>The number I care about is the seven minutes. Most response plans I have seen assume someone reads the alert, opens a ticket and escalates. That takes hours. If taking a server off the network needs a meeting, the attack is finished before the meeting starts.</p>
+<p>What I'd do about it:</p>
+<ul>
+<li><p>Decide now which containment steps your team can take without asking permission. Isolating a web server at 2 a.m. should be approved in advance and reviewed afterward.</p>
+</li>
+<li><p>Limit which servers can talk to each other. The three peer servers were reached from the first one.</p>
+</li>
+<li><p>Watch for tempo: failed commands retried with small changes, faster than a person types.</p>
+</li>
+<li><p>Hold off on calling it clean. Microsoft's own line is "Deleting one shell or script does not establish recovery."</p>
+</li>
+</ul><p>A question for you: if an alert fired on one of your application servers tonight, how long before someone was allowed to disconnect it?</p>
+<p>The full post, with the source and more of Microsoft's guidance in plain words, is here: <a href="https://iamjax.me/blog/ai-attack-13-minutes/">https://iamjax.me/blog/ai-attack-13-minutes/</a></p>
+<p><strong>Want a second set of eyes on this in your own environment?</strong> My team at <a href="https://thezaraai.com/">TheZaraAI</a> runs secure AI assessments and builds AI agents that are safe to use. See what we do at <a href="https://thezaraai.com/">thezaraai.com</a>, or <a href="https://calendly.com/thezaraai/discovery-call">book a call with us</a>.</p>
+<p>Jax</p>

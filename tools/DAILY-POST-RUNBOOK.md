@@ -1,7 +1,10 @@
 # Daily posts: runbook for writers and agents
 
-One new post goes live on iamjax.me every day. Posts are written in batches, reviewed
-before merge, and released by date. Accuracy beats volume, always.
+One new post goes live on iamjax.me every day. Posts are written in batches and released by date.
+A person or agent working by hand opens a draft pull request and gets it reviewed. The two scheduled
+cloud jobs at the end of this file (weekly batch, breaking news) commit straight to `main` with no
+human review, which Jax asked for on 2026-12-08 on the condition that every fact is sourced. That
+makes the fact rules below the only gate for those jobs. Accuracy beats volume, always.
 
 ## How release works
 
@@ -11,7 +14,7 @@ before merge, and released by date. Accuracy beats volume, always.
   anywhere on the site (its source file is still readable in the repository).
 - The GitHub Actions workflow `.github/workflows/daily-publish.yml` runs the build every
   morning and commits the generated pages. Nothing else is needed to publish a queued post.
-- To add to the queue: write posts with future dates, open a draft PR, get them reviewed, merge.
+- To add to the queue by hand: write posts with future dates, open a draft PR, get them reviewed, merge. (The scheduled cloud jobs are the stated exception.)
 - Keep at least 5 days of posts in the queue.
 - Never edit files under `blog/` or the block between the BRIEFS markers in `index.html` by hand:
   the daily build rewrites them. Fix the source in `content/posts/` instead.
@@ -70,3 +73,54 @@ series: Daily Take | Guide | Essay
 tags: comma, separated
 -->
 ```
+
+## Substack letters
+
+Every site post gets a matching Substack letter in `content/substack/YYYY-MM-DD-slug.html`, same date and slug as the post. The build ignores this folder. A letter is not a copy of the post: it is a short personal version that sends the reader to the full post.
+
+Front matter (an HTML comment, like posts): `title`, `subtitle`, `date`, `slug`, `post_url` (https://iamjax.me/blog/SLUG/), `kind` (daily or breaking), `cta` (business or speaker).
+
+Body: plain HTML using only `<p>`, `<ul><li><p>`, `<a href>` and `<strong>`. 250 to 400 words, not counting the call to action and signature. In order:
+1. One or two sentences on why this matters. Vary the opener from letter to letter; do not reuse an opening phrase within the same week.
+2. The two or three facts that matter, each with its source named in the sentence and linked. Only facts that are in the site post.
+3. "My read:" her opinion.
+4. "What I'd do:" two to four concrete steps. Omit this step if the site post gives the reader no steps; never invent one.
+5. "A question for you:" one question.
+6. One line linking to the full post at `post_url`.
+7. The call to action (below), then `<p>Jax</p>`.
+
+Call to action: every letter has exactly one, as the last paragraph before `<p>Jax</p>`. Front matter `cta` names which kind. Rotate them so a week of seven letters has two or three `business` or `speaker` and the rest `heart` or `share`. Jax's direction: it does not have to be the website every time; get the reader into action.
+- `heart`: `<p><strong>If you learned something new, tap the heart.</strong> It tells me which of these to write more of, and it helps other people find this letter. For help putting AI to work safely, my team is at <a href="https://thezaraai.com/">thezaraai.com</a>.</p>`
+- `share`: one bold question naming who should get it, then "Share this letter with them." Example: `<p><strong>Know someone a year out from leaving the service?</strong> Share this letter with them. It could save them months.</p>`
+- `business` (threats, incidents, defense, AI risk, compliance): `<p><strong>Want a second set of eyes on this in your own environment?</strong> My team at <a href="https://thezaraai.com/">TheZaraAI</a> runs secure AI assessments and builds AI agents that are safe to use. See what we do at <a href="https://thezaraai.com/">thezaraai.com</a>, or <a href="https://calendly.com/thezaraai/discovery-call">book a call with us</a>.</p>`
+- `speaker` (career, veterans, women in the field, leadership, her own story): `<p><strong>Planning an event?</strong> I speak on AI security, leadership and the path into this field. <a href="https://iamjax.me/speaker/">Book me to speak</a>. If your organization needs help putting AI to work safely, reach my team at <a href="https://thezaraai.com/">thezaraai.com</a>.</p>`
+The bold line may be reworded to fit the topic. The links may not change, and no other links may be added to this paragraph. Never promise free work, never state a price, hours or a rate. A `share` call to action never asks the reader to contact a politician or sign anything.
+
+The voice and fact rules above apply in full. Extra rules for letters: no first-person claims about things she did, saw, checked or was told unless the site post says it; no invented calls to political action; no hashtags; no em or en dashes. Never say she wrote or authored the Jax Act; say it is named for her and that she is a board member of the Special Operations Association of America, which has pushed for the bill (some site pages word this differently; do not copy them).
+
+Letters reach Substack from Jax's own signed-in browser on her Mac (Substack has no posting API). `content/substack/SENT.md` lists the letters already placed in Substack; only the Mac-side publisher edits it. Cloud jobs never touch Substack and never edit SENT.md. A letter is sent or scheduled no earlier than 7:00 AM Eastern on its `date`, so its `post_url` is live when readers click. Friday Security Brief posts do not get a letter.
+
+## Weekly batch (cloud job, Sundays)
+
+This job commits straight to `main`. Start with `git pull --rebase origin main`.
+
+Covers the coming Monday through Sunday. A date is covered if any file in `content/posts/` other than `*-friday-security-brief.html` has that date in its filename. For each of the seven dates:
+- Not covered: research and write one post (rules above), then its letter.
+- Covered, but `content/substack/` has no letter with that date and slug: write only the letter, from the post.
+- Post and letter both exist: leave them alone.
+
+Mix for a week of new posts: four or five news takes from the past seven days (primary sources, dated inside the window) and two or three personal-brand guides or essays aimed at the search terms in the brand list (women in AI security, veterans in cyber, AI security speaker, early career). Put news takes on the earliest dates and guides or essays on the later ones, and write changeable facts with an "as of" date. Check the Friday Security Brief and the last 14 days of posts so nothing is covered twice. The daily post on a Friday is a different topic from the brief.
+
+Never edit, rename or delete an existing post or letter. Before committing, validate: run `BUILD_DATE=<the batch's Sunday, YYYY-MM-DD> python3 -I tools/build.py` and check that `feed.xml` and `sitemap.xml` parse as XML. The build parses every post, so one bad file would stop the daily publisher for all posts. If either check fails, fix the new files or commit nothing. Then discard the build output: `git restore index.html feed.xml sitemap.xml llms.txt blog && git clean -fdq blog`. Check each new letter by hand against the letter rules (no dashes, allowed tags only, exactly one call to action with unchanged links). Stage the new files by name, never `git add -A`, and commit only new files under `content/posts/` and `content/substack/`. Do not commit generated output: the daily publisher builds and releases each post on its date. Push to `main`; if the push is rejected, `git pull --rebase origin main` and push again.
+
+## Breaking news (cloud job, weekdays)
+
+This job commits straight to `main`. Most days the right answer is to publish nothing. Publish only when a story from the last 24 hours clears one of these:
+- a government emergency directive or joint advisory on active exploitation, or
+- a breach or outage, confirmed by the affected organization or a government agency, at a widely used vendor, a critical infrastructure operator, or one affecting over a million people, or
+- a security failure or attack involving a major AI system or AI agent platform, confirmed by the vendor or a government agency, or
+- a vendor or government disclosure of a vulnerability under active exploitation in a product small and mid-sized organizations commonly run, where the source tells customers to act immediately.
+
+In every case at least two reputable sources, one of them primary, must confirm the facts. Rumor, vendor marketing, predictions, leak-site claims the victim has not confirmed, routine monthly patch releases, and a story already published or in the queue do not clear the bar. No more than two per week and one per day: count letters in `content/substack/` with `kind: breaking` and a `date` in the last seven days; if there are two, or one is dated today, stop.
+
+When it clears: `git pull --rebase origin main`, then write one post dated today in US Eastern time (`TZ=America/New_York date +%F`) with `series: Daily Take` and a slug not used by any file in `content/posts/`, and its letter with `kind: breaking`. Say plainly what is confirmed and what is not yet known. Run `python3 -I tools/build.py` and check the feeds parse. The build output must list the new slug under `built`, not `queued`. If the build or the parse fails, push nothing. Otherwise commit exactly the new post, the new letter, and `blog feed.xml sitemap.xml llms.txt index.html`, and push to `main`. Never edit or delete another post or letter. After about two minutes confirm `https://iamjax.me/blog/SLUG/` returns 200; if it does not within ten minutes, report that and do not push again.
