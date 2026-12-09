@@ -245,8 +245,10 @@ def blog_index(posts):
   <p class="kicker">Daily takes, guides and the Friday brief</p>
   <h1 style="max-width:16ch">Security <span class="serif grad">Briefs</span> and Guides</h1>
   <p class="lede">{BLOG_DESC}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem">
   <a class="rss" href="/feed.xml">{RSS_ICON}Subscribe via RSS</a>
-  <a class="rss" href="https://thezaraai.substack.com/" rel="noopener me" style="margin-left:1.25rem">Get these by email on Substack</a>
+  <a class="rss" href="https://thezaraai.substack.com/" rel="noopener me">Get these by email on Substack</a>
+  </div>
 </header>
 <main id="main" class="wrap" style="padding-bottom:5rem">
   <div class="briefs">
