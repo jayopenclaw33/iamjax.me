@@ -1,0 +1,32 @@
+<!--
+title: The assistant that obeys the mail
+subtitle: Prompt injection in plain English, what the FBI's December 5 warning says about it, and how to limit the harm.
+date: 2026-12-20
+slug: prompt-injection-fbi-warning
+post_url: https://iamjax.me/blog/prompt-injection-fbi-warning/
+kind: daily
+cta: business
+-->
+<p>Picture a new assistant who does whatever any piece of paper on their desk says.</p>
+<p>You ask them to summarize the mail. One letter says, in small print, to forward the bank details to an address and not mention it. They do it, because following written instructions is the job.</p>
+<p>That is prompt injection. Someone hides instructions inside content your AI tool reads, and the tool obeys them as if they came from you.</p>
+<p>On December 5, 2026, the FBI put this in a <a href="https://www.ic3.gov/PSA/2026/PSA261205">public service announcement</a>. The announcement is mostly about attackers using AI to automate intrusions, and it does not use the phrase "prompt injection." But one of its protective tips describes it:</p>
+<p>"When internal SI tools ingest unvetted outside data, such as emails, vendor invoices, or customer tickets, adversaries can embed hidden prompts that trick the tool into unauthorized actions."</p>
+<p>The same announcement sets a rule. Any internal system that reads untrusted external information "must be architecturally barred from initiating payments, modifying records, or changing system settings without human validation."</p>
+<p>The FBI gives no named cases or loss figures for this technique, so I will not pretend to know how common it is.</p>
+<p>My read: the word I would underline is "architecturally." The FBI wants the tool built so that it cannot take the dangerous action alone. Training the AI to be more careful, or buying a filter to catch bad prompts, does not meet that bar. Everyone is focused on what an AI tool might leak. I'm more concerned about what it can be told to change.</p>
+<p>What I'd do:</p>
+<ul>
+<li><p>Map read and write. For each AI tool, list what outside content it reads and what actions it can take. The risky ones do both.</p>
+</li>
+<li><p>Put a human on money and records. Payments, bank detail changes, record edits and settings changes need a person to approve.</p>
+</li>
+<li><p>Log what the agent does, so you can see when it did something nobody asked for.</p>
+</li>
+<li><p>Find the tools you did not approve. A tool nobody knows about gets no limits at all.</p>
+</li>
+</ul>
+<p>A question for you: which AI tool in your company reads email or documents from outside, and what is the most damaging thing it is allowed to do without a person saying yes?</p>
+<p>The full post, with the source and examples from a normal business, is here: <a href="https://iamjax.me/blog/prompt-injection-fbi-warning/">https://iamjax.me/blog/prompt-injection-fbi-warning/</a></p>
+<p><strong>Want a second set of eyes on this in your own environment?</strong> My team at <a href="https://thezaraai.com/">TheZaraAI</a> runs secure AI assessments and builds AI agents that are safe to use. See what we do at <a href="https://thezaraai.com/">thezaraai.com</a>, or <a href="https://calendly.com/thezaraai/discovery-call">book a call with us</a>.</p>
+<p>Jax</p>
