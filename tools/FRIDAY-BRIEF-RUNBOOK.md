@@ -59,18 +59,21 @@ python3 -I tools/build.py
 python3 -I -c "import xml.dom.minidom as m; m.parse('feed.xml'); m.parse('sitemap.xml')"
 ```
 
-Both must succeed. Then re-read the post once, against the KEV JSON and your sources.
+Both must succeed, and the build must list the new slug under `built`. Then re-read the post
+once, against the KEV JSON and your sources.
 
 ## 4. Publish
 
-Commit only `content/posts/<new file>`, `blog/`, `index.html`, `feed.xml`, `sitemap.xml`
-and `llms.txt`. Use the message `Friday Security Brief YYYY-MM-DD`, then push to `main`.
-GitHub Pages publishes within about a minute.
+The cloud routine runs in `TheZaraAI/iamjax.me`, a copy of the live repo (see "How cloud work
+reaches the live site" in `tools/DAILY-POST-RUNBOOK.md`). Discard the build output:
+`git restore index.html feed.xml sitemap.xml llms.txt blog && git clean -fdq blog`. Stage the
+new post by name and commit only `content/posts/<new file>`, with the message
+`Friday Security Brief YYYY-MM-DD`, then push to `main`. Do not commit build output: the sync
+that carries the post to the live repo refuses any commit that is not purely a new post file.
 
-Then confirm these three URLs return 200:
-- `https://iamjax.me/blog/friday-security-brief-YYYY-MM-DD/`
-- `https://iamjax.me/feed.xml`
-- `https://iamjax.me/`
+The sync and the publisher take it from there, usually within the hour when Jax's Mac is
+awake. The run cannot see that happen, so report the expected URL,
+`https://iamjax.me/blog/friday-security-brief-YYYY-MM-DD/`, and do not wait for it.
 
 ## 5. If something goes wrong
 

@@ -1,0 +1,31 @@
+<!--
+title: Post-quantum: skip the panic, start the inventory
+subtitle: The UK says the new standards hold. The US says some cryptography in use is affected and has not said which. What I'd do this quarter.
+date: 2026-12-18
+slug: post-quantum-what-nsa-ncsc-said
+post_url: https://iamjax.me/blog/post-quantum-what-nsa-ncsc-said/
+kind: daily
+cta: heart
+-->
+<p>You do not need to panic about post-quantum cryptography this month. You do need to start the inventory work if you have not.</p>
+<p>That is my reading of what two governments said in early December 2026.</p>
+<p>The UK first. According to the <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC's statement of December 1, 2026</a>, Anthropic published four papers on cryptography describing discoveries made by frontier AI. The NCSC says the work is no threat to the standardised, deployed algorithms ML-KEM and ML-DSA. It adds: "Our advice to organisations remains unchanged."</p>
+<p>The US is broader and vaguer. A <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">joint statement</a> from the Office of the National Cyber Director, NSA and CISA, dated December 2, says AI companies disclosed discoveries that "impact the security of some cryptography currently in use" but "do not present an immediate and widespread threat." It names no algorithms and no research, so nobody outside government can say it is about the same papers.</p>
+<p>The dates were already public. The <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">NCSC's migration timeline</a> asks organizations to finish a full discovery exercise by 2028, complete the highest-priority migrations by 2031, and finish everything by 2035.</p>
+<p>My read: the headlines made it sound like AI cracked post-quantum encryption. What I take from this is that AI is now doing original mathematics, and the assumptions under our cryptography can shift faster than anyone planned for. The answer is being able to change your encryption without rebuilding your company. Most organizations cannot, because they do not know where their encryption is.</p>
+<p>What I'd do this quarter:</p>
+<ul>
+<li><p>Build the inventory. List where encryption protects something that matters: your website and VPN, email, backups, customer databases, code signing, and anything a vendor hosts for you.</p>
+</li>
+<li><p>Mark what must stay secret for years. Data stolen today can be decrypted later, so long-lived secrets go first.</p>
+</li>
+<li><p>Ask your top vendors one question: "What is your roadmap for ML-KEM and ML-DSA support, and what do we need to do on our side?"</p>
+</li>
+<li><p>For any new system, ask whether its cryptography can be updated without replacing it.</p>
+</li>
+</ul>
+<p>Your vendors will swap the algorithms. Your job is to be ready when they do.</p>
+<p>A question for you: if a vendor told you tomorrow that an algorithm had to be replaced within 90 days, would you know which of your systems use it?</p>
+<p>The full post, with all five sources and what NSA told national security systems, is here: <a href="https://iamjax.me/blog/post-quantum-what-nsa-ncsc-said/">https://iamjax.me/blog/post-quantum-what-nsa-ncsc-said/</a></p>
+<p><strong>If you learned something new, tap the heart.</strong> It tells me which of these to write more of, and it helps other people find this letter. For help putting AI to work safely, my team is at <a href="https://thezaraai.com/">thezaraai.com</a>.</p>
+<p>Jax</p>

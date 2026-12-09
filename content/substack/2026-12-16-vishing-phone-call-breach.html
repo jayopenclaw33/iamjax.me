@@ -1,0 +1,31 @@
+<!--
+title: The phone call behind a breach
+subtitle: Boston Scientific says attackers got into its cloud apps through vishing. What is known, what is not, and the rules I'd put in writing.
+date: 2026-12-16
+slug: vishing-phone-call-breach
+post_url: https://iamjax.me/blog/vishing-phone-call-breach/
+kind: daily
+cta: heart
+-->
+<p>A major medical device maker says attackers got to its data by talking to someone on the phone.</p>
+<p>That is vishing: phishing by voice. Someone calls, pretends to be a colleague, IT or a vendor, and talks a person into giving up access.</p>
+<p>What the company says. In its <a href="https://www.bostonscientific.com/en-US/data-incident.html">notice of data incident</a>, Boston Scientific says unauthorized parties reached certain cloud-based IT business applications "through social engineering (vishing) tactics." Data was downloaded between May 7 and May 12, 2026.</p>
+<p>The notice does not say how many people were affected. <a href="https://www.helpnetsecurity.com/2026/11/30/boston-scientific-data-breach-vishing/">Help Net Security reported on November 30, 2026</a> that a Texas filing counts 12,269 affected Texas residents, and that a third-party breach tracker puts the US total at 177,789. That last figure does not come from the company.</p>
+<p>What we do not know: neither source describes the call. We do not know who the caller pretended to be or what the person who answered was talked into doing. Neither mentions MFA, so I am not going to tell you this attack got around it.</p>
+<p>My read: companies spend heavily on tools that inspect email, endpoints and network traffic. A phone call walks past all of it. The person who answers is the control, and most organizations have never told that person what they are allowed to refuse. I would not file this under "user error." If one call can unlock that much data, the process is the weakness.</p>
+<p>What I'd do:</p>
+<ul>
+<li><p>Call back, always. Hang up and call the person on a number from your directory. Never the number the caller offers.</p>
+</li>
+<li><p>Harden resets. A password reset or a new MFA device should take identity checks a stranger cannot pass with public information.</p>
+</li>
+<li><p>Move to passkeys and security keys. They cannot be read aloud to a caller.</p>
+</li>
+<li><p>Run live, announced practice calls against the help desk, HR, finance and executive assistants. Measure one thing: did the person verify on a known number before acting?</p>
+</li>
+</ul>
+<p>Then put it in writing that anyone can refuse an urgent request from anyone, including the CEO, until it is verified.</p>
+<p>A question for you: if someone called your help desk right now claiming to be you, what would they need to know to get your password reset?</p>
+<p>The full post, with sources and the scripts I'd use in a drill, is here: <a href="https://iamjax.me/blog/vishing-phone-call-breach/">https://iamjax.me/blog/vishing-phone-call-breach/</a></p>
+<p><strong>If you learned something new, tap the heart.</strong> It tells me which of these to write more of, and it helps other people find this letter. For help putting AI to work safely, my team is at <a href="https://thezaraai.com/">thezaraai.com</a>.</p>
+<p>Jax</p>

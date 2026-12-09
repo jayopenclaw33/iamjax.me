@@ -6,6 +6,9 @@ cloud jobs at the end of this file (weekly batch, breaking news) commit straight
 human review, which Jax asked for on 2026-12-08 on the condition that every fact is sourced. That
 makes the fact rules below the only gate for those jobs. Accuracy beats volume, always.
 
+The cloud jobs work in `TheZaraAI/iamjax.me`, a copy of this repo, because they cannot push to
+the live one. See "How cloud work reaches the live site" at the end of this file.
+
 ## How release works
 
 - A post is a file in `content/posts/YYYY-MM-DD-slug.html` (front matter comment, then HTML body).
@@ -102,11 +105,11 @@ Letters reach Substack from Jax's own signed-in browser on her Mac (Substack has
 
 ## Weekly batch (cloud job, Sundays)
 
-This job commits straight to `main`. Start with `git pull --rebase origin main`.
+This job commits straight to `main` of the repo it was started in (the TheZaraAI copy). Start with `git pull --rebase origin main`.
 
 Covers the coming Monday through Sunday. A date is covered if any file in `content/posts/` other than `*-friday-security-brief.html` has that date in its filename. For each of the seven dates:
 - Not covered: research and write one post (rules above), then its letter.
-- Covered, but `content/substack/` has no letter with that date and slug: write only the letter, from the post.
+- Covered, but `content/substack/` has no letter with that date: write only the letter, from the post. Name it with the post's date and the `slug` in the post's front matter (a post's file name can differ from its slug).
 - Post and letter both exist: leave them alone.
 
 Mix for a week of new posts: four or five news takes from the past seven days (primary sources, dated inside the window) and two or three personal-brand guides or essays aimed at the search terms in the brand list (women in AI security, veterans in cyber, AI security speaker, early career). Put news takes on the earliest dates and guides or essays on the later ones, and write changeable facts with an "as of" date. Check the Friday Security Brief and the last 14 days of posts so nothing is covered twice. The daily post on a Friday is a different topic from the brief.
@@ -115,7 +118,7 @@ Never edit, rename or delete an existing post or letter. Before committing, vali
 
 ## Breaking news (cloud job, weekdays)
 
-This job commits straight to `main`. Most days the right answer is to publish nothing. Publish only when a story from the last 24 hours clears one of these:
+This job commits straight to `main` of the repo it was started in (the TheZaraAI copy). Most days the right answer is to publish nothing. Publish only when a story from the last 24 hours clears one of these:
 - a government emergency directive or joint advisory on active exploitation, or
 - a breach or outage, confirmed by the affected organization or a government agency, at a widely used vendor, a critical infrastructure operator, or one affecting over a million people, or
 - a security failure or attack involving a major AI system or AI agent platform, confirmed by the vendor or a government agency, or
@@ -123,4 +126,19 @@ This job commits straight to `main`. Most days the right answer is to publish no
 
 In every case at least two reputable sources, one of them primary, must confirm the facts. Rumor, vendor marketing, predictions, leak-site claims the victim has not confirmed, routine monthly patch releases, and a story already published or in the queue do not clear the bar. No more than two per week and one per day: count letters in `content/substack/` with `kind: breaking` and a `date` in the last seven days; if there are two, or one is dated today, stop.
 
-When it clears: `git pull --rebase origin main`, then write one post dated today in US Eastern time (`TZ=America/New_York date +%F`) with `series: Daily Take` and a slug not used by any file in `content/posts/`, and its letter with `kind: breaking`. Say plainly what is confirmed and what is not yet known. Run `python3 -I tools/build.py` and check the feeds parse. The build output must list the new slug under `built`, not `queued`. If the build or the parse fails, push nothing. Otherwise commit exactly the new post, the new letter, and `blog feed.xml sitemap.xml llms.txt index.html`, and push to `main`. Never edit or delete another post or letter. After about two minutes confirm `https://iamjax.me/blog/SLUG/` returns 200; if it does not within ten minutes, report that and do not push again.
+When it clears: `git pull --rebase origin main`, then write one post dated today in US Eastern time (`TZ=America/New_York date +%F`) with `series: Daily Take` and a slug not used by any file in `content/posts/`, and its letter with `kind: breaking`. Say plainly what is confirmed and what is not yet known. Run `python3 -I tools/build.py` and check the feeds parse. The build output must list the new slug under `built`, not `queued`. If the build or the parse fails, push nothing. Otherwise discard the build output (`git restore index.html feed.xml sitemap.xml llms.txt blog && git clean -fdq blog`), stage the two new files by name, commit exactly the new post and the new letter, and push to `main`. Do not commit generated output: the sync refuses any commit that is not purely new post and letter files. Never edit or delete another post or letter. The post goes live once the sync has carried it to the live repo and the publisher has run, which the job cannot see; report the expected URL, `https://iamjax.me/blog/SLUG/`, and do not wait for it.
+
+## How cloud work reaches the live site
+
+The site is served from `jayopenclaw33/iamjax.me`. The cloud jobs (weekly batch, breaking news, Friday Security Brief) have no push access there, so they run in `TheZaraAI/iamjax.me` and push to its `main`. `tools/sync-mirror.sh` carries their work across:
+
+- It runs on Jax's Mac every 30 minutes (LaunchAgent `com.thezaraai.iamjax-sync`, from an installed copy at `~/Library/Application Support/iamjax-sync/sync-mirror.sh`; copy the script there again after changing it). It only runs while the Mac is awake, so cloud work written overnight goes live when the Mac next wakes.
+- It keeps the two repos identical. When the live repo moves (daily publisher, a merged pull request), it updates the copy. When the copy has new commits, it merges them into the live repo and then asks the daily publisher to run.
+- It carries only commits that add files named `content/posts/YYYY-MM-DD-slug.html` or `content/substack/YYYY-MM-DD-slug.html`. An edit, a delete, a change under `tools/` or `.github/`, or a commit that includes build output is refused, and nothing moves until a person looks. So a cloud job must commit new post and letter files and nothing else.
+- Before pushing it builds the site with the new files. If the build fails, nothing is pushed.
+- It refuses merge commits too, so a cloud job always uses `git pull --rebase`, never a merge.
+- The daily publisher workflow is switched off on the copy (and only runs when the repo is `jayopenclaw33/iamjax.me`), because build output committed on the copy would be refused.
+- If the Mac has been asleep the copy can be behind the live site. Before choosing dates or topics, a cloud job also checks what is already published at `https://iamjax.me/feed.xml`.
+- Log: `~/Library/Logs/iamjax-sync.log`. A line starting `REFUSED`, `BUILD FAILED` or `FAILED` needs a person (a refusal also shows a Mac notification). A refused commit stays on the copy, so every later run refuses too. After looking, clear it by running the installed script once by hand with `DISCARD_MIRROR=1`: the live files stay exactly as they are, both repos are brought level without a force push, and anything worth keeping is added again by pull request. Tests: `tools/test-sync-mirror.sh` (run in Docker, see its first lines).
+
+This arrangement ends when the site is served from the TheZaraAI repo.

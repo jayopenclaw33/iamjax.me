@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    # Only the live repo publishes. Copies of this repo (TheZaraAI/iamjax.me) must not build.
+    if: github.repository == 'jayopenclaw33/iamjax.me'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
