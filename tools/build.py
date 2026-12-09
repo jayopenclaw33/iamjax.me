@@ -89,6 +89,7 @@ FOOT = '''<footer class="foot">
       <div><h4>Elsewhere</h4><ul>
         <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
         <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
         <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
         <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
         <li><a href="/legal/privacy.html">Privacy</a></li>
@@ -244,7 +245,10 @@ def blog_index(posts):
   <p class="kicker">Daily takes, guides and the Friday brief</p>
   <h1 style="max-width:16ch">Security <span class="serif grad">Briefs</span> and Guides</h1>
   <p class="lede">{BLOG_DESC}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem 1.25rem">
   <a class="rss" href="/feed.xml">{RSS_ICON}Subscribe via RSS</a>
+  <a class="rss" href="https://thezaraai.substack.com/" rel="noopener me">Get these by email on Substack</a>
+  </div>
 </header>
 <main id="main" class="wrap" style="padding-bottom:5rem">
   <div class="briefs">
@@ -339,6 +343,7 @@ def llms(posts):
         f"- [{BLOG_NAME}]({SITE}/blog/): short daily takes, guides and the weekly Friday Security Brief on cybersecurity and AI security",
         f"- [RSS feed]({SITE}/feed.xml)",
         "- [TheZaraAI](https://thezaraai.com): Jax's company, for consulting and implementation work",
+        "- [Jax Scott on Substack](https://thezaraai.substack.com/): the same daily takes as short email letters",
         "",
         "## Profiles elsewhere",
         "- [RSA Conference](https://www.rsaconference.com/experts/jax-scott)",

@@ -22,6 +22,7 @@
 - [Security Briefs and Guides](https://iamjax.me/blog/): short daily takes, guides and the weekly Friday Security Brief on cybersecurity and AI security
 - [RSS feed](https://iamjax.me/feed.xml)
 - [TheZaraAI](https://thezaraai.com): Jax's company, for consulting and implementation work
+- [Jax Scott on Substack](https://thezaraai.substack.com/): the same daily takes as short email letters
 
 ## Profiles elsewhere
 - [RSA Conference](https://www.rsaconference.com/experts/jax-scott)
