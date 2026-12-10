@@ -24,6 +24,8 @@ set -euo pipefail
 LIVE_URL=${LIVE_URL:-https://github.com/jayopenclaw33/iamjax.me.git}
 MIRROR_URL=${MIRROR_URL:-https://github.com/TheZaraAI/iamjax.me.git}
 LIVE_REPO=${LIVE_REPO:-jayopenclaw33/iamjax.me}       # for the "publish now" request; empty skips it
+LIVE_SITE=${LIVE_SITE-https://iamjax.me}                # where today's post should be; empty skips the late-publisher check
+NUDGE_FROM_HOUR=${NUDGE_FROM_HOUR:-5}                   # US Eastern hour from which today's post is due
 SYNC_DIR=${SYNC_DIR:-"$HOME/Library/Application Support/iamjax-sync/repo"}
 LOG=${SYNC_LOG:-"$HOME/Library/Logs/iamjax-sync.log"}
 MAX_FILES=${MAX_FILES:-30}
@@ -80,6 +82,32 @@ git fetch -q origin main
 git fetch -q mirror main
 live=$(git rev-parse origin/main)
 mirror=$(git rev-parse mirror/main)
+
+# GitHub can run the scheduled publisher many hours late (14 hours on 2026-12-09), and the day's
+# Substack letter links to the post from 9 AM Eastern. So if today's post is in the live repo, is
+# due, and its page answers 404, ask the publisher to run now. At most one request every 50 minutes.
+nudge_publisher() {
+  [ -n "$LIVE_REPO" ] && [ -n "$LIVE_SITE" ] || return 0
+  command -v gh >/dev/null 2>&1 && command -v curl >/dev/null 2>&1 || return 0
+  local today hour f slug code stamp
+  today=$(TZ=America/New_York date +%F); hour=$(TZ=America/New_York date +%H)
+  [ "$((10#$hour))" -ge "$NUDGE_FROM_HOUR" ] || return 0
+  f=$(git ls-tree --name-only origin/main content/posts/ | grep -E "^content/posts/$today-[a-z0-9-]+\.html$" | head -1 || true)
+  [ -n "$f" ] || return 0
+  slug=$(git show "origin/main:$f" | sed -n 's/^slug: *\([a-z0-9-]*\) *$/\1/p' | head -1 || true)
+  [ -n "$slug" ] || return 0
+  code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$LIVE_SITE/blog/$slug/" 2>/dev/null || true)
+  [ "$code" = "404" ] || return 0
+  stamp="$(dirname "$SYNC_DIR")/last-nudge"
+  if [ -f "$stamp" ] && [ -n "$(find "$stamp" -mmin -50 2>/dev/null)" ]; then return 0; fi
+  : > "$stamp"
+  if gh workflow run daily-publish.yml -R "$LIVE_REPO" >/dev/null 2>&1; then
+    say "today's post ($slug) was not live yet; asked the daily publisher to run"
+  else
+    say "today's post ($slug) is not live and the daily publisher could not be started"
+  fi
+}
+nudge_publisher
 
 [ "$live" = "$mirror" ] && exit 0
 

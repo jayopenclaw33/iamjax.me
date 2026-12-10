@@ -130,5 +130,32 @@ post 2027-01-16 sync-test-dirty > "$T/wm/content/posts/2027-01-16-sync-test-dirt
 fresh; before=$(head_of "$T/live.git"); head -c 300000 /dev/zero | tr '\0' 'a' > "$T/wm/content/substack/2027-01-17-sync-test-big.html"; commit "$T/wm" "huge"; run; rc=$?
 [ $rc -eq 2 ] && [ "$(head_of "$T/live.git")" = "$before" ] && ok "oversized file refused" || fail "oversized (rc=$rc)"
 
+# Late publisher: stand-in gh and curl on PATH. curl answers with $CODE; gh leaves a mark when called.
+mkdir -p "$T/bin"
+printf '#!/bin/bash\necho "$@" >> "%s/gh.calls"\n' "$T" > "$T/bin/gh"
+printf '#!/bin/bash\nprintf "%%s" "$(cat "%s/code")"\n' "$T" > "$T/bin/curl"
+chmod +x "$T/bin/gh" "$T/bin/curl"
+nudge() {   # runs the script with the late-publisher check switched on
+  PATH="$T/bin:$PATH" NUDGE_FROM_HOUR=0 LIVE_SITE="https://example.invalid" LIVE_URL="$T/live.git" MIRROR_URL="$T/mirror.git" \
+    LIVE_REPO="owner/repo" SYNC_DIR="$T/sync/repo" SYNC_LOG="$T/sync.log" bash "$SRC/tools/sync-mirror.sh" >/dev/null 2>&1
+}
+calls() { [ -f "$T/gh.calls" ] && wc -l < "$T/gh.calls" | tr -d ' ' || echo 0; }
+today=$(TZ=America/New_York date +%F)
+
+drop_today() { rm -f "$T/wl/content/posts/$today-"*.html; }   # the real site may have a post dated today
+fresh; rm -f "$T/gh.calls" "$T/sync/last-nudge"; echo 404 > "$T/code"; drop_today
+post "$today" nudge-test > "$T/wl/content/posts/$today-other-file-name.html"; commit "$T/wl" "today's post"; nudge; rc=$?
+[ $rc -eq 0 ] && [ "$(calls)" = 1 ] && grep -q "nudge-test" "$T/sync.log" && ok "today's post not live: publisher asked to run" || fail "late publisher (rc=$rc calls=$(calls))"
+nudge; [ "$(calls)" = 1 ] && ok "no second request inside 50 minutes" || fail "repeat request (calls=$(calls))"
+
+rm -f "$T/gh.calls" "$T/sync/last-nudge"; echo 200 > "$T/code"; nudge
+[ "$(calls)" = 0 ] && ok "today's post already live: no request" || fail "request when live (calls=$(calls))"
+
+rm -f "$T/gh.calls" "$T/sync/last-nudge"; echo 000 > "$T/code"; nudge
+[ "$(calls)" = 0 ] && ok "site unreachable: no request" || fail "request when offline (calls=$(calls))"
+
+fresh; rm -f "$T/gh.calls" "$T/sync/last-nudge"; echo 404 > "$T/code"; drop_today; echo x > "$T/wl/README-test.txt"; commit "$T/wl" "no post today"; nudge
+[ "$(calls)" = 0 ] && ok "no post dated today: no request" || fail "request with no post today (calls=$(calls))"
+
 echo; [ -f "$T/sync.log" ] && tail -n 2 "$T/sync.log"
 echo "failures: $fails"; exit $fails
