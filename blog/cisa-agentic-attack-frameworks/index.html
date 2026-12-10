@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CISA on AI Attack Frameworks: The Fixes Are Basics | Jax Scott</title>
+<meta name="description" content="CISA says AI-driven attack frameworks do not change attacker techniques, only speed and scale. What the alert recommends, and what to do about AI attacks.">
+<link rel="canonical" href="https://iamjax.me/blog/cisa-agentic-attack-frameworks/">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="CISA on AI Attack Frameworks: The Fixes Are Basics | Jax Scott">
+<meta property="og:description" content="CISA says AI-driven attack frameworks do not change attacker techniques, only speed and scale. What the alert recommends, and what to do about AI attacks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iamjax.me/blog/cisa-agentic-attack-frameworks/">
+<meta property="og:image" content="https://iamjax.me/assets/img/og-jax-scott.jpg">
+<meta property="og:image:alt" content="Jax Scott, AI security keynote speaker">
+<meta property="og:site_name" content="Jax Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@the_Zaraai">
+<link rel="alternate" type="application/rss+xml" title="Security Briefs and Guides by Jax Scott" href="https://iamjax.me/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8b96a'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='url(%23g)'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-12-10"><meta name="author" content="Jax Scott"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CISA on AI Attack Frameworks: The Fixes Are Basics", "description": "CISA says AI-driven attack frameworks do not change attacker techniques, only speed and scale. What the alert recommends, and what to do about AI attacks.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": "https://iamjax.me/blog/cisa-agentic-attack-frameworks/", "url": "https://iamjax.me/blog/cisa-agentic-attack-frameworks/", "image": "https://iamjax.me/assets/img/og-jax-scott.jpg", "keywords": "CISA, Agentic AI security, AI-powered attacks, Patch management, Phishing-resistant MFA, Incident response", "about": [{"@type": "Thing", "name": "CISA"}, {"@type": "Thing", "name": "Agentic AI security"}, {"@type": "Thing", "name": "AI-powered attacks"}, {"@type": "Thing", "name": "Patch management"}, {"@type": "Thing", "name": "Phishing-resistant MFA"}, {"@type": "Thing", "name": "Incident response"}], "inLanguage": "en-US", "isPartOf": {"@type": "Blog", "name": "Security Briefs and Guides", "url": "https://iamjax.me/blog/"}, "author": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/", "jobTitle": "AI Security Keynote Speaker and Founder of TheZaraAI", "worksFor": {"@type": "Organization", "name": "TheZaraAI", "url": "https://thezaraai.com"}}, "publisher": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamjax.me/"}, {"@type": "ListItem", "position": 2, "name": "Security Briefs and Guides", "item": "https://iamjax.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "CISA on AI Attack Frameworks: The Fixes Are Basics", "item": "https://iamjax.me/blog/cisa-agentic-attack-frameworks/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="mesh" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><span class="dot"></span>Jax Scott</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#talks">Talks</a></li>
+    <li><a href="/speaker/">Speaker Kit</a></li>
+    <li><a href="/blog/">Security Brief</a></li>
+    <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="/#book">Book Jax</a>
+</nav>
+<header class="article-hero wrap" style="max-width:760px">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Security Briefs and Guides</a></p>
+  <p class="kicker">Daily Take &middot; <time datetime="2026-12-10">December 10, 2026</time></p>
+  <h1>CISA on AI Attack Frameworks: The Fixes Are Basics</h1>
+  <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
+    <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
+</header>
+<main id="main" class="article">
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>CISA has responded to numerous incidents</b> involving agentic offensive frameworks, according to <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">its alert</a>, last revised December 8, 2026.</li>
+    <li><b>The tools do not change the techniques.</b> CISA says they do not change attacker tactics or the vulnerabilities targeted. They raise speed and scale.</li>
+    <li><b>The fixes are basics:</b> less exposure, faster patching, phishing-resistant MFA, least privilege, segmentation, logging and a rehearsed response plan.</li>
+    <li><b>My take:</b> the basics were always the answer. AI removed the grace period for skipping them.</li>
+  </ul>
+</section>
+
+<p>If you are asking what to do about AI-powered attacks, the US government's answer is to do the security basics faster and more completely than you do today. CISA's alert on agentic offensive frameworks does not recommend a new product category. It recommends less exposure, quicker patching, stronger login protection and a response plan you have actually practiced.</p>
+
+<h2>What is an agentic offensive framework?</h2>
+<p>CISA defines agentic offensive frameworks, or AOFs, as offensive frameworks driven by large language models that use AI agents to automate stages of an attack. (The alert's own term for the technology is "super intelligence." I am going to keep calling it AI.) It names five examples: ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI.</p>
+<p>Microsoft describes one of them, CyberStrikeAI, as a platform built for authorized penetration testing. In a report published December 1, it documented an intrusion where an attacker <a href="/blog/ai-attack-13-minutes/">reached three more servers within 13 minutes</a>.</p>
+<p>As of November 2026, CISA says it has observed and responded to numerous incidents involving these frameworks in the United States. The Canadian Centre for Cyber Security contributed to the alert.</p>
+
+<h2>The sentence that matters most</h2>
+<p>CISA writes that AOFs "do not change the tactics, techniques, and procedures (TTPs)" attackers use, or the vulnerabilities they target. What changes is how many organizations get targeted and how varied the attack paths are.</p>
+<p>The attacker is still coming through the unpatched edge device, the reused password and the over-privileged service account. The same attacker can now try more paths against more organizations.</p>
+<p class="why"><b>My take:</b> For years, small and mid-sized organizations survived on obscurity. Nobody had time to work through every path into a 200-person company. An agent has time. If your security plan depends on being too small or too boring to bother with, that plan expired this year.</p>
+
+<h2>What should we do about AI-powered attacks?</h2>
+<p>CISA groups its recommendations into three areas. In plain words:</p>
+<ul>
+  <li><b>Reduce exposure:</b> Limit internet-facing assets. Patch promptly, highest risk first. Adopt phishing-resistant MFA. Apply least privilege. Segment networks.</li>
+  <li><b>Detect better:</b> Collect logs and send them somewhere defenders watch and attackers cannot tamper with. Look for high-volume bursts of activity, disabled security tools and unusual outbound traffic.</li>
+  <li><b>Practice response:</b> Create and rehearse incident response plans. Identify system owners who can take pre-approved containment actions. Practice collecting forensic evidence.</li>
+</ul>
+<p>None of this is new. All of it is harder than it sounds, which is why it is still not done in most places.</p>
+
+<h2>Where I would start on Monday</h2>
+<ul>
+  <li><b>List everything you expose to the internet.</b> Every login page, admin console, VPN and forgotten test server. If nobody can name an owner for one, take it offline.</li>
+  <li><b>Pick who can pull the plug.</b> CISA asks you to designate people authorized to perform pre-approved, tested containment actions. Write down their names and what they may do without a meeting.</li>
+  <li><b>Check where your logs go.</b> If they live only on the server that gets compromised, you will have no record of what happened.</li>
+  <li><b>Run one exercise.</b> CISA lists the scenarios to rehearse: a public-facing exploit, an identity compromise, API authorization abuse, and exposed secrets or credentials. Pick one and walk it through.</li>
+</ul>
+<p>If you want an outside read on where you stand, my team at TheZaraAI runs <a href="https://thezaraai.com/assessments/" rel="noopener">security assessments</a> against exactly these fundamentals.</p>
+
+<h2>The bottom line</h2>
+<p>AI did not create most of these weaknesses. It is giving attackers the ability to exploit them faster and against more organizations at once. CISA's alert shows the defense is known. "We will get to it next quarter" has stopped being a safe answer.</p>
+<p>Which of the basics on that list has been on your to-do list the longest?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA Alert: Defending Against Malicious Use of Agentic Offensive Frameworks (last revised December 8, 2026)</a></li>
+  <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" rel="noopener">Microsoft Security Blog: Threat actors use AI-assisted framework to target Linux systems (December 1, 2026)</a></li>
+</ul>
+<ul class="tags"><li>CISA</li><li>Agentic AI security</li><li>AI-powered attacks</li><li>Patch management</li><li>Phishing-resistant MFA</li><li>Incident response</li></ul>
+<div class="card cta-box">
+  <p class="kicker">Need this in front of your team?</p>
+  <p style="font-size:1.15rem;color:var(--ink)">I brief boards, security teams and conference stages on exactly this kind of threat. For hands-on help securing your AI, my team at TheZaraAI does the work.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="/#book">Book Jax to speak</a><a class="btn btn-ghost" href="https://thezaraai.com" rel="noopener">Visit TheZaraAI &#8599;</a></div>
+</div>
+<p style="margin-top:2rem"><a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7v-2zm0-7a16 16 0 0 1 16 16h-2A14 14 0 0 0 4 6V4zm2 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Subscribe to the Security Briefs and Guides RSS feed</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h4>Jax Scott</h4><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h4>Work</h4><ul>
+        <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
+        <li><a href="/#book">Book a keynote</a></li>
+        <li><a href="/speaker/">Speaker kit and bios</a></li>
+        <li><a href="/women-in-ai-security/">Women in AI security</a></li>
+        <li><a href="/#talks">Talks</a></li></ul></div>
+      <div><h4>Read + listen</h4><ul>
+        <li><a href="/blog/">Friday Security Brief</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/#podcast">2 Cyber Chicks</a></li>
+        <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
+        <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
+        <li><a href="/legal/privacy.html">Privacy</a></li>
+        <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    </div>
+    <p class="big grad">IAMJAX.ME</p>
+    <p class="copy">&copy; <span data-year>2026</span> Jax Scott. Speaking enquiries: <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
