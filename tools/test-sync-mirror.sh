@@ -21,7 +21,7 @@ fresh() {   # two bare repos holding the same commit, plus a working clone of ea
   git clone -q "$T/live.git" "$T/wl"; git clone -q "$T/mirror.git" "$T/wm"
 }
 run() {     # runs the script, returns its exit code
-  DISCARD_MIRROR="${DISCARD_MIRROR:-}" LIVE_URL="$T/live.git" MIRROR_URL="$T/mirror.git" LIVE_REPO="" SYNC_DIR="$T/sync/repo" SYNC_LOG="$T/sync.log" \
+  DISCARD_MIRROR="${DISCARD_MIRROR:-}" LIVE_URL="$T/live.git" MIRROR_URL="$T/mirror.git" LIVE_REPO="" LIVE_SITE="" SYNC_DIR="$T/sync/repo" SYNC_LOG="$T/sync.log" \
     bash "$SRC/tools/sync-mirror.sh" >/dev/null 2>&1
 }
 head_of() { git --git-dir="$1" rev-parse main; }
@@ -129,6 +129,55 @@ post 2027-01-16 sync-test-dirty > "$T/wm/content/posts/2027-01-16-sync-test-dirt
 
 fresh; before=$(head_of "$T/live.git"); head -c 300000 /dev/zero | tr '\0' 'a' > "$T/wm/content/substack/2027-01-17-sync-test-big.html"; commit "$T/wm" "huge"; run; rc=$?
 [ $rc -eq 2 ] && [ "$(head_of "$T/live.git")" = "$before" ] && ok "oversized file refused" || fail "oversized (rc=$rc)"
+
+# Late publisher: stand-in gh and curl on PATH. curl answers with the code in $T/code and exits
+# non-zero for 000, as the real one does offline; both record how they were called.
+mkdir -p "$T/bin"
+printf '#!/bin/bash\necho "$@" >> "%s/gh.calls"\n' "$T" > "$T/bin/gh"
+printf '#!/bin/bash\necho "${@: -1}" >> "%s/curl.urls"\nc=$(cat "%s/code"); printf "%%s" "$c"; [ "$c" != 000 ]\n' "$T" "$T" > "$T/bin/curl"
+chmod +x "$T/bin/gh" "$T/bin/curl"
+nudge() {   # runs the script with the late-publisher check switched on
+  PATH="$T/bin:$PATH" NUDGE_FROM_HOUR="${FROM:-0}" LIVE_SITE="https://example.invalid" LIVE_URL="$T/live.git" MIRROR_URL="$T/mirror.git" \
+    LIVE_REPO="owner/repo" SYNC_DIR="$T/sync/repo" SYNC_LOG="$T/sync.log" bash "$SRC/tools/sync-mirror.sh" >/dev/null 2>&1
+}
+calls() { [ -f "$T/gh.calls" ] && wc -l < "$T/gh.calls" | tr -d ' ' || echo 0; }
+clear() { rm -f "$T/gh.calls" "$T/curl.urls" "$T/sync/last-nudge"; }
+today=$(TZ=America/New_York date +%F)
+with_post() {   # a fresh pair of repos whose only post dated today is the one named
+  fresh; clear; rm -f "$T/wl/content/posts/$today-"*.html      # the real site may have a post dated today
+  post "$today" nudge-test > "$T/wl/content/posts/$today-other-file-name.html"; commit "$T/wl" "today's post"
+}
+
+with_post; echo 404 > "$T/code"; nudge; rc=$?
+[ $rc -eq 0 ] && [ "$(calls)" = 1 ] && grep -qx "workflow run daily-publish.yml -R owner/repo" "$T/gh.calls" \
+  && grep -qx "https://example.invalid/blog/nudge-test/" "$T/curl.urls" && grep -q "nudge-test" "$T/sync.log" \
+  && ok "today's post not live: publisher asked to run" || fail "late publisher (rc=$rc calls=$(calls))"
+nudge; [ "$(calls)" = 1 ] && ok "no second request inside 50 minutes" || fail "repeat request (calls=$(calls))"
+printf '%s\n%s\n%s\n' "$today" "$today" "$today" > "$T/sync/last-nudge"; touch -t 202001010000 "$T/sync/last-nudge"; nudge
+[ "$(calls)" = 1 ] && ok "no fourth request in one day" || fail "daily cap (calls=$(calls))"
+printf '2020-01-01\n2020-01-01\n2020-01-01\n' > "$T/sync/last-nudge"; touch -t 202001010000 "$T/sync/last-nudge"; nudge
+[ "$(calls)" = 2 ] && ok "earlier days do not count toward the cap" || fail "cap across days (calls=$(calls))"
+
+with_post; echo 200 > "$T/code"; nudge
+[ "$(calls)" = 0 ] && [ -s "$T/curl.urls" ] && ok "today's post already live: no request" || fail "request when live (calls=$(calls))"
+
+with_post; echo 000 > "$T/code"; nudge; rc=$?
+[ $rc -eq 0 ] && [ "$(calls)" = 0 ] && [ -s "$T/curl.urls" ] && ok "site unreachable: no request" || fail "request when offline (rc=$rc calls=$(calls))"
+
+with_post; echo 404 > "$T/code"; FROM=25 nudge
+[ "$(calls)" = 0 ] && [ ! -s "$T/curl.urls" ] && ok "before the due hour: no check, no request" || fail "hour gate (calls=$(calls))"
+
+with_post; echo 404 > "$T/code"; sed -i '/^slug:/d' "$T/wl/content/posts/$today-other-file-name.html"; commit "$T/wl" "no slug"; nudge
+[ "$(calls)" = 1 ] && grep -qx "https://example.invalid/blog/other-file-name-$today/" "$T/curl.urls" \
+  && ok "post without a slug: address built the way build.py does" || fail "slug fallback (calls=$(calls))"
+
+with_post; echo 404 > "$T/code"; printf '#!/bin/bash\nexit 1\n' > "$T/bin/gh"; nudge; rc=$?
+[ $rc -eq 0 ] && [ ! -s "$T/sync/last-nudge" ] && grep -q "FAILED to start the daily publisher" "$T/sync.log" \
+  && ok "publisher could not be started: logged, sync carries on, next run retries" || fail "gh failure (rc=$rc)"
+printf '#!/bin/bash\necho "$@" >> "%s/gh.calls"\n' "$T" > "$T/bin/gh"
+
+fresh; clear; echo 404 > "$T/code"; rm -f "$T/wl/content/posts/$today-"*.html; echo x > "$T/wl/README-test.txt"; commit "$T/wl" "no post today"; nudge
+[ "$(calls)" = 0 ] && ok "no post dated today: no request" || fail "request with no post today (calls=$(calls))"
 
 echo; [ -f "$T/sync.log" ] && tail -n 2 "$T/sync.log"
 echo "failures: $fails"; exit $fails

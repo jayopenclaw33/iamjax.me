@@ -142,3 +142,5 @@ The site is served from `jayopenclaw33/iamjax.me`. The cloud jobs (weekly batch,
 - Log: `~/Library/Logs/iamjax-sync.log`. A line starting `REFUSED`, `BUILD FAILED` or `FAILED` needs a person (a refusal also shows a Mac notification). A refused commit stays on the copy, so every later run refuses too. After looking, clear it by running the installed script once by hand with `DISCARD_MIRROR=1`: the live files stay exactly as they are, both repos are brought level without a force push, and anything worth keeping is added again by pull request. Tests: `tools/test-sync-mirror.sh` (run in Docker, see its first lines).
 
 This arrangement ends when the site is served from the TheZaraAI repo.
+
+**Late publisher.** GitHub sometimes runs the scheduled daily publisher many hours late. Every time the sync job runs it also checks whether the post dated today is live. If the post is in the live repo, it is after 5 AM Eastern, and the page answers 404, the sync asks the publisher to run, at most once every 50 minutes. This only works while the Mac is awake.
