@@ -23,7 +23,7 @@ set -euo pipefail
 
 LIVE_URL=${LIVE_URL:-https://github.com/jayopenclaw33/iamjax.me.git}
 MIRROR_URL=${MIRROR_URL:-https://github.com/TheZaraAI/iamjax.me.git}
-LIVE_REPO=${LIVE_REPO:-jayopenclaw33/iamjax.me}       # for the "publish now" request; empty skips it
+LIVE_REPO=${LIVE_REPO-jayopenclaw33/iamjax.me}        # for the "publish now" request; empty skips it
 LIVE_SITE=${LIVE_SITE-https://iamjax.me}                # where today's post should be; empty skips the late-publisher check
 NUDGE_FROM_HOUR=${NUDGE_FROM_HOUR:-5}                   # US Eastern hour from which today's post is due
 SYNC_DIR=${SYNC_DIR:-"$HOME/Library/Application Support/iamjax-sync/repo"}
@@ -84,30 +84,48 @@ live=$(git rev-parse origin/main)
 mirror=$(git rev-parse mirror/main)
 
 # GitHub can run the scheduled publisher many hours late (14 hours on 2026-12-09), and the day's
-# Substack letter links to the post from 9 AM Eastern. So if today's post is in the live repo, is
-# due, and its page answers 404, ask the publisher to run now. At most one request every 50 minutes.
+# Substack letter links to the post from 9 AM Eastern. So if a post dated today is in the live
+# repo, is due, and its page answers 404, ask the publisher to run now. At most one request every
+# 50 minutes and three a day, so a 404 the publisher cannot cure does not keep starting it.
+post_slug() {   # the address build.py gives a post: its front-matter slug, or file name plus date
+  python3 -I -c '
+import re, sys
+name, raw = sys.argv[1], sys.stdin.read()
+m = re.match(r"\s*<!--(.*?)-->", raw, re.S)
+meta = {}
+for line in (m.group(1) if m else "").strip().splitlines():
+    if ":" in line:
+        k, v = line.split(":", 1); meta[k.strip().lower()] = v.strip()
+slug = meta.get("slug") or (re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name) + "-" + meta.get("date", ""))
+print(slug if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) else "")' "$1"
+}
 nudge_publisher() {
   [ -n "$LIVE_REPO" ] && [ -n "$LIVE_SITE" ] || return 0
   command -v gh >/dev/null 2>&1 && command -v curl >/dev/null 2>&1 || return 0
-  local today hour f slug code stamp
+  local today hour f stem slug code stamp late=""
   today=$(TZ=America/New_York date +%F); hour=$(TZ=America/New_York date +%H)
   [ "$((10#$hour))" -ge "$NUDGE_FROM_HOUR" ] || return 0
-  f=$(git ls-tree --name-only origin/main content/posts/ | grep -E "^content/posts/$today-[a-z0-9-]+\.html$" | head -1 || true)
-  [ -n "$f" ] || return 0
-  slug=$(git show "origin/main:$f" | sed -n 's/^slug: *\([a-z0-9-]*\) *$/\1/p' | head -1 || true)
-  [ -n "$slug" ] || return 0
-  code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$LIVE_SITE/blog/$slug/" 2>/dev/null || true)
-  [ "$code" = "404" ] || return 0
-  stamp="$(dirname "$SYNC_DIR")/last-nudge"
+  for f in $(git ls-tree --name-only origin/main content/posts/ | grep -E "^content/posts/$today-[a-z0-9-]+\.html$" || true); do
+    stem=${f#content/posts/}; stem=${stem%.html}
+    slug=$(git show "origin/main:$f" | post_slug "$stem" || true)
+    [ -n "$slug" ] || continue
+    code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$LIVE_SITE/blog/$slug/" 2>/dev/null || true)
+    if [ "$code" = "404" ]; then late=$slug; break; fi
+  done
+  [ -n "$late" ] || return 0
+  stamp="$(dirname "$SYNC_DIR")/last-nudge"        # holds one line per request made today: the date
   if [ -f "$stamp" ] && [ -n "$(find "$stamp" -mmin -50 2>/dev/null)" ]; then return 0; fi
-  : > "$stamp"
-  if gh workflow run daily-publish.yml -R "$LIVE_REPO" >/dev/null 2>&1; then
-    say "today's post ($slug) was not live yet; asked the daily publisher to run"
+  if [ "$(grep -c "^$today$" "$stamp" 2>/dev/null || true)" -ge 3 ]; then return 0; fi
+  # Give gh one minute at most, so a stalled connection cannot hold up the sync below.
+  if perl -e 'alarm shift; exec @ARGV' 60 gh workflow run daily-publish.yml -R "$LIVE_REPO" >/dev/null 2>&1; then
+    grep "^$today$" "$stamp" > "$stamp.new" 2>/dev/null || true      # count only requests that were made
+    echo "$today" >> "$stamp.new"; mv "$stamp.new" "$stamp"
+    say "today's post ($late) was not live yet; asked the daily publisher to run"
   else
-    say "today's post ($slug) is not live and the daily publisher could not be started"
+    say "FAILED to start the daily publisher: today's post ($late) is not live. The next run tries again."
   fi
 }
-nudge_publisher
+nudge_publisher || true     # a problem here must never stop the sync below
 
 [ "$live" = "$mirror" ] && exit 0
 
