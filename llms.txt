@@ -31,6 +31,7 @@
 - [Thinkers360](https://www.thinkers360.com/tl/profiles/view/16205)
 
 ## Recent posts
+- [How to Move From the Military Into Cybersecurity](https://iamjax.me/blog/military-to-cybersecurity/): A practical path from military service to a cybersecurity career: translate your experience, use SkillBridge, get certifications paid for, find your people.
 - [CISA on AI Attack Frameworks: The Fixes Are Basics](https://iamjax.me/blog/cisa-agentic-attack-frameworks/): CISA says AI-driven attack frameworks do not change attacker techniques, only speed and scale. What the alert recommends, and what to do about AI attacks.
 - [What Is the Jax Act? The Bill, Explained by Jax](https://iamjax.me/blog/what-is-the-jax-act/): The Jax Act (H.R. 6036) would credit women who served on Cultural Support Teams with Special Operations Forces. What it does and where it stands now.
 - [AI-Assisted Attack: Three Servers in 13 Minutes](https://iamjax.me/blog/ai-attack-13-minutes/): Microsoft documented an AI-assisted intrusion that reached subscriber data in about seven minutes and three more servers within 13. What that speed means.

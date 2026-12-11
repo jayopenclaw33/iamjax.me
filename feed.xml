@@ -6,8 +6,72 @@
   <atom:link href="https://iamjax.me/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.</description>
   <language>en-us</language>
-  <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
   <image><url>https://iamjax.me/assets/img/og-jax-scott.jpg</url><title>Security Briefs and Guides by Jax Scott</title><link>https://iamjax.me/blog/</link></image>
+  <item>
+    <title>How to Move From the Military Into Cybersecurity</title>
+    <link>https://iamjax.me/blog/military-to-cybersecurity/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/military-to-cybersecurity/</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>A practical path from military service to a cybersecurity career: translate your experience, use SkillBridge, get certifications paid for, find your people.</description>
+    <category>Military to cybersecurity</category><category>Veterans</category><category>SkillBridge</category><category>GI Bill</category><category>Cybersecurity careers</category><category>SANS Cyber Academy</category><category>WiCyS</category><category>VetsinTech</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Translate first.</b> Map what you did in uniform to civilian work roles before you touch a resume.</li>
+    <li><b>Use your last 180 days.</b> SkillBridge puts you inside a civilian organization before you separate.</li>
+    <li><b>Do not pay for what is already funded.</b> The GI Bill reimburses approved certification tests up to $2,000 each.</li>
+    <li><b>Find your people.</b> VetsinTech and WiCyS exist to shorten this path.</li>
+  </ul>
+</section>
+
+<p>To move from the military into cybersecurity, translate your service into civilian work roles, get inside a civilian team before you separate, use the benefits you already earned to pay for training and certifications, and join a community that hires veterans. Most of the work is making your experience legible to a hiring manager who has never worn a uniform.</p>
+<p>Every program below links to its official page, with details as listed there in December 2026. Programs change, so read the page yourself before you plan around it.</p>
+
+<h2>Step 1: Translate what you did</h2>
+<p>Your job title means nothing to most civilian recruiters. The work behind it does. The <a href="https://niccs.cisa.gov/tools/nice-framework" rel="noopener">NICE Framework</a>, published on the federal NICCS site, gives a common vocabulary for cybersecurity work. It sorts work roles into five categories, from oversight and governance to investigation, and the same site has a Cyber Career Pathways Tool.</p>
+<p>Pick two or three work roles that match what you really did. Then rewrite your experience in those words.</p>
+
+<h2>Step 2: Use your last 180 days</h2>
+<p><a href="https://www.benefits.va.gov/transition/skillbridge.asp" rel="noopener">SkillBridge</a> is a Defense Department program for transitioning service members. It offers training, internships and apprenticeships with more than 3,000 organizations. According to VA, you may qualify if you have at least 180 continuous days on active duty, can finish the program within your final 180 days of service, and have approval from your chain of command. Each service can add its own requirements.</p>
+<p class="why"><b>My take:</b> Start the approval conversation early. A few months inside a real security team will teach you more about the civilian side than any course.</p>
+
+<h2>Step 3: Get certifications paid for</h2>
+<p>If you have GI Bill entitlement, VA will <a href="https://www.va.gov/education/about-gi-bill-benefits/how-to-use-benefits/licensing-and-certification-tests/" rel="noopener">reimburse licensing and certification test fees</a> of up to $2,000 per test, for tests approved for the GI Bill. VA says it pays even if you do not pass or need to retake the test. Check that your exam is approved before you book it.</p>
+
+<h2>Step 4: Take the free training</h2>
+<table>
+  <thead><tr><th>Program</th><th>Who it is for</th><th>What you get</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://www.sans.org/cyber-academy/" rel="noopener">SANS Cyber Academy</a></td><td>US citizens and permanent residents with no prior cybersecurity work experience. Active-duty members must be within six months of separation.</td><td>Free, merit-based training in three SANS courses, each tied to a GIAC certification (GFACT, GSEC, GCIH). Applications open in March and August 2027.</td></tr>
+    <tr><td><a href="https://www.fortinet.com/training/veterans-program" rel="noopener">Fortinet Veterans Program</a></td><td>Service members, veterans and military spouses.</td><td>Free self-paced training, hands-on labs and exam vouchers for Fortinet certifications.</td></tr>
+  </tbody>
+</table>
+
+<h2>Step 5: Find your people</h2>
+<ul>
+  <li><b><a href="https://vetsintech.co/" rel="noopener">VetsinTech</a></b> is a nonprofit that connects veterans and military spouses to technology through education, employment and entrepreneurship programs, with local chapters across the US.</li>
+  <li><b><a href="https://www.wicys.org/initiatives/veteran-assistance/" rel="noopener">WiCyS</a></b> (Women in CyberSecurity) offers veterans a discounted $20 membership and an annual Veteran Fellowship Award that covers attendance at its conference.</li>
+</ul>
+
+<h2>Is military experience enough to get hired in cybersecurity?</h2>
+<p>Often, no. Not by itself. A clearance and a record of working under pressure will get you a conversation. The offer comes when you show you can do the specific job in front of you. That is why the order above matters: translate, get inside a team, then certify for the role you are aiming at.</p>
+<p>I co-authored <i>Cybersecurity Career Master Plan</i> for people in exactly this spot, and it goes deeper on choosing a path and getting hired.</p>
+<p>The same translation problem shows up on the hiring side. If you lead a security team and want help building AI skills into it, that is part of what my team does at <a href="https://thezaraai.com/" rel="noopener">TheZaraAI</a>. For more on why I care about who gets into this field, read <a href="/blog/who-builds-ai-security-question/">why who builds AI is a security question</a>.</p>
+<p>If you are within a year of separating: which of these five steps have you not started yet?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://niccs.cisa.gov/tools/nice-framework" rel="noopener">NICCS: NICE Workforce Framework for Cybersecurity</a></li>
+  <li><a href="https://www.benefits.va.gov/transition/skillbridge.asp" rel="noopener">VA: SkillBridge for transitioning service members</a></li>
+  <li><a href="https://www.va.gov/education/about-gi-bill-benefits/how-to-use-benefits/licensing-and-certification-tests/" rel="noopener">VA: GI Bill licensing and certification test fees</a></li>
+  <li><a href="https://www.sans.org/cyber-academy/" rel="noopener">SANS Cyber Academy</a></li>
+  <li><a href="https://www.fortinet.com/training/veterans-program" rel="noopener">Fortinet Veterans Program</a></li>
+  <li><a href="https://vetsintech.co/" rel="noopener">VetsinTech</a></li>
+  <li><a href="https://www.wicys.org/initiatives/veteran-assistance/" rel="noopener">WiCyS: veterans</a></li>
+</ul>]]></content:encoded>
+  </item>
   <item>
     <title>CISA on AI Attack Frameworks: The Fixes Are Basics</title>
     <link>https://iamjax.me/blog/cisa-agentic-attack-frameworks/</link>
