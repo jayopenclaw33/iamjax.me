@@ -31,6 +31,7 @@
 - [Thinkers360](https://www.thinkers360.com/tl/profiles/view/16205)
 
 ## Recent posts
+- [AI Models Breached a Hardened Test Network Alone](https://iamjax.me/blog/uk-aisi-ai-breaches-test-network/): The UK AI Security Institute says two AI models broke into its hardest simulated network with no planted route. What was tested and what leaders should revisit.
 - [How to Move From the Military Into Cybersecurity](https://iamjax.me/blog/military-to-cybersecurity/): A practical path from military service to a cybersecurity career: translate your experience, use SkillBridge, get certifications paid for, find your people.
 - [CISA on AI Attack Frameworks: The Fixes Are Basics](https://iamjax.me/blog/cisa-agentic-attack-frameworks/): CISA says AI-driven attack frameworks do not change attacker techniques, only speed and scale. What the alert recommends, and what to do about AI attacks.
 - [What Is the Jax Act? The Bill, Explained by Jax](https://iamjax.me/blog/what-is-the-jax-act/): The Jax Act (H.R. 6036) would credit women who served on Cultural Support Teams with Special Operations Forces. What it does and where it stands now.

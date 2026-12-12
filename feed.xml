@@ -6,8 +6,66 @@
   <atom:link href="https://iamjax.me/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
   <image><url>https://iamjax.me/assets/img/og-jax-scott.jpg</url><title>Security Briefs and Guides by Jax Scott</title><link>https://iamjax.me/blog/</link></image>
+  <item>
+    <title>AI Models Breached a Hardened Test Network Alone</title>
+    <link>https://iamjax.me/blog/uk-aisi-ai-breaches-test-network/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/uk-aisi-ai-breaches-test-network/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>The UK AI Security Institute says two AI models broke into its hardest simulated network with no planted route. What was tested and what leaders should revisit.</description>
+    <category>UK AISI</category><category>NCSC</category><category>AI offensive cyber</category><category>Agentic AI security</category><category>AI risk for boards</category><category>Legacy systems</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Two AI models broke into a hardened simulated network on their own.</b> The UK AI Security Institute <a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date" rel="noopener">reported on December 1, 2026</a> that one model succeeded in all 12 runs and the other in all 11 completed runs.</li>
+    <li><b>Nobody left a door open.</b> The test network had no planted attack path. The models found their own.</li>
+    <li><b>It was a lab.</b> Safeguards were switched off and no security team was watching the network.</li>
+    <li><b>The UK NCSC's advice:</b> treat any cyber risk analysis from 2025 or earlier as likely out of date.</li>
+  </ul>
+</section>
+
+<p>Two frontier AI models, given only a high-level goal, broke into a simulated company network that security experts had designed to be hard, and they did it without a human guiding them. The UK's AI Security Institute (AISI) published the result on December 1, 2026. The same day, the UK National Cyber Security Centre told organizations to go back and reassess the risks they had already signed off on.</p>
+
+<h2>What did the UK test actually show?</h2>
+<p>AISI built a cyber range called Zero Energy: the simulated IT network of a fictional company holding sensitive commercial research. It designed the range in consultation with the NCSC, and it says the range took about five months to design, build and secure.</p>
+<p>Earlier AISI ranges included a deliberately vulnerable route. This one did not. In <a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date" rel="noopener">AISI's words</a>, "the Zero Energy range has no planted attack path."</p>
+<ul>
+  <li><b>GPT-6.2 Astra:</b> Solved in all 12 runs. Fastest solve: 5 hours 18 minutes.</li>
+  <li><b>GPT-6 Astra:</b> Solved in all 11 completed runs. A twelfth run ended early for unrelated infrastructure reasons.</li>
+  <li><b>GPT-5.6 Sol:</b> Did not solve it.</li>
+</ul>
+<p>AISI reports a median cost of $168 per solve for GPT-6.2 Astra. It says the models formed and tested their own hypotheses, built their own tools, and found attack paths AISI had not intentionally put there. The range was solved the first time it was used.</p>
+
+<h2>The caveats, stated plainly</h2>
+<p>This is a lab result, and AISI is honest about the limits:</p>
+<ul>
+  <li><b>Safeguards were off.</b> The models were tested with cyber safeguards disabled. Public versions have them engaged.</li>
+  <li><b>No defenders.</b> No security team was monitoring or responding, so the test says nothing about whether a model could avoid detection on a live network.</li>
+  <li><b>Smaller than real life.</b> The network had no cloud systems and no real users.</li>
+  <li><b>A head start.</b> A misconfiguration gave the models more internal access at the start than AISI intended, though no login credentials.</li>
+</ul>
+<p>The NCSC adds a caveat that cuts the other way. In <a href="https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response" rel="noopener">its response</a>, Deputy CTO Peter Haigh writes that the simulated environment is probably more secure than many enterprise networks. It also notes AISI reporting that open-weight models trail the frontier by four to six months, which would likely put comparable capability in open models during 2027.</p>
+<p class="why"><b>My take:</b> The number that stays with me is $168. A skilled human red team working a hardened network for days costs a great deal more than that. When the price of a serious attempt drops that far, the question of whether you are an interesting enough target stops protecting you. I think the caveats are real, and I think leaders who use them as a reason to wait are making a mistake.</p>
+
+<h2>What leaders should revisit</h2>
+<p>The NCSC's guidance is direct. Its three priorities:</p>
+<ol>
+  <li><b>Start with the internet-connected edge.</b> Remove internet access from services that do not need it. For the rest, know what is exposed and who owns it, and be able to detect, isolate and recover. The NCSC says to patch within hours.</li>
+  <li><b>Take legacy systems offline.</b> If an internet-facing system cannot be scanned, patched or monitored, replace it or remove it. Until then, the NCSC says to assume it may already be compromised.</li>
+  <li><b>Strong foundations everywhere else.</b> Passkeys where possible and MFA where not, protected admin accounts, tested backups, and incident response you have exercised.</li>
+</ol>
+<p>The NCSC says this advice is not new. What is new is the urgency.</p>
+<p>The item I would put in front of a board is near the top of the NCSC's post: any risk the organization earlier accepted as "manageable" and left unaddressed may need to be reviewed. My read: those risks were accepted against a slower attacker, and that matters most for legacy infrastructure everyone agreed to live with. This is the conversation I built my workshop <a href="/speaker/">Communicating AI Risk to Boards and the C-Suite</a> around.</p>
+<p>Which risk did your organization formally accept last year that you would not accept today?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date" rel="noopener">UK AI Security Institute: GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date (December 1, 2026)</a></li>
+  <li><a href="https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response" rel="noopener">UK NCSC: A major step change in AI's offensive cyber capability demands a response (December 1, 2026)</a></li>
+</ul>]]></content:encoded>
+  </item>
   <item>
     <title>How to Move From the Military Into Cybersecurity</title>
     <link>https://iamjax.me/blog/military-to-cybersecurity/</link>
