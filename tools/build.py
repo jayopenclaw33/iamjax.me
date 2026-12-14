@@ -204,7 +204,7 @@ def post_page(p):
   <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
     <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
 </header>
-<main id="main" class="article">
+<main id="main" tabindex="-1" class="article">
 {p["body"]}
 <ul class="tags">{tags}</ul>
 <div class="card cta-box">
@@ -251,7 +251,7 @@ def blog_index(posts):
   <a class="rss" href="https://thezaraai.substack.com/" rel="noopener me">Get these by email on Substack</a>
   </div>
 </header>
-<main id="main" class="wrap" style="padding-bottom:5rem">
+<main id="main" tabindex="-1" class="wrap" style="padding-bottom:5rem">
   <div class="briefs">
 {cards}
   </div>
@@ -299,6 +299,9 @@ def feed(posts):
 '''
 
 
+ACCESSIBILITY_UPDATED = "2026-12-14"  # change when legal/accessibility.html changes
+
+
 def sitemap(posts):
     today = build_date().isoformat()
     home = posts[0]["date"] if posts else today  # the homepage lists the newest posts, so it changes with them
@@ -306,7 +309,8 @@ def sitemap(posts):
             (f"{SITE}/women-in-ai-security/", WOMEN_UPDATED, "0.9"),
             (f"{SITE}/blog/", posts[0]["date"] if posts else today, "0.9")]
     urls += [(p["url"], p["date"], "0.8") for p in posts]
-    urls += [(f"{SITE}/legal/{n}.html", "2026-11-06", "0.2") for n in ("privacy", "terms", "disclaimer", "refund-policy", "accessibility")]
+    urls += [(f"{SITE}/legal/{n}.html", "2026-11-06", "0.2") for n in ("privacy", "terms", "disclaimer", "refund-policy")]
+    urls += [(f"{SITE}/legal/accessibility.html", ACCESSIBILITY_UPDATED, "0.3")]
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{m}</lastmod><priority>{pr}</priority></url>" for u, m, pr in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 

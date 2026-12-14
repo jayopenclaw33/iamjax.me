@@ -55,7 +55,7 @@
     .legal-nav a:hover { text-decoration: underline; }
     .site-footer { background: var(--black); border-top: 1px solid var(--border); padding: 24px 40px; text-align: center; }
     .site-footer p { color: var(--gray); font-size: 0.8rem; margin-bottom: 0.5rem; }
-    .site-footer a { color: var(--gray); text-decoration: none; }
+    .site-footer a { color: var(--gray); text-decoration: underline; text-underline-offset: 3px; }
     .site-footer a:hover { color: var(--amber); }
     @media (max-width: 640px) {
       .nav-inner { padding: 16px 20px; }
@@ -69,6 +69,7 @@
     }
     .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--white); color: var(--black); padding: 10px 16px; border-radius: 8px; }
     .skip-link:focus { left: 8px; }
+    main:focus { outline: none; }
     a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
   </style>
 </head>
@@ -78,11 +79,11 @@
 <nav>
   <div class="nav-inner">
     <a href="/" class="nav-logo">Jax Scott<span class="dot">.</span></a>
-    <a href="/" class="nav-home">← Back to Home</a>
+    <a href="/" class="nav-home"><span aria-hidden="true">← </span>Back to Home</a>
   </div>
 </nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="legal-hero">
   <h1>Refund <span>Policy</span></h1>
   <p class="meta">Last Updated: March 19, 2026 &nbsp;|&nbsp; Effective Date: March 19, 2026</p>

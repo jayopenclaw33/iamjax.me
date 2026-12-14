@@ -35,6 +35,7 @@ a{color:inherit;}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px;}
 .skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;}
 .skip:focus{left:8px;}
+main:focus{outline:none;}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 
 /* ---------- atmosphere layers ---------- */
@@ -341,15 +342,19 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;}
 @media (max-width:900px){.kit-hero{grid-template-columns:1fr;}.kit-photo{order:-1;max-width:300px;justify-self:start;}.facts{grid-template-columns:1fr 1fr;}}
 @media (max-width:620px){.facts,.cols{grid-template-columns:1fr;}.bio,.cols .card{padding:1.3rem 1.25rem;}}
 /* pause motion control (WCAG 2.2.2), added by assets/site.js */
-html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused !important;}
-.motion-toggle{position:fixed;left:16px;bottom:16px;z-index:140;display:inline-flex;align-items:center;gap:.45rem;
+html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused !important;transition:none !important;scroll-behavior:auto !important;}
+html.motion-paused [data-reveal]{opacity:1;transform:none;filter:none;}
+html.motion-paused .h1 .line span{transform:none;}
+html.motion-paused .stage,html.motion-paused .card{transform:none !important;}
+.motion-toggle{position:fixed;left:16px;bottom:16px;z-index:160;display:inline-flex;align-items:center;gap:.45rem;
   font:600 .78rem/1 var(--sans);letter-spacing:.04em;color:var(--ink);background:rgba(10,11,18,.85);border:1px solid var(--line-2);
   border-radius:999px;padding:.55rem .85rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
 .motion-toggle:hover{border-color:var(--ink);}
 .motion-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 .motion-toggle svg{width:12px;height:12px;fill:currentColor;}
 @media (prefers-reduced-motion:reduce){.motion-toggle{display:none;}}
-@media (max-width:560px){body:has(.consent) .motion-toggle{display:none;}}
+/* while the cookie banner is open on narrower screens it fills the bottom edge, so the control moves under the nav */
+@media (max-width:980px){body:has(.consent) .motion-toggle{bottom:auto;top:96px;}}
 
 /* consent banner (assets/analytics.js) */
 .consent{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:150;width:min(calc(100% - 24px),640px);

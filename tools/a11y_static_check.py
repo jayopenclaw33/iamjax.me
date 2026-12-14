@@ -60,10 +60,12 @@ def check_page(path, f):
         fail(path, "must have exactly one <main>")
     if not re.search(r'<a[^>]+href="#main"[^>]*>\s*Skip', s):
         fail(path, "missing skip link to #main")
+    if not re.search(r'<main\b[^>]*\bid="main"', s):
+        fail(path, "skip link target: <main id=\"main\"> missing")
     vp = re.search(r'<meta name="viewport" content="([^"]*)"', s)
     if not vp:
         fail(path, "missing viewport meta")
-    elif re.search(r"user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b", vp.group(1)):
+    elif re.search(r"user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*(1(\.0+)?|0?\.\d+)\s*(,|$)", vp.group(1)):
         fail(path, "viewport blocks zoom")
     for img in re.findall(r"<img\b[^>]*>", s):
         if not re.search(r'\balt="', img):
@@ -84,9 +86,12 @@ def check_shared():
         fail("site.css", "reduced-motion rule removed")
     if "html.motion-paused" not in css or "animation-play-state:paused" not in css:
         fail("site.css", "pause-motion rule removed")
-    if "motion-toggle" not in js or "aria-pressed" not in js:
+    if "motion-toggle" not in js or "Pause motion" not in js:
         fail("site.js", "Pause motion button removed")
-    bg = re.search(r"--bg:(#[0-9a-fA-F]{6})", css).group(1)
+    m = re.search(r"--bg:(#[0-9a-fA-F]{6})", css)
+    if not m:
+        return fail("site.css", "--bg is not a 6-digit hex colour; contrast not checked")
+    bg = m.group(1)
     for tok in ("--dim", "--muted", "--ink"):
         m = re.search(tok + r":(#[0-9a-fA-F]{6})", css)
         if not m:
