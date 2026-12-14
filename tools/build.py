@@ -74,19 +74,19 @@ RSS_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 
 FOOT = '''<footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><h4>Jax Scott</h4><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
-      <div><h4>Work</h4><ul>
+      <div><h3>Jax Scott</h3><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h3>Work</h3><ul>
         <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
         <li><a href="/#book">Book a keynote</a></li>
         <li><a href="/speaker/">Speaker kit and bios</a></li>
         <li><a href="/women-in-ai-security/">Women in AI security</a></li>
         <li><a href="/#talks">Talks</a></li></ul></div>
-      <div><h4>Read + listen</h4><ul>
+      <div><h3>Read + listen</h3><ul>
         <li><a href="/blog/">Friday Security Brief</a></li>
         <li><a href="/feed.xml">RSS feed</a></li>
         <li><a href="/#podcast">2 Cyber Chicks</a></li>
         <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
-      <div><h4>Elsewhere</h4><ul>
+      <div><h3>Elsewhere</h3><ul>
         <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
         <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
         <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
@@ -94,6 +94,7 @@ FOOT = '''<footer class="foot">
         <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
         <li><a href="/legal/privacy.html">Privacy</a></li>
         <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="/legal/accessibility.html">Accessibility</a></li>
         <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
     </div>
     <p class="big grad">IAMJAX.ME</p>
@@ -135,7 +136,7 @@ def head(title, desc, url, og_type="website", extra=""):
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('jax-motion')==='paused')document.documentElement.classList.add('motion-paused')}}catch(e){{}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t}</title>
 <meta name="description" content="{d}">
@@ -305,7 +306,7 @@ def sitemap(posts):
             (f"{SITE}/women-in-ai-security/", WOMEN_UPDATED, "0.9"),
             (f"{SITE}/blog/", posts[0]["date"] if posts else today, "0.9")]
     urls += [(p["url"], p["date"], "0.8") for p in posts]
-    urls += [(f"{SITE}/legal/{n}.html", "2026-11-06", "0.2") for n in ("privacy", "terms", "disclaimer", "refund-policy")]
+    urls += [(f"{SITE}/legal/{n}.html", "2026-11-06", "0.2") for n in ("privacy", "terms", "disclaimer", "refund-policy", "accessibility")]
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{m}</lastmod><priority>{pr}</priority></url>" for u, m, pr in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 

@@ -3,6 +3,30 @@
   var doc = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
+  var MOTION_KEY = 'jax-motion';
+  function paused() { return doc.classList.contains('motion-paused'); }
+
+  /* pause motion control (WCAG 2.2.2): pauses every looping animation and the mesh.
+     The choice is remembered; the inline head script re-applies it before paint. */
+  if (!reduce && document.body) {
+    var mt = document.createElement('button');
+    mt.type = 'button'; mt.className = 'motion-toggle';
+    var setLabel = function () {
+      var p = paused();
+      mt.setAttribute('aria-pressed', p ? 'true' : 'false');
+      mt.innerHTML = (p ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Play motion'
+                        : '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>Pause motion');
+    };
+    setLabel();
+    mt.addEventListener('click', function () {
+      doc.classList.toggle('motion-paused');
+      try { localStorage.setItem(MOTION_KEY, paused() ? 'paused' : 'on'); } catch (e) {}
+      setLabel();
+      document.dispatchEvent(new Event('motionchange'));
+    });
+    var skip = document.querySelector('.skip');
+    if (skip && skip.nextSibling) skip.parentNode.insertBefore(mt, skip.nextSibling); else document.body.appendChild(mt);
+  }
 
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   requestAnimationFrame(function () { document.body.classList.add('loaded'); });
@@ -88,9 +112,15 @@
     }
     size(); window.addEventListener('resize', size);
     if (finePointer) window.addEventListener('pointermove', function (e) { px = (e.clientX / innerWidth - .5); py = (e.clientY / innerHeight - .5); }, { passive: true });
-    document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) requestAnimationFrame(draw); });
+    var live = function () { return !document.hidden && !paused(); };
+    running = live();
+    var raf = 0;
+    var wake = function () { running = live(); if (running && !raf) raf = requestAnimationFrame(draw); };
+    document.addEventListener('visibilitychange', wake);
+    document.addEventListener('motionchange', wake);
     var link = 130 * dpr;
     function draw() {
+      raf = 0;
       if (!running) return;
       ctx.clearRect(0, 0, W, H);
       var sy = window.scrollY * dpr;
@@ -112,9 +142,9 @@
         ctx.fillStyle = 'rgba(' + a.c + ',' + (0.35 + a.z * .5) + ')';
         ctx.beginPath(); ctx.arc(a.sx, a.sy, (0.8 + a.z * 1.6) * dpr, 0, 6.283); ctx.fill();
       }
-      requestAnimationFrame(draw);
+      if (!raf) raf = requestAnimationFrame(draw);
     }
-    requestAnimationFrame(draw);
+    if (running) raf = requestAnimationFrame(draw); else { running = true; draw(); cancelAnimationFrame(raf); raf = 0; running = false; }
   }
 
   /* talk cards prefill the booking form */

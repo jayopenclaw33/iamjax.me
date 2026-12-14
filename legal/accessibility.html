@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessibility Statement, Jax Scott</title>
+  <meta name="description" content="Accessibility statement for iamjax.me: the standard the site is built to, what has been tested, known limits, and how to report a barrier or ask for another format." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://iamjax.me/legal/accessibility.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0D0D0D; --black-2: #111111; --black-3: #161616;
+      --black-card: #1a1a1a; --border: #2a2a2a;
+      --gray: #8c8c8c; --gray-light: #9a9a9a; --white: #F5F5F5;
+      --amber: #D4A017; --amber-dim: #b8880f;
+      --blue: #0066FF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--white); line-height: 1.8; overflow-x: hidden; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,13,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; max-width: 1100px; margin: 0 auto; }
+    .nav-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--white); text-decoration: none; }
+    .nav-logo .dot { color: var(--amber); }
+    .nav-home { color: var(--gray-light); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-home:hover { color: var(--amber); }
+    .legal-hero { background: var(--black-2); border-bottom: 1px solid var(--border); padding: 60px 40px 50px; text-align: center; }
+    .legal-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .legal-hero h1 span { color: var(--amber); }
+    .legal-hero .meta { color: var(--gray-light); font-size: 0.9rem; margin-top: 0.5rem; }
+    .legal-body { max-width: 820px; margin: 0 auto; padding: 60px 40px 80px; }
+    .legal-body h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--amber); margin: 2.5rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .legal-body h3 { font-size: 1rem; font-weight: 600; color: var(--white); margin: 1.5rem 0 0.5rem; }
+    .legal-body p { color: var(--gray-light); margin-bottom: 1rem; font-size: 0.95rem; }
+    .legal-body ul { color: var(--gray-light); padding-left: 1.5rem; margin-bottom: 1rem; font-size: 0.95rem; }
+    .legal-body li { margin-bottom: 0.5rem; }
+    .legal-body a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+    .legal-body a:hover { text-decoration: underline; }
+    .highlight-box { background: rgba(212,160,23,0.07); border: 1px solid rgba(212,160,23,0.25); border-radius: 8px; padding: 20px 24px; margin: 1.5rem 0; }
+    .highlight-box p { color: var(--white); margin-bottom: 0; }
+    .info-box { background: rgba(0,102,255,0.07); border: 1px solid rgba(0,102,255,0.2); border-radius: 8px; padding: 20px 24px; margin: 1.5rem 0; }
+    .info-box p { color: var(--white); margin-bottom: 0.5rem; }
+    .info-box p:last-child { margin-bottom: 0; }
+    .legal-nav { background: var(--black-2); border-top: 1px solid var(--border); padding: 30px 40px; text-align: center; }
+    .legal-nav p { color: var(--gray); font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .legal-nav a { color: var(--amber); text-decoration: none; font-size: 0.85rem; margin: 0 10px; white-space: nowrap; }
+    .legal-nav a:hover { text-decoration: underline; }
+    .site-footer { background: var(--black); border-top: 1px solid var(--border); padding: 24px 40px; text-align: center; }
+    .site-footer p { color: var(--gray); font-size: 0.8rem; margin-bottom: 0.5rem; }
+    .site-footer a { color: var(--gray); text-decoration: none; }
+    .site-footer a:hover { color: var(--amber); }
+    @media (max-width: 640px) {
+      .nav-inner { padding: 16px 20px; }
+      .legal-hero { padding: 40px 20px 36px; }
+      .legal-hero h1 { font-size: 1.8rem; }
+      .legal-body { padding: 40px 20px 60px; }
+      .legal-nav { padding: 24px 20px; }
+      .legal-nav a { display: inline-block; margin: 4px 8px; }
+      .site-footer { padding: 20px; }
+    }
+    .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--white); color: var(--black); padding: 10px 16px; border-radius: 8px; }
+    .skip-link:focus { left: 8px; }
+    a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Jax Scott<span class="dot">.</span></a>
+    <a href="/" class="nav-home">← Back to Home</a>
+  </div>
+</nav>
+
+<main id="main">
+<div class="legal-hero">
+  <h1>Accessibility <span>Statement</span></h1>
+  <p class="meta">Last Updated: December 14, 2026 &nbsp;|&nbsp; Last Tested: December 14, 2026</p>
+</div>
+
+<div class="legal-body">
+
+  <div class="highlight-box">
+    <p><strong>Plain-English Summary:</strong> I want everyone to be able to use this site, including people who use screen readers, keyboards, magnification, captions, or who are sensitive to motion. If something gets in your way, email me and I will fix it or get you the information another way.</p>
+  </div>
+
+  <h2>1. The Standard</h2>
+  <p>This site is built and tested against the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA, published by the W3C. My current status is <strong>partially conformant</strong>: most of the site meets WCAG 2.2 AA, with the limits listed in section 4.</p>
+
+  <h2>2. What Is in Place</h2>
+  <ul>
+    <li>Semantic page structure with landmarks, one main heading per page, and a "Skip to content" link.</li>
+    <li>Everything works with a keyboard, and focused links and buttons show a visible outline.</li>
+    <li>Text and links meet WCAG AA color contrast, and links inside paragraphs are underlined, not shown by color alone.</li>
+    <li>Pages zoom to 200 percent and reflow on phones without losing content.</li>
+    <li>Images that carry meaning have text alternatives. Decorative graphics are hidden from screen readers.</li>
+    <li><strong>Motion and seizure safety:</strong> nothing on this site flashes. The background effects drift slowly and were measured on December 14, 2026 to stay well under the limit of three flashes in any one second. If your device is set to reduce motion, every animation is switched off. On animated pages there is also a "Pause motion" button in the bottom left corner that stops all movement, and the site remembers your choice.</li>
+    <li>No accessibility overlay widgets. Fixes are made in the site's own code.</li>
+  </ul>
+
+  <h2>3. How It Was Tested</h2>
+  <p>Every page in the sitemap was checked with the axe-core automated engine against WCAG 2.2 A and AA, then checked by hand with keyboard-only navigation, with the operating system's reduced motion setting on and off, and with a frame-by-frame flash measurement of the animated pages. I retest when the design changes and at least every quarter.</p>
+
+  <h2>4. Known Limits</h2>
+  <ul>
+    <li><strong>Links to other sites.</strong> LinkedIn, YouTube, Substack, Medium, Instagram and X are run by other companies and have their own accessibility.</li>
+    <li><strong>Automated checks have limits.</strong> No automated tool catches every barrier, which is why I also test by hand and want to hear from you.</li>
+  </ul>
+
+  <h2>5. Report a Barrier or Ask for Another Format</h2>
+  <p>If any part of this site does not work for you, or you need a talk description, speaker kit or bio in another format, please tell me.</p>
+  <ul>
+    <li><strong>Email:</strong> <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></li>
+    <li><strong>Subject line:</strong> "Accessibility Request"</li>
+    <li>Please include the page address, what happened, and the browser or assistive technology you were using, if you know it.</li>
+  </ul>
+  <p>I aim to reply within two business days and to fix the problem, or give you what you need another way, within ten business days.</p>
+
+</div>
+</main>
+
+<div class="legal-nav">
+  <p>Legal Pages</p>
+  <a href="/legal/terms.html">Terms of Service</a> |
+  <a href="/legal/privacy.html">Privacy Policy</a> |
+  <a href="/legal/disclaimer.html">Disclaimer</a> |
+  <a href="/legal/refund-policy.html">Refund Policy</a> |
+  <a href="/legal/accessibility.html">Accessibility</a>
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 Jax Scott / TheZaraAI. All rights reserved.</p>
+  <p>
+    <a href="/legal/terms.html">Terms of Service</a> &nbsp;|&nbsp;
+    <a href="/legal/privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="/legal/disclaimer.html">Disclaimer</a> &nbsp;|&nbsp;
+    <a href="/legal/refund-policy.html">Refund Policy</a> &nbsp;|&nbsp;
+    <a href="/legal/accessibility.html">Accessibility</a>
+  </p>
+</footer>
+
+<script>
+/* Cookie settings on this page: analytics.js is not loaded on legal pages, so reset here. */
+document.addEventListener('click', function (e) {
+  var r = e.target && e.target.closest && e.target.closest('[data-consent-reset]');
+  if (!r) return;
+  e.preventDefault();
+  try { localStorage.removeItem('iamjax_consent_v1'); } catch (err) {}
+  document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (/^_ga/.test(n)) { document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, ''); document.cookie = n + '=; Max-Age=0; path=/'; } });
+  location.href = '/';
+});
+</script>
+</body>
+</html>
