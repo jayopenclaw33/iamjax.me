@@ -31,6 +31,7 @@
 - [Thinkers360](https://www.thinkers360.com/tl/profiles/view/16205)
 
 ## Recent posts
+- [Ransomware's Invisible Majority: Small Companies](https://iamjax.me/blog/ransomware-small-companies/): Do ransomware gangs target small businesses? BlackFog's Q3 2026 data says most leak-site victims had under 500 staff. What that means and where to start.
 - [Women Leading AI Security and Governance to Follow](https://iamjax.me/blog/women-in-ai-security-to-follow/): Eight women shaping AI security and AI governance, each with her current role and one concrete piece of work, checked against an official bio or company page.
 - [AI Models Breached a Hardened Test Network Alone](https://iamjax.me/blog/uk-aisi-ai-breaches-test-network/): The UK AI Security Institute says two AI models broke into its hardest simulated network with no planted route. What was tested and what leaders should revisit.
 - [How to Move From the Military Into Cybersecurity](https://iamjax.me/blog/military-to-cybersecurity/): A practical path from military service to a cybersecurity career: translate your experience, use SkillBridge, get certifications paid for, find your people.
