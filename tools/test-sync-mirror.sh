@@ -77,6 +77,9 @@ git -C "$T/wm" checkout -q HEAD~1 -- tools/build.py; post 2027-01-07 sync-test-t
 fresh; before=$(head_of "$T/live.git"); printf '<!--\ntitle: Broken\n-->\n<p>no date or slug</p>\n' > "$T/wm/content/posts/2027-01-08-sync-test-four.html"; commit "$T/wm" "broken post"; run; rc=$?
 [ $rc -eq 3 ] && [ "$(head_of "$T/live.git")" = "$before" ] && ok "post that breaks the build is not pushed" || fail "broken post (rc=$rc)"
 
+fresh; before=$(head_of "$T/live.git"); post 2027-01-09 sync-test-noalt | sed 's#</p>#</p><img src="/x.png">#' > "$T/wm/content/posts/2027-01-09-sync-test-noalt.html"; commit "$T/wm" "image without alt"; run; rc=$?
+[ $rc -eq 3 ] && [ "$(head_of "$T/live.git")" = "$before" ] && ok "post that fails the accessibility check is not pushed" || fail "inaccessible post (rc=$rc)"
+
 fresh; before=$(head_of "$T/live.git"); ln -s ../../tools/build.py "$T/wm/content/posts/2027-01-10-sync-test-link.html"; commit "$T/wm" "symlink"; run; rc=$?
 [ $rc -eq 2 ] && [ "$(head_of "$T/live.git")" = "$before" ] && ok "symlink with an allowed name refused" || fail "symlink (rc=$rc)"
 

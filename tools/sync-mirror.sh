@@ -223,6 +223,12 @@ if ! BUILD_DATE=2099-12-31 python3 -I tools/build.py >/dev/null 2>"$ERR"; then
 fi
 python3 -I -c "import xml.dom.minidom as x; x.parse('feed.xml'); x.parse('sitemap.xml')" 2>/dev/null \
   || { say "BUILD FAILED: feed or sitemap does not parse, nothing pushed"; git reset -q --hard "$live"; git clean -fdq; exit 3; }
+# Accessibility gate (Jax, 2026-12-14): a post that breaks the WCAG checks never goes live.
+if ! python3 -I tools/a11y_static_check.py >"$ERR" 2>&1; then
+  say "ACCESSIBILITY CHECK FAILED with the new files, nothing pushed: $(grep -v '^pages checked' "$ERR" | head -n 3 | tr '\n' ' ')"
+  git reset -q --hard "$live"; git clean -fdq
+  exit 3
+fi
 git reset -q --hard "$merged"
 git clean -fdq
 
