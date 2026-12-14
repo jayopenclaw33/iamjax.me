@@ -1,0 +1,20 @@
+# Accessibility gate (Jax, 2026-12-14): every pull request and every push to main must pass
+# tools/a11y_static_check.py. Builds with a far-future date so queued posts are checked too.
+# Pages serves main directly, so a red check on a PR means: do not merge.
+name: Accessibility check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Build every page, including queued posts
+        run: BUILD_DATE=2099-12-31 python3 -I tools/build.py
+      - name: Accessibility check
+        run: python3 -I tools/a11y_static_check.py
