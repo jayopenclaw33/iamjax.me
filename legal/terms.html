@@ -15,7 +15,7 @@
     :root {
       --black: #0D0D0D; --black-2: #111111; --black-3: #161616;
       --black-card: #1a1a1a; --border: #2a2a2a;
-      --gray: #5a5a5a; --gray-light: #9a9a9a; --white: #F5F5F5;
+      --gray: #8c8c8c; --gray-light: #9a9a9a; --white: #F5F5F5;
       --amber: #D4A017; --amber-dim: #b8880f;
       --blue: #0066FF; --blue-dim: #0052cc;
     }
@@ -37,7 +37,7 @@
     .legal-body p { color: var(--gray-light); margin-bottom: 1rem; font-size: 0.95rem; }
     .legal-body ul, .legal-body ol { color: var(--gray-light); padding-left: 1.5rem; margin-bottom: 1rem; font-size: 0.95rem; }
     .legal-body li { margin-bottom: 0.5rem; }
-    .legal-body a { color: var(--amber); text-decoration: none; }
+    .legal-body a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
     .legal-body a:hover { text-decoration: underline; }
     .highlight-box { background: rgba(212,160,23,0.07); border: 1px solid rgba(212,160,23,0.25); border-radius: 8px; padding: 20px 24px; margin: 1.5rem 0; }
     .highlight-box p { color: var(--white); margin-bottom: 0; }
@@ -49,7 +49,7 @@
     .legal-nav a:hover { text-decoration: underline; }
     .site-footer { background: var(--black); border-top: 1px solid var(--border); padding: 24px 40px; text-align: center; }
     .site-footer p { color: var(--gray); font-size: 0.8rem; margin-bottom: 0.5rem; }
-    .site-footer a { color: var(--gray); text-decoration: none; }
+    .site-footer a { color: var(--gray); text-decoration: underline; text-underline-offset: 3px; }
     .site-footer a:hover { color: var(--amber); }
     @media (max-width: 640px) {
       .nav-inner { padding: 16px 20px; }
@@ -60,17 +60,23 @@
       .legal-nav a { display: inline-block; margin: 4px 8px; }
       .site-footer { padding: 20px; }
     }
+    .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--white); color: var(--black); padding: 10px 16px; border-radius: 8px; }
+    .skip-link:focus { left: 8px; }
+    main:focus { outline: none; }
+    a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav>
   <div class="nav-inner">
     <a href="/" class="nav-logo">Jax Scott<span class="dot">.</span></a>
-    <a href="/" class="nav-home">← Back to Home</a>
+    <a href="/" class="nav-home"><span aria-hidden="true">← </span>Back to Home</a>
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <div class="legal-hero">
   <h1>Terms of <span>Service</span></h1>
   <p class="meta">Last Updated: March 19, 2026 &nbsp;|&nbsp; Effective Date: March 19, 2026</p>
@@ -147,13 +153,15 @@
   </ul>
 
 </div>
+</main>
 
 <div class="legal-nav">
   <p>Legal Pages</p>
   <a href="/legal/terms.html">Terms of Service</a> |
   <a href="/legal/privacy.html">Privacy Policy</a> |
   <a href="/legal/disclaimer.html">Disclaimer</a> |
-  <a href="/legal/refund-policy.html">Refund Policy</a>
+  <a href="/legal/refund-policy.html">Refund Policy</a> |
+  <a href="/legal/accessibility.html">Accessibility</a>
 </div>
 
 <footer class="site-footer">
@@ -162,7 +170,8 @@
     <a href="/legal/terms.html">Terms of Service</a> &nbsp;|&nbsp;
     <a href="/legal/privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
     <a href="/legal/disclaimer.html">Disclaimer</a> &nbsp;|&nbsp;
-    <a href="/legal/refund-policy.html">Refund Policy</a>
+    <a href="/legal/refund-policy.html">Refund Policy</a> &nbsp;|&nbsp;
+    <a href="/legal/accessibility.html">Accessibility</a>
   </p>
 </footer>
 
