@@ -225,7 +225,8 @@ python3 -I -c "import xml.dom.minidom as x; x.parse('feed.xml'); x.parse('sitema
   || { say "BUILD FAILED: feed or sitemap does not parse, nothing pushed"; git reset -q --hard "$live"; git clean -fdq; exit 3; }
 # Accessibility gate (Jax, 2026-12-14): a post that breaks the WCAG checks never goes live.
 if ! python3 -I tools/a11y_static_check.py >"$ERR" 2>&1; then
-  say "ACCESSIBILITY CHECK FAILED with the new files, nothing pushed: $(grep -v '^pages checked' "$ERR" | head -n 3 | tr '\n' ' ')"
+  say "ACCESSIBILITY CHECK FAILED with the new files, nothing pushed: $({ grep -v -e '^pages checked' -e '^RESULT' "$ERR" | cut -d: -f1-2 | head -n 3 | tr '\n' ' '; } 2>/dev/null || true)"
+  command -v osascript >/dev/null 2>&1 && osascript -e 'display notification "A queued post fails the accessibility check, so nothing is published until it is fixed. See ~/Library/Logs/iamjax-sync.log" with title "iamjax.me post blocked"' >/dev/null 2>&1 || true
   git reset -q --hard "$live"; git clean -fdq
   exit 3
 fi
