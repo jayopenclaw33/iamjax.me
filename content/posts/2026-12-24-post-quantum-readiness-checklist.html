@@ -1,0 +1,66 @@
+<!--
+title: Post-Quantum Readiness Checklist for Smaller Companies
+description: A post-quantum readiness checklist for small and mid-size companies: owner, inventory, data shelf life, vendor questions, buying rules and budget, with sources.
+date: 2026-12-24
+slug: post-quantum-readiness-checklist
+series: Guide
+tags: Post-quantum cryptography, PQC readiness, Small business security, Cryptographic inventory, Vendor risk, CISA
+-->
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>You will not build new cryptography.</b> Your vendors will. Your job is to know where you depend on them and hold them to dates.</li>
+    <li><b>Start with an owner and an inventory.</b> A roadmap and an inventory are both recommended in the joint <a href="https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography" rel="noopener">CISA, NSA and NIST factsheet</a>.</li>
+    <li><b>Change your buying rules now.</b> CISA says that where post-quantum capable products are widely available, buy only those.</li>
+    <li><b>The UK target for discovery is 2028.</b> That is about two budget cycles away.</li>
+  </ul>
+</section>
+
+<p>A small or mid-size company gets ready for post-quantum cryptography by naming an owner, finding where its encryption lives, ranking its data by how long it must stay secret, and holding its vendors to dates. You will not write any new cryptography yourself. Your vendors will, and your job is to make sure they do it on time and that you notice when they do.</p>
+
+<h2>What does post-quantum readiness mean for a smaller company?</h2>
+<p>It means that when your vendors ship quantum-resistant encryption, you can switch it on everywhere it matters, and you know which old systems cannot follow. NIST will treat today's public-key algorithms as deprecated after 2030 and disallow them under its standards after 2035, per <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547</a> (October 2026). The UK NCSC asks organizations to finish discovery and an initial plan by 2028, the highest-priority moves by 2031 and everything by 2035 (<a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">NCSC timelines</a>).</p>
+
+<h2>The checklist</h2>
+<table>
+  <thead><tr><th scope="col">Step</th><th scope="col">What to do</th><th scope="col">Who usually owns it</th></tr></thead>
+  <tbody>
+    <tr><td>1. Name an owner</td><td>One person who keeps the roadmap. The joint factsheet recommends a quantum-readiness roadmap.</td><td>IT or security lead</td></tr>
+    <tr><td>2. Build the inventory</td><td>List where encryption protects something: website, VPN, email, remote access, backups, code signing, payment systems and vendor-hosted apps.</td><td>IT, with each system owner</td></tr>
+    <tr><td>3. Rank data by shelf life</td><td>The NCSC asks you to record each data set's "expected lifetime and its value to an adversary." Long-lived secrets go first.</td><td>Legal, records, security</td></tr>
+    <tr><td>4. Ask every key vendor for a roadmap</td><td>Use the four questions below. Put the answers in your vendor file.</td><td>Procurement, IT</td></tr>
+    <tr><td>5. Change your buying rule</td><td>For categories CISA lists as widely available, buy only post-quantum capable products.</td><td>Procurement</td></tr>
+    <tr><td>6. Get current on TLS</td><td>NIST says TLS 1.3 gives a near-term path to quantum-resistant key exchange through hybrid modes with ML-KEM.</td><td>IT, web host</td></tr>
+    <tr><td>7. Flag what cannot be upgraded</td><td>NIST says systems that cannot support post-quantum cryptography should be identified and prioritized for replacement or decommissioning.</td><td>IT, finance</td></tr>
+    <tr><td>8. Put it in the budget</td><td>The NCSC warns the total cost "could be significant" and says to budget accordingly.</td><td>Finance, leadership</td></tr>
+  </tbody>
+</table>
+
+<h2>Which products are already post-quantum ready?</h2>
+<p>On January 23, 2026, <a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards" rel="noopener">CISA published</a> four categories where post-quantum capable products are widely available:</p>
+<ul>
+  <li>Cloud services (platform and infrastructure)</li>
+  <li>Collaboration software (chat and messaging)</li>
+  <li>Web software (browsers and web servers)</li>
+  <li>Endpoint security (data-at-rest and full disk encryption)</li>
+</ul>
+<p>CISA is clear that these are "not considered to be fully quantum resistant." Most products have added post-quantum key exchange but not yet post-quantum signatures. Networking gear, email, databases and identity systems are still on its "transitioning" list.</p>
+
+<h2>What should I ask my vendors?</h2>
+<ol>
+  <li>Do you support ML-KEM (FIPS 203) today, and where is it on by default?</li>
+  <li>When will you support ML-DSA (FIPS 204) or another post-quantum signature?</li>
+  <li>What do we have to change on our side to use it?</li>
+  <li>Which of our current products will never get it?</li>
+</ol>
+<p class="why"><b>My take:</b> Question 4 is the one that saves you money. A vendor that tells you now that a product is a dead end gives you years to plan the replacement inside a normal refresh cycle.</p>
+<p>If you want the why behind step 3, read <a href="/blog/harvest-now-decrypt-later-explained/">harvest now, decrypt later in plain English</a>. If you have never had a basic security review, start with a <a href="https://thezaraai.com/cybersecurity-assessment/" rel="noopener">cybersecurity assessment for small business</a>.</p>
+<p>Your next step: pick one owner this week and hand them steps 1 and 2.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography" rel="noopener">CISA, NSA and NIST: Quantum-Readiness: Migration to Post-Quantum Cryptography (August 21, 2023)</a></li>
+  <li><a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards" rel="noopener">CISA: Product Categories for Technologies That Use Post-Quantum Cryptography Standards (January 23, 2026)</a></li>
+  <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)</a></li>
+  <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">UK NCSC: Timelines for migration to post-quantum cryptography (March 20, 2025)</a></li>
+</ul>

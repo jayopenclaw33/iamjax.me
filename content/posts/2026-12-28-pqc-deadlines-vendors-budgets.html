@@ -1,0 +1,71 @@
+<!--
+title: Post-Quantum Deadlines for Your Vendors and Budget
+description: NIST FIPS 203, 204 and 205, HQC, NIST IR 8547 and NSA CNSA 2.0 in plain English: the real dates, and what they mean for your vendors and your budget.
+date: 2026-12-28
+slug: pqc-deadlines-vendors-budgets
+series: Guide
+tags: Post-quantum cryptography, NIST IR 8547, FIPS 203, CNSA 2.0, HQC, PQC budget, Vendor risk
+-->
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>The standards are out.</b> NIST approved FIPS 203, 204 and 205 on <a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved" rel="noopener">August 13, 2024</a>. A fourth, based on HQC, is in development.</li>
+    <li><b>The general deadline:</b> NIST will deprecate today's public-key algorithms after 2030 and disallow them under its standards after 2035 (<a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547</a>, October 2026).</li>
+    <li><b>Federal deadlines are earlier.</b> The most sensitive US federal systems must use post-quantum key establishment by December 31, 2030.</li>
+    <li><b>For you:</b> vendor roadmaps now, and a budget line for what cannot be upgraded.</li>
+  </ul>
+</section>
+
+<p>NIST will deprecate today's public-key encryption and signatures, including RSA, elliptic curve and Diffie-Hellman, after 2030 and disallow them under its standards after 2035, according to NIST IR 8547, finalized in October 2026. For a business, that means your vendors need post-quantum support on their roadmaps now, and your budget needs a line for the systems that cannot be upgraded.</p>
+<p>Here are the standards and dates in one place, checked against the primary sources.</p>
+
+<h2>Which post-quantum standards has NIST published?</h2>
+<table>
+  <thead><tr><th scope="col">Standard</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    <tr><td>FIPS 203 (ML-KEM)</td><td>Sets up the shared key that encrypts a connection</td><td>Approved August 13, 2024</td></tr>
+    <tr><td>FIPS 204 (ML-DSA)</td><td>Digital signatures</td><td>Approved August 13, 2024</td></tr>
+    <tr><td>FIPS 205 (SLH-DSA)</td><td>Digital signatures, hash-based, from SPHINCS+</td><td>Approved August 13, 2024</td></tr>
+    <tr><td>HQC</td><td>A backup to ML-KEM built on different math</td><td>Selected March 11, 2025; standard in development</td></tr>
+  </tbody>
+</table>
+<p>When NIST <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener">selected HQC on March 11, 2025</a>, it said a draft would follow in about a year and the final standard would be released in 2027. As of NIST IR 8547 in October 2026, NIST says a standard for HQC-KEM "is under development." NIST also recommends ML-KEM-768 as the default ML-KEM parameter set.</p>
+
+<h2>What are the post-quantum deadlines?</h2>
+<ul>
+  <li><b>NIST, for everyone who follows its standards:</b> quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035.</li>
+  <li><b>US federal agencies:</b> NIST IR 8547 says Executive Order 14412 (June 22, 2026) and OMB Memorandum M-26-15 (June 24, 2026) require high value assets and high impact systems to adopt post-quantum key establishment by December 31, 2030 and post-quantum signatures by December 31, 2031. Agencies must support TLS 1.3 by January 2, 2030. The overall 2035 goal from National Security Memorandum 10 stays in place.</li>
+  <li><b>National security systems (NSA's CNSA 2.0):</b> as <a href="https://www.nextgov.com/cybersecurity/2022/09/how-nsa-plans-shield-high-impact-systems-against-quantum-threats/376918/" rel="noopener">reported by Nextgov</a> when NSA released the suite in September 2022, software and firmware signing should use CNSA 2.0 exclusively by 2030, and web browsers and cloud services should support it by 2025 and use it exclusively by 2033.</li>
+  <li><b>UK:</b> the <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">NCSC timeline</a> asks for discovery and a plan by 2028, top-priority migrations by 2031 and full migration by 2035.</li>
+</ul>
+<p>If you sell to the federal government or defense, I would plan for those earlier dates to show up in your customers' requirements. That is my read, not a published rule.</p>
+
+<h2>What does this mean for my vendors?</h2>
+<p>Most of your post-quantum work will be done by vendors, so most of your risk sits in their roadmaps. Two published signals help:</p>
+<ul>
+  <li><b>CISA's buying rule.</b> In <a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards" rel="noopener">January 2026 guidance</a>, CISA says that for product categories where post-quantum capable products are widely available, organizations "should plan acquisitions to procure only PQC-capable products from that category."</li>
+  <li><b>NIST's replacement rule.</b> NIST IR 8547 says systems that cannot support post-quantum cryptography should be identified and prioritized for replacement or decommissioning.</li>
+</ul>
+
+<h2>What should I budget for?</h2>
+<p>The NCSC says the total cost "could be significant," and that organizations should budget accordingly. My list of what to plan for:</p>
+<ol>
+  <li><b>Inventory time.</b> Someone's hours to find where your encryption lives.</li>
+  <li><b>Upgrades on the normal refresh cycle.</b> Cheapest if you start asking now.</li>
+  <li><b>Early replacements.</b> Hardware and software that will never get post-quantum support.</li>
+  <li><b>Testing.</b> Try each change in a test environment before production, as you would any encryption change.</li>
+</ol>
+<p class="why"><b>My take:</b> The deadlines look far away until you put them next to a five-year hardware refresh cycle. Anything you buy in 2027 may still be running in 2032.</p>
+<p>For the step-by-step version, use my <a href="/blog/post-quantum-readiness-checklist/">post-quantum readiness checklist</a>.</p>
+<p>Which system in your company is too old to update and too important to switch off?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved" rel="noopener">NIST: Post-Quantum Cryptography FIPS Approved (August 13, 2024)</a></li>
+  <li><a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener">NIST: FIPS 205, Stateless Hash-Based Digital Signature Standard (August 13, 2024)</a></li>
+  <li><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener">NIST: NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption (March 11, 2025)</a></li>
+  <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)</a></li>
+  <li><a href="https://www.nextgov.com/cybersecurity/2022/09/how-nsa-plans-shield-high-impact-systems-against-quantum-threats/376918/" rel="noopener">Nextgov: How NSA plans to shield high-impact systems against quantum threats (September 8, 2022)</a></li>
+  <li><a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards" rel="noopener">CISA: Product Categories for Technologies That Use Post-Quantum Cryptography Standards (January 23, 2026)</a></li>
+  <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">UK NCSC: Timelines for migration to post-quantum cryptography (March 20, 2025)</a></li>
+</ul>
