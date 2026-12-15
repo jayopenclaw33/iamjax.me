@@ -1,0 +1,9 @@
+# GitHub Pages: publish the built site only. Post sources, tooling and review
+# notes stay in the repo but are not served (they are fragments, not pages,
+# and fail the accessibility gate). No Liquid or front matter is used on this
+# site, so every other file is copied as is.
+exclude:
+  - content
+  - tools
+  - reviews
+  - "*.md"
