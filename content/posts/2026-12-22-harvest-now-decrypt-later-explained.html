@@ -1,0 +1,63 @@
+<!--
+title: Harvest Now, Decrypt Later, in Plain English
+description: Harvest now, decrypt later means stealing encrypted data today to read it once quantum computers can. What NIST says, and which data to protect first.
+date: 2026-12-22
+slug: harvest-now-decrypt-later-explained
+series: Guide
+tags: Harvest now decrypt later, Post-quantum cryptography, Quantum risk, NIST, Data protection, PQC migration
+-->
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>What it is:</b> an attacker copies your encrypted data today and stores it until a quantum computer can unlock it. NIST calls it the "harvest now, decrypt later" threat.</li>
+    <li><b>Why it matters now:</b> the theft happens today, even though that quantum computer does not exist yet.</li>
+    <li><b>Who should care most:</b> anyone holding data that has to stay secret for ten years or more.</li>
+    <li><b>First move:</b> list your long-lived data and how it travels.</li>
+  </ul>
+</section>
+
+<p>Harvest now, decrypt later is when an attacker steals encrypted data today and keeps it until a quantum computer can break the encryption. The data is safe on the day it is stolen and readable years later, so the risk has already started for anything that must stay secret for a long time.</p>
+<p>You will hear this phrase a lot in 2027. Here is what it means for a business that does not employ a single cryptographer.</p>
+
+<h2>What does "harvest now, decrypt later" mean?</h2>
+<p>NIST describes it in its <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">October 2026 report on the move to post-quantum cryptography</a>: adversaries "collect encrypted data now with the goal of decrypting it once quantum technology matures." NIST calls this threat "one of the main reasons why the transition to post-quantum cryptography is urgent."</p>
+<p>Picture a locked safe carried out of your office. The thief cannot open it today, and does not need to. It goes into storage until a better drill comes along.</p>
+<p>The encryption at risk is the public-key kind: RSA, elliptic curve and Diffie-Hellman. It protects your website connections, VPN, email and software updates. That is most of what keeps your traffic private.</p>
+
+<h2>Why should a business care before quantum computers exist?</h2>
+<p>Because of time. NIST says that historically, getting from a new cryptography standard to full use in real systems "can take 10 to 20 years." Do the math on your own data:</p>
+<ul>
+  <li>If a record must stay secret for 10 years, and your move to new encryption takes 10 years, the record you send today is already exposed.</li>
+  <li>NIST names TLS, the protocol behind every https connection, as "a primary target for 'harvest now, decrypt later' collection." Your website and cloud apps run on it.</li>
+</ul>
+<p class="why"><b>My take:</b> This is the one quantum risk you cannot wait out. The other quantum questions are about when a machine shows up. This one is about what someone may have copied from you this year.</p>
+
+<h2>Which data is at risk first?</h2>
+<p>The UK NCSC asks organizations to record the data they hold, "including its expected lifetime and its value to an adversary" (<a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">NCSC migration timelines</a>). Here is my rough sort for a typical company:</p>
+<table>
+  <thead><tr><th scope="col">Data</th><th scope="col">How long it stays sensitive</th><th scope="col">Priority</th></tr></thead>
+  <tbody>
+    <tr><td>Health records, legal files, Social Security numbers</td><td>Decades</td><td>First</td></tr>
+    <tr><td>Contracts, merger plans, source code, trade secrets</td><td>Years</td><td>First</td></tr>
+    <tr><td>Customer and employee personal data</td><td>Years</td><td>Second</td></tr>
+    <tr><td>Passwords and keys you rotate often</td><td>Weeks to months</td><td>Later</td></tr>
+    <tr><td>Marketing email and public pages</td><td>Days</td><td>Lowest</td></tr>
+  </tbody>
+</table>
+
+<h2>What should I do about harvest now, decrypt later?</h2>
+<ol>
+  <li><b>Sort your data by shelf life.</b> Use the table above as a start. Your lawyers and records team know the retention rules.</li>
+  <li><b>Map how that data travels.</b> Website, VPN, file transfers to vendors, backups to the cloud. Data in transit is what gets harvested.</li>
+  <li><b>Start with the connection.</b> NIST says it expects to put quantum-resistant key exchange first, especially in protocols like TLS, and that TLS 1.3 offers a near-term path through hybrid key exchange that pairs ML-KEM with today's algorithms. In January 2026 <a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards" rel="noopener">CISA listed</a> web browsers and web servers among the product categories where post-quantum capable products are widely available.</li>
+  <li><b>Keep less.</b> Data you deleted cannot be decrypted later. Retention is a security control.</li>
+</ol>
+<p>For what the US and UK governments said about post-quantum risk this month, read <a href="/blog/post-quantum-what-nsa-ncsc-said/">my take on the NSA and NCSC statements</a>. If your company has never had a security assessment, that is where <a href="https://thezaraai.com/assessments/" rel="noopener">my team at TheZaraAI</a> starts.</p>
+<p>What is the oldest record your company is required to protect, and do you know how it travels?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)</a></li>
+  <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">UK NCSC: Timelines for migration to post-quantum cryptography (March 20, 2025)</a></li>
+  <li><a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards" rel="noopener">CISA: Product Categories for Technologies That Use Post-Quantum Cryptography Standards (January 23, 2026)</a></li>
+</ul>

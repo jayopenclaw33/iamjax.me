@@ -1,0 +1,30 @@
+<!--
+title: A post-quantum checklist for a normal-sized company
+subtitle: You will not write new cryptography. Here is what you do instead, with the dates.
+date: 2026-12-24
+slug: post-quantum-readiness-checklist
+post_url: https://iamjax.me/blog/post-quantum-readiness-checklist/
+kind: daily
+cta: share
+-->
+<p>This post-quantum checklist is for a company with a small IT team and no cryptographer on staff.</p>
+<p>The good news: you will not write any new cryptography. Your vendors will. Your job is to know where you depend on them and hold them to dates.</p>
+<p>The dates are public. <a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547</a>, finalized in October 2026, says NIST will deprecate today's public-key algorithms after 2030 and disallow them under its standards after 2035. The UK <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">NCSC</a> asks organizations to finish discovery and an initial plan by 2028.</p>
+<p>On January 23, 2026, <a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards">CISA</a> listed four product categories where post-quantum capable products are widely available: cloud platforms, chat and messaging, browsers and web servers, and disk encryption. For those, CISA says to buy only post-quantum capable products. It also says none of them are fully quantum resistant yet.</p>
+<p>A joint <a href="https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography">CISA, NSA and NIST factsheet</a> recommends a quantum-readiness roadmap and an inventory of where you use cryptography.</p>
+<p>My read: the vendor question that saves you money is "which of our current products will never get it?" A dead end you learn about now can be replaced in a normal refresh cycle.</p>
+<p>What I'd do:</p>
+<ul>
+<li><p>Name one owner this week.</p>
+</li>
+<li><p>List where encryption protects something that matters: website, VPN, email, backups, code signing, vendor-hosted apps.</p>
+</li>
+<li><p>Ask your top vendors when they will support ML-KEM and ML-DSA, and what you need to change.</p>
+</li>
+<li><p>Put a line in next year's budget. The NCSC warns the total cost could be significant.</p>
+</li>
+</ul>
+<p>A question for you: who in your company would own this today if you had to name someone?</p>
+<p>The full eight-step checklist, with who usually owns each step, is here: <a href="https://iamjax.me/blog/post-quantum-readiness-checklist/">https://iamjax.me/blog/post-quantum-readiness-checklist/</a></p>
+<p><strong>Know an IT lead or business owner who keeps hearing "quantum" and does not know where to start?</strong> Share this letter with them.</p>
+<p>Jax</p>
