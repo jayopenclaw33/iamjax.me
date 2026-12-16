@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jax-motion')==='paused')document.documentElement.classList.add('motion-paused')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vishing: The Phone Call Behind a Device Maker&#x27;s Breach | Jax Scott</title>
+<meta name="description" content="What is vishing and how do you stop it? Boston Scientific says attackers reached its cloud apps through a phone-based scam. The controls and drills that help.">
+<link rel="canonical" href="https://iamjax.me/blog/vishing-phone-call-breach/">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Vishing: The Phone Call Behind a Device Maker&#x27;s Breach | Jax Scott">
+<meta property="og:description" content="What is vishing and how do you stop it? Boston Scientific says attackers reached its cloud apps through a phone-based scam. The controls and drills that help.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iamjax.me/blog/vishing-phone-call-breach/">
+<meta property="og:image" content="https://iamjax.me/assets/img/og-jax-scott.jpg">
+<meta property="og:image:alt" content="Jax Scott, AI security keynote speaker">
+<meta property="og:site_name" content="Jax Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@the_Zaraai">
+<link rel="alternate" type="application/rss+xml" title="Security Briefs and Guides by Jax Scott" href="https://iamjax.me/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8b96a'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='url(%23g)'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-12-16"><meta name="author" content="Jax Scott"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Vishing: The Phone Call Behind a Device Maker's Breach", "description": "What is vishing and how do you stop it? Boston Scientific says attackers reached its cloud apps through a phone-based scam. The controls and drills that help.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "mainEntityOfPage": "https://iamjax.me/blog/vishing-phone-call-breach/", "url": "https://iamjax.me/blog/vishing-phone-call-breach/", "image": "https://iamjax.me/assets/img/og-jax-scott.jpg", "keywords": "Vishing, Social engineering, Help desk security, Phishing-resistant MFA, Security awareness training, Data breach", "about": [{"@type": "Thing", "name": "Vishing"}, {"@type": "Thing", "name": "Social engineering"}, {"@type": "Thing", "name": "Help desk security"}, {"@type": "Thing", "name": "Phishing-resistant MFA"}, {"@type": "Thing", "name": "Security awareness training"}, {"@type": "Thing", "name": "Data breach"}], "inLanguage": "en-US", "isPartOf": {"@type": "Blog", "name": "Security Briefs and Guides", "url": "https://iamjax.me/blog/"}, "author": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/", "jobTitle": "AI Security Keynote Speaker and Founder of TheZaraAI", "worksFor": {"@type": "Organization", "name": "TheZaraAI", "url": "https://thezaraai.com"}}, "publisher": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamjax.me/"}, {"@type": "ListItem", "position": 2, "name": "Security Briefs and Guides", "item": "https://iamjax.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "Vishing: The Phone Call Behind a Device Maker's Breach", "item": "https://iamjax.me/blog/vishing-phone-call-breach/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="mesh" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><span class="dot"></span>Jax Scott</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#talks">Talks</a></li>
+    <li><a href="/speaker/">Speaker Kit</a></li>
+    <li><a href="/blog/">Security Brief</a></li>
+    <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="/#book">Book Jax</a>
+</nav>
+<header class="article-hero wrap" style="max-width:760px">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Security Briefs and Guides</a></p>
+  <p class="kicker">Daily Take &middot; <time datetime="2026-12-16">December 16, 2026</time></p>
+  <h1>Vishing: The Phone Call Behind a Device Maker&#x27;s Breach</h1>
+  <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
+    <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
+</header>
+<main id="main" tabindex="-1" class="article">
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Vishing is phishing by phone.</b> Someone calls, pretends to be a colleague, IT or a vendor, and talks a person into giving up access.</li>
+    <li><b>It worked on a major medical device maker.</b> <a href="https://www.bostonscientific.com/en-US/data-incident.html" rel="noopener">Boston Scientific says</a> attackers reached cloud business applications "through social engineering (vishing) tactics" and downloaded data between May 7 and May 12, 2026.</li>
+    <li><b>What is not public:</b> how the call worked, who was impersonated, and whether MFA was involved.</li>
+    <li><b>The fix is process:</b> verify callers on a number you already have, harden resets, and limit what one login can download.</li>
+  </ul>
+</section>
+
+<p>Vishing is voice phishing: an attacker calls a person and talks them into handing over access, instead of sending a link. You stop it with process, because technology cannot tell a convincing caller from a real one. The rules that work are simple: nobody gets a password reset, a new MFA device or a login approval on the strength of an inbound call.</p>
+
+<h2>What happened at Boston Scientific</h2>
+<p>According to the company's own <a href="https://www.bostonscientific.com/en-US/data-incident.html" rel="noopener">notice of data incident</a>:</p>
+<ul>
+  <li>It became aware of potential unauthorized access to company data on May 12, 2026.</li>
+  <li>Unauthorized parties gained access to certain cloud-based IT business applications "through social engineering (vishing) tactics."</li>
+  <li>Data was downloaded between May 7 and May 12, 2026.</li>
+  <li>The information may include names, contact information, dates of birth, medical device information such as serial numbers, and other information about a person's healthcare treatment or relationship with the company. For a limited number of people it may include government-issued ID numbers such as passport or Social Security numbers, or financial account information.</li>
+  <li>The company says there was no impact to the operation, performance, remote monitoring or safety of its products.</li>
+</ul>
+<p>The company notice does not say how many people were affected. <a href="https://www.helpnetsecurity.com/2026/11/30/boston-scientific-data-breach-vishing/" rel="noopener">Help Net Security reported on November 30, 2026</a> that the company notified regulators in Texas and California in November, that the Texas filing counts 12,269 affected Texas residents, and that a third-party breach tracker puts the US total at 177,789. That last figure does not come from the company.</p>
+
+<h2>What we do not know</h2>
+<p>Neither source describes the actual call. The company notice explains vishing only in general terms. We do not know who the caller pretended to be, who answered, or what they were talked into doing. Neither mentions MFA. So I am not going to tell you this attack "bypassed MFA." Nobody outside the investigation can say that.</p>
+<p>What we can say: the entry point was a conversation, the target was cloud applications, and the downloads happened over a five-day window.</p>
+<p class="why"><b>My take:</b> Companies spend heavily on tools that inspect email, endpoints and network traffic. A phone call walks past all of it. The person who answers is the control, and most organizations have never told that person what they are allowed to refuse. I would not file this under "user error." If one call can unlock that much data, the process is the weakness.</p>
+
+<h2>How do you stop vishing?</h2>
+<p>These are my recommendations.</p>
+<ul>
+  <li><b>Call back, always:</b> Hang up and call the person on a number from your directory. Never the number the caller offers.</li>
+  <li><b>Harden resets:</b> Password resets and new MFA devices require identity checks a stranger cannot pass with public information. High-privilege accounts need a second approver.</li>
+  <li><b>Phishing-resistant MFA:</b> Passkeys and security keys cannot be read aloud to a caller. A <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA alert about a different threat</a>, AI-driven attack frameworks, makes the same recommendation: adopt phishing-resistant MFA and eliminate legacy authentication methods.</li>
+  <li><b>Limit the blast radius:</b> Least privilege in cloud apps, so one account cannot export everything.</li>
+  <li><b>Watch for bulk downloads:</b> Alert on unusual export volume from business applications. Five days is a long time for data to leave unnoticed.</li>
+</ul>
+
+<h2>What to train for</h2>
+<p>Awareness slides will not do it. Run live, announced practice calls against the teams attackers call first: the IT help desk, HR, finance and executive assistants. Use the scripts attackers use:</p>
+<ul>
+  <li>"I'm locked out and I board a flight in ten minutes."</li>
+  <li>"This is IT. We see a problem on your account, and I need you to approve the prompt I'm about to send."</li>
+  <li>"I'm from the vendor's support team. Can you read me the code on your screen?"</li>
+</ul>
+<p>Measure one thing: did the person verify on a known number before acting? Then make it safe to say no. Put in writing that anyone can refuse an urgent request from anyone, including the CEO, until it is verified.</p>
+<p>Voice cloning makes this harder, since the caller can now sound like someone you know. I cover that side in my guide to <a href="/blog/deepfake-fraud-executive-training/">deepfake fraud and what to train teams for</a>.</p>
+<p>If someone called your help desk right now claiming to be you, what would they need to know to get your password reset?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.bostonscientific.com/en-US/data-incident.html" rel="noopener">Boston Scientific: Notice of data incident</a></li>
+  <li><a href="https://www.helpnetsecurity.com/2026/11/30/boston-scientific-data-breach-vishing/" rel="noopener">Help Net Security: Boston Scientific hit by vishing attack impacting 177,789 people (November 30, 2026)</a></li>
+  <li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA Alert: Defending Against Malicious Use of Agentic Offensive Frameworks (last revised December 8, 2026)</a></li>
+</ul>
+<ul class="tags"><li>Vishing</li><li>Social engineering</li><li>Help desk security</li><li>Phishing-resistant MFA</li><li>Security awareness training</li><li>Data breach</li></ul>
+<div class="card cta-box">
+  <p class="kicker">Need this in front of your team?</p>
+  <p style="font-size:1.15rem;color:var(--ink)">I brief boards, security teams and conference stages on exactly this kind of threat. For hands-on help securing your AI, my team at TheZaraAI does the work.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="/#book">Book Jax to speak</a><a class="btn btn-ghost" href="https://thezaraai.com" rel="noopener">Visit TheZaraAI &#8599;</a></div>
+</div>
+<p style="margin-top:2rem"><a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7v-2zm0-7a16 16 0 0 1 16 16h-2A14 14 0 0 0 4 6V4zm2 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Subscribe to the Security Briefs and Guides RSS feed</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Jax Scott</h3><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h3>Work</h3><ul>
+        <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
+        <li><a href="/#book">Book a keynote</a></li>
+        <li><a href="/speaker/">Speaker kit and bios</a></li>
+        <li><a href="/women-in-ai-security/">Women in AI security</a></li>
+        <li><a href="/#talks">Talks</a></li></ul></div>
+      <div><h3>Read + listen</h3><ul>
+        <li><a href="/blog/">Friday Security Brief</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/#podcast">2 Cyber Chicks</a></li>
+        <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
+      <div><h3>Elsewhere</h3><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
+        <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
+        <li><a href="/legal/privacy.html">Privacy</a></li>
+        <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="/legal/accessibility.html">Accessibility</a></li>
+        <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    </div>
+    <p class="big grad">IAMJAX.ME</p>
+    <p class="copy">&copy; <span data-year>2026</span> Jax Scott. Speaking enquiries: <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>

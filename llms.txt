@@ -31,6 +31,7 @@
 - [Thinkers360](https://www.thinkers360.com/tl/profiles/view/16205)
 
 ## Recent posts
+- [Vishing: The Phone Call Behind a Device Maker's Breach](https://iamjax.me/blog/vishing-phone-call-breach/): What is vishing and how do you stop it? Boston Scientific says attackers reached its cloud apps through a phone-based scam. The controls and drills that help.
 - [Breaking Into Cyber While AI Saws Off the Ladder](https://iamjax.me/blog/breaking-into-cyber-ai-entry-level/): AI is automating entry-level security work while employers still say they cannot find talent. What the data shows and where a junior can still get in.
 - [Ransomware's Invisible Majority: Small Companies](https://iamjax.me/blog/ransomware-small-companies/): Do ransomware gangs target small businesses? BlackFog's Q3 2026 data says most leak-site victims had under 500 staff. What that means and where to start.
 - [Women Leading AI Security and Governance to Follow](https://iamjax.me/blog/women-in-ai-security-to-follow/): Eight women shaping AI security and AI governance, each with her current role and one concrete piece of work, checked against an official bio or company page.
@@ -42,4 +43,3 @@
 - [Why Who Builds AI Is a Security Question](https://iamjax.me/blog/who-builds-ai-security-question/): Shared blind spots make brittle AI. Why women in AI security matter to defense, what the NIST AI RMF says about diverse teams, and what leaders can do now.
 - [Deepfake CEO Fraud: What to Train Teams For](https://iamjax.me/blog/deepfake-fraud-executive-training/): Deepfake CEO fraud is real: a $25 million video call, a WPP CEO impersonation, FBI and FinCEN warnings. The six scenarios to train for and the controls that hold.
 - [Awards for Women in AI and Cybersecurity, 2026](https://iamjax.me/blog/ai-cybersecurity-awards-for-women/): A checked list of current awards, lists and scholarships for women in AI and cybersecurity, each linked to its official page, plus how to write a nomination.
-- [Friday Security Brief: Ivanti Zero-Days, AI Agents Running an Espionage Campaign, and a ChatGPT Lockdown Bypass](https://iamjax.me/blog/friday-security-brief-2026-11-06/): The week of Nov 6, 2026: two new Ivanti Connect Secure zero-days that October patches did not fix, an exploited WordPress core flaw, a China-linked campaign run largely by AI agents, and what security leaders should do on Monday.
