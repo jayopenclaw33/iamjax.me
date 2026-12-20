@@ -31,6 +31,7 @@
 - [Thinkers360](https://www.thinkers360.com/tl/profiles/view/16205)
 
 ## Recent posts
+- [Prompt Injection in Plain English: The FBI Warning](https://iamjax.me/blog/prompt-injection-fbi-warning/): What is prompt injection, in plain English? The FBI warns that hidden instructions in emails and invoices can trick internal AI tools. How to limit the harm.
 - [Women Veterans in Cybersecurity: Why It Fits](https://iamjax.me/blog/women-veterans-in-cybersecurity/): Women veterans are the fastest-growing group of veterans, and security teams need them. Why the path fits, what still gets in the way, and what to fix.
 - [Post-Quantum Scare: What NSA and NCSC Really Said](https://iamjax.me/blog/post-quantum-what-nsa-ncsc-said/): Do you need to worry about post-quantum cryptography now? What the UK NCSC and a joint NSA, CISA and White House statement said, and what to do this quarter.
 - [Cybersecurity Podcasts Hosted by Women](https://iamjax.me/blog/cybersecurity-podcasts-hosted-by-women/): Six active cybersecurity and AI security podcasts hosted or co-hosted by women, plus one on pause, with who hosts, what you get and a link to each show.
@@ -42,4 +43,3 @@
 - [How to Move From the Military Into Cybersecurity](https://iamjax.me/blog/military-to-cybersecurity/): A practical path from military service to a cybersecurity career: translate your experience, use SkillBridge, get certifications paid for, find your people.
 - [CISA on AI Attack Frameworks: The Fixes Are Basics](https://iamjax.me/blog/cisa-agentic-attack-frameworks/): CISA says AI-driven attack frameworks do not change attacker techniques, only speed and scale. What the alert recommends, and what to do about AI attacks.
 - [What Is the Jax Act? The Bill, Explained by Jax](https://iamjax.me/blog/what-is-the-jax-act/): The Jax Act (H.R. 6036) would credit women who served on Cultural Support Teams with Special Operations Forces. What it does and where it stands now.
-- [AI-Assisted Attack: Three Servers in 13 Minutes](https://iamjax.me/blog/ai-attack-13-minutes/): Microsoft documented an AI-assisted intrusion that reached subscriber data in about seven minutes and three more servers within 13. What that speed means.
