@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jax-motion')==='paused')document.documentElement.classList.add('motion-paused')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Risk at Scale: A Former Deputy CISO&#x27;s View | Jax Scott</title>
+<meta name="description" content="At scale, AI risk is first a question of ownership and visibility. A former Deputy CISO&#x27;s five lessons for leaders governing AI in a large organization.">
+<link rel="canonical" href="https://iamjax.me/blog/deputy-ciso-ai-risk-at-scale/">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="AI Risk at Scale: A Former Deputy CISO&#x27;s View | Jax Scott">
+<meta property="og:description" content="At scale, AI risk is first a question of ownership and visibility. A former Deputy CISO&#x27;s five lessons for leaders governing AI in a large organization.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iamjax.me/blog/deputy-ciso-ai-risk-at-scale/">
+<meta property="og:image" content="https://iamjax.me/assets/img/og-jax-scott.jpg">
+<meta property="og:image:alt" content="Jax Scott, AI security keynote speaker">
+<meta property="og:site_name" content="Jax Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@the_Zaraai">
+<link rel="alternate" type="application/rss+xml" title="Security Briefs and Guides by Jax Scott" href="https://iamjax.me/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8b96a'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='url(%23g)'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-12-27"><meta name="author" content="Jax Scott"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI Risk at Scale: A Former Deputy CISO's View", "description": "At scale, AI risk is first a question of ownership and visibility. A former Deputy CISO's five lessons for leaders governing AI in a large organization.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://iamjax.me/blog/deputy-ciso-ai-risk-at-scale/", "url": "https://iamjax.me/blog/deputy-ciso-ai-risk-at-scale/", "image": "https://iamjax.me/assets/img/og-jax-scott.jpg", "keywords": "AI risk management, Deputy CISO, Cybersecurity leadership, AI governance, Shadow AI, Enterprise security", "about": [{"@type": "Thing", "name": "AI risk management"}, {"@type": "Thing", "name": "Deputy CISO"}, {"@type": "Thing", "name": "Cybersecurity leadership"}, {"@type": "Thing", "name": "AI governance"}, {"@type": "Thing", "name": "Shadow AI"}, {"@type": "Thing", "name": "Enterprise security"}], "inLanguage": "en-US", "isPartOf": {"@type": "Blog", "name": "Security Briefs and Guides", "url": "https://iamjax.me/blog/"}, "author": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/", "jobTitle": "AI Security Keynote Speaker and Founder of TheZaraAI", "worksFor": {"@type": "Organization", "name": "TheZaraAI", "url": "https://thezaraai.com"}}, "publisher": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamjax.me/"}, {"@type": "ListItem", "position": 2, "name": "Security Briefs and Guides", "item": "https://iamjax.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "AI Risk at Scale: A Former Deputy CISO's View", "item": "https://iamjax.me/blog/deputy-ciso-ai-risk-at-scale/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="mesh" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><span class="dot"></span>Jax Scott</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#talks">Talks</a></li>
+    <li><a href="/speaker/">Speaker Kit</a></li>
+    <li><a href="/blog/">Security Brief</a></li>
+    <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="/#book">Book Jax</a>
+</nav>
+<header class="article-hero wrap" style="max-width:760px">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Security Briefs and Guides</a></p>
+  <p class="kicker">Essay &middot; <time datetime="2026-12-27">December 27, 2026</time></p>
+  <h1>AI Risk at Scale: A Former Deputy CISO&#x27;s View</h1>
+  <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
+    <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
+</header>
+<main id="main" tabindex="-1" class="article">
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>At scale, AI risk starts as an ownership problem.</b> The technical questions come after someone owns the system.</li>
+    <li><b>Most companies cannot see it yet.</b> In <a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" rel="noopener">IBM's 2026 research</a>, only 40% of organizations used access controls on AI models and data.</li>
+    <li><b>Accountability is still loose.</b> Half of AI-using security pros in an ISC2 survey said humans are held accountable when AI gets it wrong.</li>
+    <li><b>Five lessons below,</b> written for whoever owns AI risk in a big organization.</li>
+  </ul>
+</section>
+
+<p>At scale, AI risk is first a question of ownership and visibility, and only then a technical one. In a large company the hardest AI questions are who approved this tool and who gets the call when it goes wrong. Until those have names attached, no model test or vendor questionnaire will save you.</p>
+<p>I was Deputy CISO and VP of Cybersecurity at Pearson. These are the lessons I think that seat teaches, applied to AI. They are my opinions, backed by the data where data exists.</p>
+
+<h2>What changes about AI risk in a large organization?</h2>
+<p>The data shows where it gets harder as an organization grows.</p>
+<ul>
+  <li><b>Visibility.</b> IBM's X-Force team reported on July 29, 2026 that only 40% of organizations use access controls on AI models and data. Of the roughly one in five organizations that reported an AI-related breach, 92% lacked proper AI access controls.</li>
+  <li><b>Ownership.</b> In an <a href="https://www.isc2.org/insights/2026/07/isc2-ai-pulse-survey-2026" rel="noopener">ISC2 survey published July 14, 2026</a>, 50% said human decision-makers are held ultimately accountable when AI-recommended actions go wrong. 21% said it varies by severity, 10% reported ambiguity and 8% a lack of clear ownership.</li>
+  <li><b>Repetition.</b> 61% in the same survey named "undetected errors scaling across systems" as a concern. One bad configuration copied across a company is a much bigger problem than one bad laptop.</li>
+</ul>
+
+<h2>Five lessons for leaders who own AI risk</h2>
+<ol>
+  <li><b>The inventory beats the policy.</b> A policy tells people what they may do. An inventory tells you what they did. Build the list of AI tools and agents first, including the ones switched on inside software you already pay for.</li>
+  <li><b>Every AI system gets a named owner.</b> A named person in the business. Security advises. The owner answers for it.</li>
+  <li><b>Measure access, not intent.</b> What the tool can read and what it can do matter more than what it was bought for. Review those permissions the way you review an employee's.</li>
+  <li><b>Decide the override rule before the incident.</b> Who can switch an AI system off, on whose authority, and how fast. Write it down while everyone is calm.</li>
+  <li><b>Speak to the board in business terms.</b> Boards act on exposure and cost. They rarely act on model names. I teach this in my workshop on <a href="/speaker/">communicating AI risk to boards and the C-suite</a>.</li>
+</ol>
+<p class="why"><b>My take:</b> The AI failures that hurt large organizations most, in my view, start with one gap: nobody can say in one sentence who owns a given AI system. Close that gap first and the rest of the program has somewhere to land.</p>
+
+<h2>Where should a large company start?</h2>
+<p>With shadow AI, meaning the AI tools people use without approval. You cannot govern what you have not found. My team wrote a practical guide to running a <a href="https://thezaraai.com/blog/shadow-ai-audit.html" rel="noopener">shadow AI audit</a>.</p>
+<p>If one of your AI tools made a wrong call at 2 a.m. tonight, whose phone would ring?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" rel="noopener">IBM X-Force: 2026 Cost of a Data Breach, AI adversaries and enterprise risk (July 29, 2026)</a></li>
+  <li><a href="https://www.isc2.org/insights/2026/07/isc2-ai-pulse-survey-2026" rel="noopener">ISC2: AI is reshaping cybersecurity roles and increasing human oversight (July 14, 2026)</a></li>
+</ul>
+<ul class="tags"><li>AI risk management</li><li>Deputy CISO</li><li>Cybersecurity leadership</li><li>AI governance</li><li>Shadow AI</li><li>Enterprise security</li></ul>
+<div class="card cta-box">
+  <p class="kicker">Need this in front of your team?</p>
+  <p style="font-size:1.15rem;color:var(--ink)">I brief boards, security teams and conference stages on exactly this kind of threat. For hands-on help securing your AI, my team at TheZaraAI does the work.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="/#book">Book Jax to speak</a><a class="btn btn-ghost" href="https://thezaraai.com" rel="noopener">Visit TheZaraAI &#8599;</a></div>
+</div>
+<p style="margin-top:2rem"><a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7v-2zm0-7a16 16 0 0 1 16 16h-2A14 14 0 0 0 4 6V4zm2 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Subscribe to the Security Briefs and Guides RSS feed</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Jax Scott</h3><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h3>Work</h3><ul>
+        <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
+        <li><a href="/#book">Book a keynote</a></li>
+        <li><a href="/speaker/">Speaker kit and bios</a></li>
+        <li><a href="/women-in-ai-security/">Women in AI security</a></li>
+        <li><a href="/#talks">Talks</a></li></ul></div>
+      <div><h3>Read + listen</h3><ul>
+        <li><a href="/blog/">Friday Security Brief</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/#podcast">2 Cyber Chicks</a></li>
+        <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
+      <div><h3>Elsewhere</h3><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
+        <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
+        <li><a href="/legal/privacy.html">Privacy</a></li>
+        <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="/legal/accessibility.html">Accessibility</a></li>
+        <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    </div>
+    <p class="big grad">IAMJAX.ME</p>
+    <p class="copy">&copy; <span data-year>2026</span> Jax Scott. Speaking enquiries: <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
