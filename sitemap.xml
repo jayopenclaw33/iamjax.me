@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://iamjax.me/</loc><lastmod>2026-12-27</lastmod><priority>1.0</priority></url>
+  <url><loc>https://iamjax.me/</loc><lastmod>2026-12-28</lastmod><priority>1.0</priority></url>
   <url><loc>https://iamjax.me/speaker/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
   <url><loc>https://iamjax.me/women-in-ai-security/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
-  <url><loc>https://iamjax.me/blog/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+  <url><loc>https://iamjax.me/blog/</loc><lastmod>2026-12-28</lastmod><priority>0.9</priority></url>
+  <url><loc>https://iamjax.me/blog/pqc-deadlines-vendors-budgets/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://iamjax.me/blog/deputy-ciso-ai-risk-at-scale/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://iamjax.me/blog/women-shaping-post-quantum-cryptography/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://iamjax.me/blog/leading-security-teams-ai-entry-level/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>

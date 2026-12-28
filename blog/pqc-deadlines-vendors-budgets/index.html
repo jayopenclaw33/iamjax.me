@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jax-motion')==='paused')document.documentElement.classList.add('motion-paused')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Post-Quantum Deadlines for Your Vendors and Budget | Jax Scott</title>
+<meta name="description" content="NIST FIPS 203, 204 and 205, HQC, NIST IR 8547 and NSA CNSA 2.0 in plain English: the real dates, and what they mean for your vendors and your budget.">
+<link rel="canonical" href="https://iamjax.me/blog/pqc-deadlines-vendors-budgets/">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Post-Quantum Deadlines for Your Vendors and Budget | Jax Scott">
+<meta property="og:description" content="NIST FIPS 203, 204 and 205, HQC, NIST IR 8547 and NSA CNSA 2.0 in plain English: the real dates, and what they mean for your vendors and your budget.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iamjax.me/blog/pqc-deadlines-vendors-budgets/">
+<meta property="og:image" content="https://iamjax.me/assets/img/og-jax-scott.jpg">
+<meta property="og:image:alt" content="Jax Scott, AI security keynote speaker">
+<meta property="og:site_name" content="Jax Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@the_Zaraai">
+<link rel="alternate" type="application/rss+xml" title="Security Briefs and Guides by Jax Scott" href="https://iamjax.me/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8b96a'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='url(%23g)'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-12-28"><meta name="author" content="Jax Scott"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Post-Quantum Deadlines for Your Vendors and Budget", "description": "NIST FIPS 203, 204 and 205, HQC, NIST IR 8547 and NSA CNSA 2.0 in plain English: the real dates, and what they mean for your vendors and your budget.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://iamjax.me/blog/pqc-deadlines-vendors-budgets/", "url": "https://iamjax.me/blog/pqc-deadlines-vendors-budgets/", "image": "https://iamjax.me/assets/img/og-jax-scott.jpg", "keywords": "Post-quantum cryptography, NIST IR 8547, FIPS 203, CNSA 2.0, HQC, PQC budget, Vendor risk", "about": [{"@type": "Thing", "name": "Post-quantum cryptography"}, {"@type": "Thing", "name": "NIST IR 8547"}, {"@type": "Thing", "name": "FIPS 203"}, {"@type": "Thing", "name": "CNSA 2.0"}, {"@type": "Thing", "name": "HQC"}, {"@type": "Thing", "name": "PQC budget"}, {"@type": "Thing", "name": "Vendor risk"}], "inLanguage": "en-US", "isPartOf": {"@type": "Blog", "name": "Security Briefs and Guides", "url": "https://iamjax.me/blog/"}, "author": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/", "jobTitle": "AI Security Keynote Speaker and Founder of TheZaraAI", "worksFor": {"@type": "Organization", "name": "TheZaraAI", "url": "https://thezaraai.com"}}, "publisher": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamjax.me/"}, {"@type": "ListItem", "position": 2, "name": "Security Briefs and Guides", "item": "https://iamjax.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "Post-Quantum Deadlines for Your Vendors and Budget", "item": "https://iamjax.me/blog/pqc-deadlines-vendors-budgets/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="mesh" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><span class="dot"></span>Jax Scott</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#talks">Talks</a></li>
+    <li><a href="/speaker/">Speaker Kit</a></li>
+    <li><a href="/blog/">Security Brief</a></li>
+    <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="/#book">Book Jax</a>
+</nav>
+<header class="article-hero wrap" style="max-width:760px">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Security Briefs and Guides</a></p>
+  <p class="kicker">Guide &middot; <time datetime="2026-12-28">December 28, 2026</time></p>
+  <h1>Post-Quantum Deadlines for Your Vendors and Budget</h1>
+  <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
+    <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
+</header>
+<main id="main" tabindex="-1" class="article">
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>The standards are out.</b> NIST approved FIPS 203, 204 and 205 on <a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved" rel="noopener">August 13, 2024</a>. A fourth, based on HQC, is in development.</li>
+    <li><b>The general deadline:</b> NIST will deprecate today's public-key algorithms after 2030 and disallow them under its standards after 2035 (<a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547</a>, October 2026).</li>
+    <li><b>Federal deadlines are earlier.</b> The most sensitive US federal systems must use post-quantum key establishment by December 31, 2030.</li>
+    <li><b>For you:</b> vendor roadmaps now, and a budget line for what cannot be upgraded.</li>
+  </ul>
+</section>
+
+<p>NIST will deprecate today's public-key encryption and signatures, including RSA, elliptic curve and Diffie-Hellman, after 2030 and disallow them under its standards after 2035, according to NIST IR 8547, finalized in October 2026. For a business, that means your vendors need post-quantum support on their roadmaps now, and your budget needs a line for the systems that cannot be upgraded.</p>
+<p>Here are the standards and dates in one place, checked against the primary sources.</p>
+
+<h2>Which post-quantum standards has NIST published?</h2>
+<table>
+  <thead><tr><th scope="col">Standard</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    <tr><td>FIPS 203 (ML-KEM)</td><td>Sets up the shared key that encrypts a connection</td><td>Approved August 13, 2024</td></tr>
+    <tr><td>FIPS 204 (ML-DSA)</td><td>Digital signatures</td><td>Approved August 13, 2024</td></tr>
+    <tr><td>FIPS 205 (SLH-DSA)</td><td>Digital signatures, hash-based, from SPHINCS+</td><td>Approved August 13, 2024</td></tr>
+    <tr><td>HQC</td><td>A backup to ML-KEM built on different math</td><td>Selected March 11, 2025; standard in development</td></tr>
+  </tbody>
+</table>
+<p>When NIST <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener">selected HQC on March 11, 2025</a>, it said a draft would follow in about a year and the final standard would be released in 2027. As of NIST IR 8547 in October 2026, NIST says a standard for HQC-KEM "is under development." NIST also recommends ML-KEM-768 as the default ML-KEM parameter set.</p>
+
+<h2>What are the post-quantum deadlines?</h2>
+<ul>
+  <li><b>NIST, for everyone who follows its standards:</b> quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035.</li>
+  <li><b>US federal agencies:</b> NIST IR 8547 says Executive Order 14412 (June 22, 2026) and OMB Memorandum M-26-15 (June 24, 2026) require high value assets and high impact systems to adopt post-quantum key establishment by December 31, 2030 and post-quantum signatures by December 31, 2031. Under Executive Order 14306 and the same OMB memo, agencies must support TLS 1.3 by January 2, 2030. The overall 2035 goal from National Security Memorandum 10 stays in place.</li>
+  <li><b>National security systems (NSA's CNSA 2.0):</b> as <a href="https://www.nextgov.com/cybersecurity/2022/09/how-nsa-plans-shield-high-impact-systems-against-quantum-threats/376918/" rel="noopener">reported by Nextgov</a> when NSA released the suite in September 2022, software and firmware signing should use CNSA 2.0 exclusively by 2030, and web browsers and cloud services should support it by 2025 and use it exclusively by 2033.</li>
+  <li><b>UK:</b> the <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">NCSC timeline</a> asks for discovery and a plan by 2028, top-priority migrations by 2031 and full migration by 2035.</li>
+</ul>
+<p>If you sell to the federal government or defense, I would plan for those earlier dates to show up in your customers' requirements. That is my read, not a published rule.</p>
+
+<h2>What does this mean for my vendors?</h2>
+<p>Most of your post-quantum work will be done by vendors, so most of your risk sits in their roadmaps. Two published signals help:</p>
+<ul>
+  <li><b>CISA's buying rule.</b> In <a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards" rel="noopener">January 2026 guidance</a>, CISA says that for product categories where post-quantum capable products are widely available, organizations "should plan acquisitions to procure only PQC-capable products from that category."</li>
+  <li><b>NIST's replacement rule.</b> NIST IR 8547 says systems that cannot support post-quantum cryptography should be identified and prioritized for replacement or decommissioning.</li>
+</ul>
+
+<h2>What should I budget for?</h2>
+<p>The NCSC says the total cost "could be significant," and that organizations should budget accordingly. My list of what to plan for:</p>
+<ol>
+  <li><b>Inventory time.</b> Someone's hours to find where your encryption lives.</li>
+  <li><b>Upgrades on the normal refresh cycle.</b> Cheapest if you start asking now.</li>
+  <li><b>Early replacements.</b> Hardware and software that will never get post-quantum support.</li>
+  <li><b>Testing.</b> Try each change in a test environment before production, as you would any encryption change.</li>
+</ol>
+<p class="why"><b>My take:</b> The deadlines look far away until you put them next to a five-year hardware refresh cycle. Anything you buy in 2027 may still be running in 2032.</p>
+<p>For the step-by-step version, use my <a href="/blog/post-quantum-readiness-checklist/">post-quantum readiness checklist</a>.</p>
+<p>Which system in your company is too old to update and too important to switch off?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved" rel="noopener">NIST: Post-Quantum Cryptography FIPS Approved (August 13, 2024)</a></li>
+  <li><a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener">NIST: FIPS 205, Stateless Hash-Based Digital Signature Standard (August 13, 2024)</a></li>
+  <li><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener">NIST: NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption (March 11, 2025)</a></li>
+  <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)</a></li>
+  <li><a href="https://www.nextgov.com/cybersecurity/2022/09/how-nsa-plans-shield-high-impact-systems-against-quantum-threats/376918/" rel="noopener">Nextgov: How NSA plans to shield high-impact systems against quantum threats (September 8, 2022)</a></li>
+  <li><a href="https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards" rel="noopener">CISA: Product Categories for Technologies That Use Post-Quantum Cryptography Standards (January 23, 2026)</a></li>
+  <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener">UK NCSC: Timelines for migration to post-quantum cryptography (March 20, 2025)</a></li>
+</ul>
+<ul class="tags"><li>Post-quantum cryptography</li><li>NIST IR 8547</li><li>FIPS 203</li><li>CNSA 2.0</li><li>HQC</li><li>PQC budget</li><li>Vendor risk</li></ul>
+<div class="card cta-box">
+  <p class="kicker">Need this in front of your team?</p>
+  <p style="font-size:1.15rem;color:var(--ink)">I brief boards, security teams and conference stages on exactly this kind of threat. For hands-on help securing your AI, my team at TheZaraAI does the work.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="/#book">Book Jax to speak</a><a class="btn btn-ghost" href="https://thezaraai.com" rel="noopener">Visit TheZaraAI &#8599;</a></div>
+</div>
+<p style="margin-top:2rem"><a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7v-2zm0-7a16 16 0 0 1 16 16h-2A14 14 0 0 0 4 6V4zm2 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Subscribe to the Security Briefs and Guides RSS feed</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Jax Scott</h3><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h3>Work</h3><ul>
+        <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
+        <li><a href="/#book">Book a keynote</a></li>
+        <li><a href="/speaker/">Speaker kit and bios</a></li>
+        <li><a href="/women-in-ai-security/">Women in AI security</a></li>
+        <li><a href="/#talks">Talks</a></li></ul></div>
+      <div><h3>Read + listen</h3><ul>
+        <li><a href="/blog/">Friday Security Brief</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/#podcast">2 Cyber Chicks</a></li>
+        <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
+      <div><h3>Elsewhere</h3><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
+        <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
+        <li><a href="/legal/privacy.html">Privacy</a></li>
+        <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="/legal/accessibility.html">Accessibility</a></li>
+        <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    </div>
+    <p class="big grad">IAMJAX.ME</p>
+    <p class="copy">&copy; <span data-year>2026</span> Jax Scott. Speaking enquiries: <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
