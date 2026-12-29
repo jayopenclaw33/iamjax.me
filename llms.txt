@@ -31,6 +31,7 @@
 - [Thinkers360](https://www.thinkers360.com/tl/profiles/view/16205)
 
 ## Recent posts
+- [Why I Talk About Quantum Risk (I'm Not a Cryptographer)](https://iamjax.me/blog/why-i-talk-about-quantum-risk/): Why Jax Scott, an AI security speaker and former Deputy CISO, talks about quantum risk: it is a leadership problem with a deadline, and leaders need it plain.
 - [Post-Quantum Deadlines for Your Vendors and Budget](https://iamjax.me/blog/pqc-deadlines-vendors-budgets/): NIST FIPS 203, 204 and 205, HQC, NIST IR 8547 and NSA CNSA 2.0 in plain English: the real dates, and what they mean for your vendors and your budget.
 - [AI Risk at Scale: A Former Deputy CISO's View](https://iamjax.me/blog/deputy-ciso-ai-risk-at-scale/): At scale, AI risk is first a question of ownership and visibility. A former Deputy CISO's five lessons for leaders governing AI in a large organization.
 - [Women Shaping Post-Quantum Cryptography](https://iamjax.me/blog/women-shaping-post-quantum-cryptography/): Six women shaping post-quantum cryptography, from the NIST standards to the algorithms and the internet protocols, each checked against an official page.
@@ -42,4 +43,3 @@
 - [Prompt Injection in Plain English: The FBI Warning](https://iamjax.me/blog/prompt-injection-fbi-warning/): What is prompt injection, in plain English? The FBI warns that hidden instructions in emails and invoices can trick internal AI tools. How to limit the harm.
 - [Women Veterans in Cybersecurity: Why It Fits](https://iamjax.me/blog/women-veterans-in-cybersecurity/): Women veterans are the fastest-growing group of veterans, and security teams need them. Why the path fits, what still gets in the way, and what to fix.
 - [Post-Quantum Scare: What NSA and NCSC Really Said](https://iamjax.me/blog/post-quantum-what-nsa-ncsc-said/): Do you need to worry about post-quantum cryptography now? What the UK NCSC and a joint NSA, CISA and White House statement said, and what to do this quarter.
-- [Cybersecurity Podcasts Hosted by Women](https://iamjax.me/blog/cybersecurity-podcasts-hosted-by-women/): Six active cybersecurity and AI security podcasts hosted or co-hosted by women, plus one on pause, with who hosts, what you get and a link to each show.
