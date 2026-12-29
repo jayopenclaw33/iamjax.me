@@ -226,7 +226,7 @@ queue 2 3 4; alarm
 
 queue 1 2 3; MIN=5 alarm; [ "$(notes)" = 1 ] && grep -q "(3 days left)" "$T/sync.log" && ok "threshold can be raised" || fail "threshold (notes=$(notes))"
 queue; MIN=0 alarm; rc=$?; [ $rc -eq 0 ] && [ "$(notes)" = 0 ] && [ "$(lows)" = 0 ] && ok "threshold 0 switches the warning off" || fail "threshold 0 (rc=$rc notes=$(notes))"
-queue; MIN=abc alarm; rc=$?; [ $rc -eq 0 ] && [ "$(notes)" = 0 ] && ok "a threshold that is not a number: no warning, sync unharmed" || fail "bad threshold (rc=$rc notes=$(notes))"
+queue; MIN=abc alarm; rc=$?; [ $rc -eq 0 ] && [ "$(notes)" = 0 ] && grep -q "queue check skipped" "$T/sync.log" && ok "a threshold that is not a number: no warning, sync unharmed" || fail "bad threshold (rc=$rc notes=$(notes))"
 
 # Posts the same run carries across from the mirror are counted, so a batch that just arrived does not warn.
 queue; for n in 1 2 3; do d=$(day $n); post "$d" "queue-sync-$n" > "$T/wm/content/posts/$d-queue-sync-$n.html"; done
