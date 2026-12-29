@@ -143,6 +143,6 @@ The site is served from `jayopenclaw33/iamjax.me`. The cloud jobs (weekly batch,
 
 This arrangement ends when the site is served from the TheZaraAI repo.
 
-**Queue running low.** Every time the sync job runs it also counts how many days in a row, starting tomorrow (US Eastern), have a post in the live repo. If fewer than 3 are queued it writes a `QUEUE LOW` line to the log and shows a Mac notification, at most once a day, because that usually means a writer job has failed. Set `QUEUE_MIN_DAYS` to change the 3.
+**Queue running low.** Every time the sync job runs it also counts how many days in a row, starting tomorrow (US Eastern), have a post in the live repo. If fewer than 3 are queued it writes a `QUEUE LOW` line to the log and shows a Mac notification, at most once a day, because that usually means a writer job has failed. Set `QUEUE_MIN_DAYS` in the LaunchAgent's environment to change the 3; 0 switches the warning off. A `queue check skipped` line in the log means the count could not be made.
 
 **Late publisher.** GitHub sometimes runs the scheduled daily publisher many hours late. Every time the sync job runs it also checks whether the post dated today is live. If the post is in the live repo, it is after 5 AM Eastern, and the page answers 404, the sync asks the publisher to run, at most once every 50 minutes. This only works while the Mac is awake.

@@ -66,11 +66,12 @@ ERR=$(mktemp "${TMPDIR:-/tmp}/iamjax-sync.XXXXXX")
 # that worked, so an offline Mac does not warn about an old copy.
 fetched=""
 queue_alarm() {
-  case "$QUEUE_MIN_DAYS" in ''|*[!0-9]*) return 0 ;; esac
+  # A check that cannot run says so in the log, so the alarm cannot go quiet unnoticed.
+  case "$QUEUE_MIN_DAYS" in ''|*[!0-9]*|?????*) say "queue check skipped: QUEUE_MIN_DAYS is not a number from 0 to 9999"; return 0 ;; esac
   [ "$QUEUE_MIN_DAYS" -gt 0 ] || return 0
   local today names left through stamp msg
   today=$(TZ=America/New_York date +%F)
-  names=$(git -C "$SYNC_DIR" ls-tree --name-only origin/main content/posts/ 2>/dev/null) || return 0
+  names=$(git -C "$SYNC_DIR" ls-tree --name-only origin/main content/posts/ 2>/dev/null) || { say "queue check skipped: could not list the posts"; return 0; }
   read -r left through <<EOF
 $(printf '%s\n' "$names" | python3 -I -c '
 import datetime, re, sys
@@ -81,7 +82,7 @@ while (today + datetime.timedelta(days=n + 1)).isoformat() in have:
     n += 1
 print(n, (today + datetime.timedelta(days=n)).isoformat())' "$today" 2>/dev/null || true)
 EOF
-  case "$left" in ''|*[!0-9]*) return 0 ;; esac
+  case "$left" in ''|*[!0-9]*) say "queue check skipped: could not count the queued days"; return 0 ;; esac
   [ "$left" -lt "$QUEUE_MIN_DAYS" ] || return 0
   stamp="$(dirname "$SYNC_DIR")/last-queue-alarm"   # holds the date of the last warning
   [ "$(cat "$stamp" 2>/dev/null || true)" != "$today" ] || return 0
@@ -93,8 +94,9 @@ EOF
     msg="posts are queued through $through ($left days left)"
   fi
   say "QUEUE LOW: $msg. A writer job has probably failed."
-  command -v osascript >/dev/null 2>&1 && osascript -e "display notification \"The post queue is low: $msg. A writer job has probably failed. See ~/Library/Logs/iamjax-sync.log\" with title \"iamjax.me post queue is running low\"" >/dev/null 2>&1 || true
-  echo "$today" > "$stamp"
+  # Twenty seconds at most, so a stuck notification cannot hold the lock.
+  command -v osascript >/dev/null 2>&1 && perl -e 'alarm shift; exec @ARGV' 20 osascript -e "display notification \"The post queue is low: $msg. A writer job has probably failed. See ~/Library/Logs/iamjax-sync.log\" with title \"iamjax.me post queue is running low\"" >/dev/null 2>&1 || true
+  echo "$today" 2>/dev/null > "$stamp"
 }
 cleanup() {
   if [ -n "$fetched" ]; then queue_alarm || true; fi     # a problem here must never change how the sync ends
