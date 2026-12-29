@@ -15,6 +15,9 @@
 # failed, 4 could not push, anything else is an unexpected failure (logged with its line).
 # Log: ~/Library/Logs/iamjax-sync.log
 #
+# It also warns, once a day, when the queue of posts is running low (a line starting QUEUE LOW
+# and a Mac notification), because that is how a writer job that stopped working shows up.
+#
 # Clearing a refusal: a refused commit stays on the mirror, so every run refuses again. After a
 # person has looked, run this script once by hand with DISCARD_MIRROR=1. That keeps the live
 # repo's files exactly as they are, records the mirror's commits as merged, and updates both
@@ -30,6 +33,7 @@ SYNC_DIR=${SYNC_DIR:-"$HOME/Library/Application Support/iamjax-sync/repo"}
 LOG=${SYNC_LOG:-"$HOME/Library/Logs/iamjax-sync.log"}
 MAX_FILES=${MAX_FILES:-30}
 MAX_BYTES=${MAX_BYTES:-200000}                          # per new file
+QUEUE_MIN_DAYS=${QUEUE_MIN_DAYS:-3}                     # warn when fewer days than this are queued after today; 0 switches it off
 ALLOWED='^content/(posts|substack)/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*\.html$'
 
 mkdir -p "$(dirname "$LOG")" "$(dirname "$SYNC_DIR")"
@@ -53,7 +57,47 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 echo $$ > "$LOCK/pid"
 ERR=$(mktemp "${TMPDIR:-/tmp}/iamjax-sync.XXXXXX")
+
+# The queue alarm. The writer jobs once wrote nothing for three weeks (2026-12-09 to 12-29) and
+# nobody knew until the site had no post for the day. So every run counts the days in a row,
+# starting tomorrow (US Eastern), that have a post file in the live repo. Fewer than
+# QUEUE_MIN_DAYS gets one log line and one Mac notification a day. It runs as the script ends,
+# whatever the outcome, so posts this run carried across are counted, and only after a fetch
+# that worked, so an offline Mac does not warn about an old copy.
+fetched=""
+queue_alarm() {
+  case "$QUEUE_MIN_DAYS" in ''|*[!0-9]*) return 0 ;; esac
+  [ "$QUEUE_MIN_DAYS" -gt 0 ] || return 0
+  local today names left through stamp msg
+  today=$(TZ=America/New_York date +%F)
+  names=$(git -C "$SYNC_DIR" ls-tree --name-only origin/main content/posts/ 2>/dev/null) || return 0
+  read -r left through <<EOF
+$(printf '%s\n' "$names" | python3 -I -c '
+import datetime, re, sys
+today = datetime.date.fromisoformat(sys.argv[1])
+have = set(re.findall(r"^content/posts/(\d{4}-\d{2}-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*\.html$", sys.stdin.read(), re.M))
+n = 0
+while (today + datetime.timedelta(days=n + 1)).isoformat() in have:
+    n += 1
+print(n, (today + datetime.timedelta(days=n)).isoformat())' "$today" 2>/dev/null || true)
+EOF
+  case "$left" in ''|*[!0-9]*) return 0 ;; esac
+  [ "$left" -lt "$QUEUE_MIN_DAYS" ] || return 0
+  stamp="$(dirname "$SYNC_DIR")/last-queue-alarm"   # holds the date of the last warning
+  [ "$(cat "$stamp" 2>/dev/null || true)" != "$today" ] || return 0
+  if [ "$left" -eq 0 ]; then
+    msg="no post is queued for tomorrow (0 days left)"
+  elif [ "$left" -eq 1 ]; then
+    msg="posts are queued through $through (1 day left)"
+  else
+    msg="posts are queued through $through ($left days left)"
+  fi
+  say "QUEUE LOW: $msg. A writer job has probably failed."
+  command -v osascript >/dev/null 2>&1 && osascript -e "display notification \"The post queue is low: $msg. A writer job has probably failed. See ~/Library/Logs/iamjax-sync.log\" with title \"iamjax.me post queue is running low\"" >/dev/null 2>&1 || true
+  echo "$today" > "$stamp"
+}
 cleanup() {
+  if [ -n "$fetched" ]; then queue_alarm || true; fi     # a problem here must never change how the sync ends
   rm -f "$ERR"
   if [ "$(cat "$LOCK/pid" 2>/dev/null || true)" = "$$" ]; then unlock; fi
 }
@@ -80,6 +124,7 @@ git config user.name "iamjax-sync"
 git config user.email "actions@users.noreply.github.com"
 git fetch -q origin main
 git fetch -q mirror main
+fetched=1
 live=$(git rev-parse origin/main)
 mirror=$(git rev-parse mirror/main)
 
