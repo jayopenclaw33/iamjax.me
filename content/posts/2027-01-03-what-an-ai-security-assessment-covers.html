@@ -1,0 +1,64 @@
+<!--
+title: What Does an AI Security Assessment Cover?
+description: An AI security assessment finds what your AI tools and agents can reach, what they leak and who owns them. What it covers and how to judge a provider.
+date: 2027-01-03
+slug: what-an-ai-security-assessment-covers
+series: Guide
+tags: AI security assessment, AI risk assessment, Small business, NIST AI RMF, OWASP LLM Top 10, Prompt injection, Shadow AI
+-->
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>What it is:</b> a structured look at the AI tools and agents your company already uses: what they can reach, what they can leak, and who owns them.</li>
+    <li><b>Why now:</b> only 40% of organizations use access controls on AI models and data, <a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" rel="noopener">IBM reported on July 29, 2026</a>.</li>
+    <li><b>What it checks against:</b> I would expect the NIST AI Risk Management Framework and OWASP's Top 10 for LLM Applications.</li>
+    <li><b>What you should get:</b> an inventory, a list of findings with owners, and a plan in order of risk.</li>
+  </ul>
+</section>
+
+<p>An AI security assessment is a structured review of the AI tools and agents your company already uses. It tells you what each one can reach, what it could leak, who owns it, and what to fix first. A good one ends with documents you keep. A bad one ends with a slide deck that says AI is risky.</p>
+<p>I run a company that does these, so read this as one practitioner's view. I have tried to write it so it is useful whoever you hire.</p>
+
+<h2>What does an AI security assessment cover?</h2>
+<p>These are the six areas I think any serious one should include.</p>
+<table>
+  <thead><tr><th scope="col">Area</th><th scope="col">The question it answers</th></tr></thead>
+  <tbody>
+    <tr><td>Inventory</td><td>Which AI tools and agents are in use, and who owns each one?</td></tr>
+    <tr><td>Agent permissions</td><td>What can each agent read, send, change or delete, and under whose login?</td></tr>
+    <tr><td>Prompt injection</td><td>Can text in an email, ticket or web page make your agent act?</td></tr>
+    <tr><td>Data leakage</td><td>Where does customer and company data flow into AI tools?</td></tr>
+    <tr><td>Shadow AI</td><td>Which extensions, built-in assistants and personal accounts did nobody approve?</td></tr>
+    <tr><td>Guardrails and audit trail</td><td>What may an agent do alone, and can you reconstruct what it did?</td></tr>
+  </tbody>
+</table>
+<p>If prompt injection is new to you, start with my plain-English post on the <a href="/blog/prompt-injection-fbi-warning/">FBI's prompt injection warning</a>.</p>
+
+<h2>Which frameworks should it use?</h2>
+<ul>
+  <li><b>NIST AI Risk Management Framework.</b> <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST</a> published AI RMF 1.0 in early 2023 as "a set of guidelines for voluntary use." Its core is <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" rel="noopener">four functions</a>: govern, map, measure and manage. On December 9, 2026, NIST released a draft update under a new name, the Super Intelligence Risk Management Framework (SI RMF) 2.0, open for public comment until February 8, 2027. Ask an assessor which version they work from.</li>
+  <li><b>OWASP Top 10 for LLM Applications.</b> <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener">OWASP's 2026 list</a> puts Prompt Injection first, Sensitive Information Disclosure second and Excessive Agency third. Excessive agency means an AI system that can do more than its job needs.</li>
+</ul>
+<p>A framework gives the assessment a spine and lets you show a customer or a board how you were measured. It does not replace testing your real tools.</p>
+
+<h2>Why do this before something goes wrong?</h2>
+<p>IBM's X-Force team wrote that roughly one in five organizations reported an AI-related breach, and that 92% of those lacked proper AI access controls. Access is cheap to check, and by IBM's numbers it is often missing.</p>
+<p class="why"><b>My take:</b> I think small companies skip this because they believe they do not "have AI." Then list it out: the assistant inside the email suite, the note-taker in every meeting, the chatbot on the website, the extension someone in finance installed. My bet is that your real inventory is longer than you expect.</p>
+
+<h2>How do I judge an AI security assessment provider?</h2>
+<ol>
+  <li><b>Do they ask for written permission before testing anything?</b> They should.</li>
+  <li><b>Do findings come with a severity, a way to reproduce them and an owner?</b> A finding nobody owns does not get fixed.</li>
+  <li><b>Is the scope fixed before work starts?</b> You should know which tools and agents are in and out.</li>
+  <li><b>Do you keep the documents?</b> The inventory should be yours to maintain afterward.</li>
+  <li><b>Who does the work?</b> Ask for the name of the person who will be in your systems.</li>
+</ol>
+<p>If you want to see what this looks like in practice, my team's <a href="https://thezaraai.com/ai-security-assessment/" rel="noopener">AI security assessment for small business</a> page lists what we check and what you receive.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" rel="noopener">IBM X-Force: 2026 Cost of a Data Breach, AI adversaries and enterprise risk (July 29, 2026)</a></li>
+  <li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST: AI Risk Management Framework and draft SI RMF 2.0 (as of December 29, 2026)</a></li>
+  <li><a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" rel="noopener">NIST AI Resource Center: AI RMF Core</a></li>
+  <li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener">OWASP GenAI Security Project: Top 10 for LLM Applications 2026</a></li>
+</ul>
