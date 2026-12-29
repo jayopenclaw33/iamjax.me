@@ -182,5 +182,69 @@ printf '#!/bin/bash\necho "$@" >> "%s/gh.calls"\n' "$T" > "$T/bin/gh"
 fresh; clear; echo 404 > "$T/code"; rm -f "$T/wl/content/posts/$today-"*.html; echo x > "$T/wl/README-test.txt"; commit "$T/wl" "no post today"; nudge
 [ "$(calls)" = 0 ] && ok "no post dated today: no request" || fail "request with no post today (calls=$(calls))"
 
+# Queue alarm: a stand-in osascript on PATH records each notification. Posts are dated from today
+# (US Eastern), the way the script counts them.
+printf '#!/bin/bash\necho "$@" >> "%s/osa.calls"\n' "$T" > "$T/bin/osascript"; chmod +x "$T/bin/osascript"
+day() { python3 -c 'import datetime,sys; print(datetime.date.fromisoformat(sys.argv[1]) + datetime.timedelta(days=int(sys.argv[2])))' "$today" "$1"; }
+queue() {   # a fresh pair of repos whose live repo has posts for exactly these days after today
+  local n d; fresh; rm -f "$T/osa.calls"
+  for d in "$T/wl/content/posts/"*.html; do   # the real site may have posts queued
+    n=${d##*/}; n=${n:0:10}; [[ "$n" > "$today" ]] && rm -f "$d"
+  done
+  for n in "$@"; do d=$(day "$n"); post "$d" "queue-test-$n" > "$T/wl/content/posts/$d-queue-test-$n.html"; done
+  git -C "$T/wl" add -A; git -C "$T/wl" diff --cached --quiet || commit "$T/wl" "queue"
+}
+alarm() {   # runs the script with the stand-in osascript
+  PATH="$T/bin:$PATH" QUEUE_MIN_DAYS="${MIN-3}" LIVE_URL="$T/live.git" MIRROR_URL="$T/mirror.git" LIVE_REPO="" LIVE_SITE="" \
+    SYNC_DIR="$T/sync/repo" SYNC_LOG="$T/sync.log" bash "$SRC/tools/sync-mirror.sh" >/dev/null 2>&1
+}
+notes() { [ -f "$T/osa.calls" ] && wc -l < "$T/osa.calls" | tr -d ' ' || echo 0; }
+lows()  { local c; c=$(grep -c "QUEUE LOW" "$T/sync.log" 2>/dev/null); echo "${c:-0}"; }
+
+queue; alarm; rc=$?
+[ $rc -eq 0 ] && [ "$(notes)" = 1 ] && [ "$(lows)" = 1 ] && grep -q "QUEUE LOW: no post is queued for tomorrow (0 days left). A writer job has probably failed." "$T/sync.log" \
+  && ok "queue empty: one log line and one notification" || fail "queue empty (rc=$rc notes=$(notes) lows=$(lows))"
+alarm; alarm; [ "$(notes)" = 1 ] && [ "$(lows)" = 1 ] && ok "no second warning on the same day" || fail "daily limit (notes=$(notes) lows=$(lows))"
+echo 2020-01-01 > "$T/sync/last-queue-alarm"; alarm
+[ "$(notes)" = 2 ] && [ "$(lows)" = 2 ] && ok "a warning from an earlier day does not silence today's" || fail "limit across days (notes=$(notes) lows=$(lows))"
+
+queue 1; alarm; rc=$?
+[ $rc -eq 0 ] && [ "$(notes)" = 1 ] && grep -q "QUEUE LOW: posts are queued through $(day 1) (1 day left)" "$T/sync.log" \
+  && grep -q "$(day 1)" "$T/osa.calls" && ok "1 day left: warned, with the last queued date" || fail "1 day left (rc=$rc notes=$(notes))"
+
+queue 1 2; alarm
+[ "$(notes)" = 1 ] && grep -q "QUEUE LOW: posts are queued through $(day 2) (2 days left)" "$T/sync.log" && ok "2 days left: warned" || fail "2 days left (notes=$(notes))"
+
+queue 1 2 3; alarm; rc=$?
+[ $rc -eq 0 ] && [ "$(notes)" = 0 ] && [ "$(lows)" = 0 ] && [ ! -e "$T/sync/last-queue-alarm" ] && ok "exactly 3 days left: no warning" || fail "3 days left (rc=$rc notes=$(notes) lows=$(lows))"
+
+queue 1 3 4 5; alarm
+[ "$(notes)" = 1 ] && grep -q "QUEUE LOW: posts are queued through $(day 1) (1 day left)" "$T/sync.log" && ok "gap day: only the days in a row count" || fail "gap day (notes=$(notes))"
+
+queue 2 3 4; alarm
+[ "$(notes)" = 1 ] && grep -q "(0 days left)" "$T/sync.log" && ok "nothing for tomorrow: later posts do not count" || fail "no post tomorrow (notes=$(notes))"
+
+queue 1 2 3; MIN=5 alarm; [ "$(notes)" = 1 ] && grep -q "(3 days left)" "$T/sync.log" && ok "threshold can be raised" || fail "threshold (notes=$(notes))"
+queue; MIN=0 alarm; rc=$?; [ $rc -eq 0 ] && [ "$(notes)" = 0 ] && [ "$(lows)" = 0 ] && ok "threshold 0 switches the warning off" || fail "threshold 0 (rc=$rc notes=$(notes))"
+queue; MIN=abc alarm; rc=$?; [ $rc -eq 0 ] && [ "$(notes)" = 0 ] && ok "a threshold that is not a number: no warning, sync unharmed" || fail "bad threshold (rc=$rc notes=$(notes))"
+
+# Posts the same run carries across from the mirror are counted, so a batch that just arrived does not warn.
+queue; for n in 1 2 3; do d=$(day $n); post "$d" "queue-sync-$n" > "$T/wm/content/posts/$d-queue-sync-$n.html"; done
+git -C "$T/wm" pull -q --rebase "$T/live.git" main; commit "$T/wm" "Weekly batch"; alarm; rc=$?
+[ $rc -eq 0 ] && has "$T/live.git" "content/posts/$(day 3)-queue-sync-3.html" && [ "$(notes)" = 0 ] && [ "$(lows)" = 0 ] \
+  && ok "batch synced in the same run: no warning" || fail "warning after sync (rc=$rc notes=$(notes) lows=$(lows))"
+
+# The warning never changes how the sync ends: a refusal still exits 2, and the queue is still reported.
+queue; before=$(head_of "$T/live.git"); git -C "$T/wm" pull -q --rebase "$T/live.git" main; echo "# changed" >> "$T/wm/tools/build.py"; commit "$T/wm" "edit tool"; alarm; rc=$?
+[ $rc -eq 2 ] && [ "$(head_of "$T/live.git")" = "$before" ] && [ "$(lows)" = 1 ] && ok "refused sync with a low queue: still exits 2, warning logged" || fail "refusal plus warning (rc=$rc lows=$(lows))"
+
+# The state file cannot be written: the sync still ends normally.
+queue; mkdir -p "$T/sync/last-queue-alarm"; alarm; rc=$?
+[ $rc -eq 0 ] && [ "$(lows)" = 1 ] && ok "state file cannot be written: sync unharmed" || fail "unwritable state (rc=$rc lows=$(lows))"
+
+# The live repo cannot be reached: no warning from an old copy.
+queue; MIN=0 alarm; mv "$T/live.git" "$T/live.away"; alarm; rc=$?; mv "$T/live.away" "$T/live.git"
+[ $rc -ne 0 ] && [ "$(notes)" = 0 ] && [ "$(lows)" = 0 ] && ok "fetch failed: no warning" || fail "warning without a fetch (rc=$rc notes=$(notes) lows=$(lows))"
+
 echo; [ -f "$T/sync.log" ] && tail -n 2 "$T/sync.log"
 echo "failures: $fails"; exit $fails
