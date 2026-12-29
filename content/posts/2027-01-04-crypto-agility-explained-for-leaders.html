@@ -1,0 +1,64 @@
+<!--
+title: What Is Crypto-Agility? A Plain Guide for Leaders
+description: Crypto-agility is the ability to swap encryption algorithms without rebuilding your systems. What NIST says it takes, and four questions to ask your team.
+date: 2027-01-04
+slug: crypto-agility-explained-for-leaders
+series: Guide
+tags: Crypto-agility, Cryptographic agility, Post-quantum cryptography, NIST CSWP 39, PQC migration, Cybersecurity leadership
+-->
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>What it is:</b> the ability to replace an encryption algorithm without breaking or rebuilding the systems that use it.</li>
+    <li><b>Why it matters:</b> NIST says the move to post-quantum cryptography "will certainly not be the last one required" (<a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final" rel="noopener">NIST CSWP 39</a>).</li>
+    <li><b>How to measure it:</b> NIST sketches four maturity tiers, from Partial to Adaptive.</li>
+    <li><b>Where to start:</b> a named owner and an inventory of where your encryption lives.</li>
+  </ul>
+</section>
+
+<p>Crypto-agility is the ability to swap one encryption algorithm for another without rebuilding the systems that depend on it. NIST defines it as "the capabilities needed to replace and adapt cryptographic algorithms in protocols, applications, software, hardware, firmware, and infrastructures while preserving security and ongoing operations." For a leader, it comes down to one question: when an algorithm has to go, how long does it take us?</p>
+<p>I am not a cryptographer. This is a security leader's reading of NIST's white paper on the subject, published December 19, 2025 and updated June 29, 2026.</p>
+
+<h2>Why does crypto-agility matter now?</h2>
+<p>Because the post-quantum move is the biggest algorithm change yet, and NIST expects more after it. The paper's summary says a typical algorithm transition "is costly, takes time, raises interoperability issues, and disrupts operations," and that this one is larger than earlier ones because every public-key algorithm has to be replaced.</p>
+<p>NIST's transition report, <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">IR 8547</a> (October 2026), sets the dates: quantum-vulnerable public-key cryptography is deprecated after 2030 and disallowed under NIST standards after 2035. It also says a smooth transition "requires building long-term cryptographic agility into organizational infrastructure."</p>
+<p class="why"><b>My take:</b> December 2026 showed why. AI research moved the conversation about which math we can trust in a matter of weeks, as I covered in <a href="/blog/post-quantum-what-nsa-ncsc-said/">what NSA and NCSC really said</a>. A company that needs three years to change an algorithm is exposed to every surprise like that. A company that can do it in a quarter is in far better shape.</p>
+
+<h2>What does crypto-agility look like in a company?</h2>
+<p>NIST adapts the four tiers of its Cybersecurity Framework into a crypto-agility maturity model. In my words:</p>
+<table>
+  <thead><tr><th scope="col">Tier</th><th scope="col">What it looks like</th></tr></thead>
+  <tbody>
+    <tr><td>1. Partial</td><td>Each team picks its own cryptography case by case. No policy. Little is known about what vendors use.</td></tr>
+    <tr><td>2. Risk-Informed</td><td>Management has approved a cryptographic policy, but it is not applied everywhere. Inventories are being built.</td></tr>
+    <tr><td>3. Repeatable</td><td>Crypto-agility is in the risk management plan. Roles are defined, discovery tools are automated, and the practices are tested.</td></tr>
+    <tr><td>4. Adaptive</td><td>It is measured and reported to executives as part of the risk register, and considered in every business change.</td></tr>
+  </tbody>
+</table>
+<p>NIST is clear that no single model fits every organization and says to fold this into the risk framework you already use.</p>
+
+<h2>How do I start building crypto-agility?</h2>
+<p>The paper lists steps for a strategic plan. The ones a leader owns:</p>
+<ol>
+  <li><b>Name a responsible official</b> to lead the effort and track progress.</li>
+  <li><b>Inventory where cryptography is used,</b> starting from your most valuable data and systems.</li>
+  <li><b>Check your tools.</b> Can your asset and vulnerability tools find algorithms and key lengths, or does someone have to look by hand?</li>
+  <li><b>Build a prioritized list</b> and line the fixes up with your normal technology refresh cycles.</li>
+  <li><b>Plan for what cannot change.</b> Where a system is not agile enough, NIST says to use compensating controls.</li>
+</ol>
+
+<h2>Four questions to ask your team</h2>
+<ul>
+  <li>Who owns cryptography here, by name?</li>
+  <li>If a vendor told us an algorithm had to go, how long would the change take?</li>
+  <li>Which of our systems have the algorithm built in so deeply that changing it means replacing the system?</li>
+  <li>Do our contracts ask vendors to support algorithm changes?</li>
+</ul>
+<p>For the hands-on version, use my <a href="/blog/post-quantum-readiness-checklist/">post-quantum readiness checklist</a>.</p>
+<p>Which tier would you honestly put your company in today?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final" rel="noopener">NIST CSWP 39: Considerations for Achieving Crypto Agility (December 19, 2025; updated June 29, 2026)</a></li>
+  <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)</a></li>
+</ul>
