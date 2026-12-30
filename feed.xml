@@ -6,8 +6,63 @@
   <atom:link href="https://iamjax.me/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
   <image><url>https://iamjax.me/assets/img/og-jax-scott.jpg</url><title>Security Briefs and Guides by Jax Scott</title><link>https://iamjax.me/blog/</link></image>
+  <item>
+    <title>Ivanti&#x27;s ITSM Cloud Breach: Rotate What You Shared</title>
+    <link>https://iamjax.me/blog/ivanti-itsm-cloud-integration-credentials/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/ivanti-itsm-cloud-integration-credentials/</guid>
+    <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>Ivanti suspended its ITSM cloud after attackers reached a database of customer integration credentials. What is confirmed, and what to rotate first.</description>
+    <category>Ivanti</category><category>ITSM</category><category>Integration credentials</category><category>Third-party risk</category><category>Agentic AI attacks</category><category>Microsoft Entra ID</category><category>Cybersecurity leadership</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>What happened:</b> Ivanti suspended its cloud IT service management (ITSM) platform after attackers accessed a database of credentials customers had shared with it, <a href="https://www.csoonline.com/article/4264675/ivanti-takes-itsm-cloud-service-offline-urges-customer-to-rotate-credentials.html" rel="noopener">CSO Online reported on December 22, 2026</a>.</li>
+    <li><b>Still down:</b> as of December 29, 2026, Ivanti's <a href="https://status.ivanticloud.com/" rel="noopener">status page</a> still listed the service as a major outage.</li>
+    <li><b>If you use it:</b> Ivanti says every credential shared with the platform "should be considered compromised and should be rotated."</li>
+    <li><b>If you do not:</b> some other vendor holds keys like these for you. Find out which.</li>
+  </ul>
+</section>
+
+<p>Ivanti took its cloud IT service management platform offline after attackers accessed a database holding the credentials customers had shared with it. If your company used Ivanti's cloud ITSM, rotate every credential you gave it, starting with email and identity. If you never used it, keep reading anyway, because some vendor holds keys like these for you too.</p>
+
+<h2>What is confirmed so far?</h2>
+<ul>
+  <li><b>December 17:</b> Ivanti first detected suspicious activity, contained at the time to one data center region, according to CSO Online.</li>
+  <li><b>December 20:</b> <a href="https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/" rel="noopener">Nomios UK's security operations team</a> says that from about 01:38 UTC it saw attempts to use credentials tied to Ivanti ITSM integrations, followed by successful sign-ins.</li>
+  <li><b>December 21:</b> Ivanti's <a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" rel="noopener">status page</a> posted this notice: "To contain a security incident, Ivanti has proactively suspended ITSM service." That first incident page is now marked resolved only because Ivanti moved its updates to a <a href="https://status.ivanticloud.com/incidents/zjskqxlv6tcq" rel="noopener">continuation page</a>.</li>
+  <li><b>The method:</b> CSO Online reports that Ivanti does not believe a zero-day vulnerability was used and describes the attack as automated, using AI tooling including ARTEX.</li>
+  <li><b>What the attackers did next:</b> per the same report, Microsoft tracks the campaign as Storm-3429 and says the attackers used the stolen credentials to query Microsoft Graph for directory information, search mailboxes and establish persistent access in customers' Microsoft Entra ID tenants.</li>
+</ul>
+<p>What is not settled is the scale. <a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" rel="noopener">The Hacker News reported on December 21</a> that Ivanti was aware of only a handful of customers whose data may have been affected. CSO Online reported a day later that hundreds of customers had reported attempts to use the stolen credentials. Ivanti has given no date for bringing the service back.</p>
+<p>One note on sourcing: Ivanti's full advisory sits behind a customer login. I am quoting it through CSO Online, The Hacker News and Nomios.</p>
+
+<h2>What should Ivanti ITSM cloud customers do first?</h2>
+<ol>
+  <li><b>Rotate email and identity first.</b> Ivanti's advisory lists 30 categories of credentials, per CSO Online, and says to start with email and collaboration connectors and identity and access management systems.</li>
+  <li><b>Then work down the list.</b> Business applications, IT management and security tools, data sources, AI services, custom integrations and infrastructure items.</li>
+  <li><b>Read the logs.</b> Ivanti advises reviewing Entra ID service principal sign-in logs and Microsoft Graph activity logs from December 20 onward. Nomios recommends going back to at least December 17. Export them before they expire.</li>
+  <li><b>Look for what was added.</b> Microsoft's advice, per CSO Online, is to check applications for credentials or permissions nobody in your organization added. Rotating the old secret does not remove access an attacker created for themselves.</li>
+</ol>
+
+<h2>Why does this matter if you never used Ivanti?</h2>
+<p>Because of what kind of credential was taken. Nomios explains that an application credential, such as a client secret, can sign in as the application "without requiring an interactive user sign-in or multifactor authentication (MFA) challenge."</p>
+<p class="why"><b>My take:</b> We spent ten years putting MFA in front of people. Integration secrets sign in as software, so MFA never sees them. Most companies can name their admins. Very few can list every secret a vendor holds for them, what it can reach, and how to change it in a hurry. Attackers running tools like ARTEX, which I covered in my post on <a href="/blog/cisa-agentic-attack-frameworks/">CISA's agentic attack framework alert</a>, can work through a stolen list fast.</p>
+<p>So build the register this week. One row per vendor: what credential they hold, what it can read or change, who owns it, and the steps to rotate it. If you want outside help finding gaps like this, my team runs <a href="https://thezaraai.com/assessments/" rel="noopener">security assessments at TheZaraAI</a>.</p>
+<p>How many vendors hold a credential that can read your company's mailboxes, and when was it last rotated?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://status.ivanticloud.com/incidents/7s1snlgcr914" rel="noopener">Ivanti Cloud status: ITSM incident notice (December 21, 2026)</a></li>
+  <li><a href="https://status.ivanticloud.com/incidents/zjskqxlv6tcq" rel="noopener">Ivanti Cloud status: ITSM incident, continuation page</a></li>
+  <li><a href="https://status.ivanticloud.com/" rel="noopener">Ivanti Cloud status page (as of December 29, 2026)</a></li>
+  <li><a href="https://www.csoonline.com/article/4264675/ivanti-takes-itsm-cloud-service-offline-urges-customer-to-rotate-credentials.html" rel="noopener">CSO Online: Ivanti takes ITSM cloud service offline, urges customers to rotate credentials (December 22, 2026)</a></li>
+  <li><a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" rel="noopener">The Hacker News: Ivanti takes cloud ITSM offline after attackers use stolen credentials (December 21, 2026)</a></li>
+  <li><a href="https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/" rel="noopener">Nomios UK: Ivanti ITSM incident, SOC findings and guidance (December 21, 2026)</a></li>
+</ul>]]></content:encoded>
+  </item>
   <item>
     <title>Why I Talk About Quantum Risk (I&#x27;m Not a Cryptographer)</title>
     <link>https://iamjax.me/blog/why-i-talk-about-quantum-risk/</link>
