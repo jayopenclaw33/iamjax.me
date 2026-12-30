@@ -1,0 +1,27 @@
+<!--
+title: Google says someone stole its AI model code
+subtitle: An attacker got into a Gemini test environment through an employee credential. What Google confirmed, what it has not said, and what to check in your own house.
+date: 2026-12-30
+slug: google-gemini-model-code-stolen
+post_url: https://iamjax.me/blog/google-gemini-model-code-stolen/
+kind: breaking
+cta: business
+-->
+<p>Even the companies that build AI have the same weak spots as the rest of us, and Google just said so in a federal filing.</p>
+<p>In a Form 8-K signed December 29, 2026, <a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm">Alphabet told the SEC</a> that on December 24 and 25 an attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment. The attacker copied code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon.</p>
+<p>Google says it blocked the attacker's access. It also says there are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data, and that it has seen no indication the attacker reached its other models. <a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html">CNBC reported</a> that Google is working with law enforcement to identify the attacker.</p>
+<p>What is not known: the filing does not say which vulnerability was used, how much code was taken, who is behind it, or whether the stolen code includes trained model weights.</p>
+<p>My read: the way in was ordinary. A credential and a test environment. Companies ask whether an AI model is safe and rarely ask who can reach the places where it is built and tested.</p>
+<p>What I'd do:</p>
+<ul>
+<li><p>List the test and staging environments that hold real code, data or AI models.</p>
+</li>
+<li><p>Check who still holds credentials to them, including old employee, contractor and service accounts.</p>
+</li>
+<li><p>Ask your AI vendors how they separate test from production, and whether they would tell you about a breach there.</p>
+</li>
+</ul>
+<p>A question for you: which of your test environments could an attacker reach with a single stolen credential?</p>
+<p>The full post, with what is confirmed and what is not, is here: <a href="https://iamjax.me/blog/google-gemini-model-code-stolen/">https://iamjax.me/blog/google-gemini-model-code-stolen/</a></p>
+<p><strong>Want a second set of eyes on your test environments and AI vendors?</strong> My team at <a href="https://thezaraai.com/">TheZaraAI</a> runs secure AI assessments and builds AI agents that are safe to use. See what we do at <a href="https://thezaraai.com/">thezaraai.com</a>, or <a href="https://calendly.com/thezaraai/discovery-call">book a call with us</a>.</p>
+<p>Jax</p>
