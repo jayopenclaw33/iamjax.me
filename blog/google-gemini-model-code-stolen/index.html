@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jax-motion')==='paused')document.documentElement.classList.add('motion-paused')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Says an Attacker Stole Gemini Model Code | Jax Scott</title>
+<meta name="description" content="Google told the SEC an attacker copied code from two Gemini models through a cloud testing environment. What is confirmed, what is not, and what to check.">
+<link rel="canonical" href="https://iamjax.me/blog/google-gemini-model-code-stolen/">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Google Says an Attacker Stole Gemini Model Code | Jax Scott">
+<meta property="og:description" content="Google told the SEC an attacker copied code from two Gemini models through a cloud testing environment. What is confirmed, what is not, and what to check.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iamjax.me/blog/google-gemini-model-code-stolen/">
+<meta property="og:image" content="https://iamjax.me/assets/img/og-jax-scott.jpg">
+<meta property="og:image:alt" content="Jax Scott, AI security keynote speaker">
+<meta property="og:site_name" content="Jax Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@the_Zaraai">
+<link rel="alternate" type="application/rss+xml" title="Security Briefs and Guides by Jax Scott" href="https://iamjax.me/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8b96a'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='url(%23g)'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2026-12-30"><meta name="author" content="Jax Scott"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Google Says an Attacker Stole Gemini Model Code", "description": "Google told the SEC an attacker copied code from two Gemini models through a cloud testing environment. What is confirmed, what is not, and what to check.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://iamjax.me/blog/google-gemini-model-code-stolen/", "url": "https://iamjax.me/blog/google-gemini-model-code-stolen/", "image": "https://iamjax.me/assets/img/og-jax-scott.jpg", "keywords": "Google, Gemini, AI security, Data breach, SEC disclosure, Credentials, Cybersecurity leadership", "about": [{"@type": "Thing", "name": "Google"}, {"@type": "Thing", "name": "Gemini"}, {"@type": "Thing", "name": "AI security"}, {"@type": "Thing", "name": "Data breach"}, {"@type": "Thing", "name": "SEC disclosure"}, {"@type": "Thing", "name": "Credentials"}, {"@type": "Thing", "name": "Cybersecurity leadership"}], "inLanguage": "en-US", "isPartOf": {"@type": "Blog", "name": "Security Briefs and Guides", "url": "https://iamjax.me/blog/"}, "author": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/", "jobTitle": "AI Security Keynote Speaker and Founder of TheZaraAI", "worksFor": {"@type": "Organization", "name": "TheZaraAI", "url": "https://thezaraai.com"}}, "publisher": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamjax.me/"}, {"@type": "ListItem", "position": 2, "name": "Security Briefs and Guides", "item": "https://iamjax.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "Google Says an Attacker Stole Gemini Model Code", "item": "https://iamjax.me/blog/google-gemini-model-code-stolen/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="mesh" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><span class="dot"></span>Jax Scott</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#talks">Talks</a></li>
+    <li><a href="/speaker/">Speaker Kit</a></li>
+    <li><a href="/blog/">Security Brief</a></li>
+    <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="/#book">Book Jax</a>
+</nav>
+<header class="article-hero wrap" style="max-width:760px">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Security Briefs and Guides</a></p>
+  <p class="kicker">Daily Take &middot; <time datetime="2026-12-30">December 30, 2026</time></p>
+  <h1>Google Says an Attacker Stole Gemini Model Code</h1>
+  <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
+    <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
+</header>
+<main id="main" tabindex="-1" class="article">
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>What happened:</b> Google told the SEC that on December 24 and 25, 2026, an attacker copied code from versions of two Gemini models, Gemini 4 Hydrogen and Gemini 4 Carbon.</li>
+    <li><b>How:</b> the attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment.</li>
+    <li><b>What Google says is not affected:</b> it reports no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.</li>
+    <li><b>Still unknown:</b> who the attacker is, and how much code was taken. The filing does not say.</li>
+  </ul>
+</section>
+
+<p>Google has confirmed that an attacker broke into a cloud testing environment and copied code from versions of two of its Gemini AI models. Alphabet disclosed it in a filing with the U.S. Securities and Exchange Commission signed December 29, 2026. Google says customer, user and training data were not accessed, and the filing does not name the attacker.</p>
+
+<h2>What is confirmed about the Gemini breach?</h2>
+<p>These points come from <a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm" rel="noopener">Alphabet's Form 8-K</a>, filed under its item for material cybersecurity incidents, and from <a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" rel="noopener">CNBC's report on December 29, 2026</a>.</p>
+<ul>
+  <li><b>When:</b> the intrusion happened on December 24 and 25, 2026.</li>
+  <li><b>Where:</b> a standalone cloud testing environment hosting Gemini models.</li>
+  <li><b>How:</b> the attacker "exploited a vulnerability involving an employee credential," in the filing's words.</li>
+  <li><b>What was taken:</b> copies of code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon.</li>
+  <li><b>Containment:</b> Google's security teams blocked the attacker's access to the environment.</li>
+  <li><b>Scope:</b> Google says it has seen no indication that the attacker reached its other models, and that its products and operations continue to run normally.</li>
+  <li><b>Response:</b> Google says it is working with law enforcement to investigate and identify the attacker.</li>
+</ul>
+
+<h2>What is not known yet?</h2>
+<p>Quite a lot. The filing does not say which vulnerability was exploited, whose credential it was, how much code was copied, or who is responsible. It also does not say whether "model code" includes the trained model weights. I would not assume it does or does not. The filing does not say, so any claim about the damage beyond what Google wrote is a guess.</p>
+
+<h2>Why does this matter if you do not run Gemini?</h2>
+<p>Because the way in was ordinary. A credential, a vulnerability and a test environment. AI labs are not special in this respect: the systems around the model, such as test environments, build pipelines and the keys that connect them, are often guarded less carefully than the product itself.</p>
+<p class="why"><b>My take:</b> companies are quick to ask whether an AI model is safe and slow to ask who can reach the places where it is built, tested and connected to other systems. A test environment that holds anything valuable should be treated like production. I think this is the question to ask your own vendors this week.</p>
+
+<h2>What should you check?</h2>
+<ol>
+  <li><b>Find your test and staging environments.</b> List the ones that hold real code, data or AI models.</li>
+  <li><b>Check who holds credentials to them.</b> Look for old employee, contractor and service credentials that still work.</li>
+  <li><b>Ask your AI vendors one question.</b> How do they separate test environments from production, and would they tell you if one was breached?</li>
+  <li><b>Watch for follow-up.</b> Google has said it is investigating. Details may change as it learns more.</li>
+</ol>
+<p>I covered the earlier warning about attackers using AI tooling in my post on <a href="/blog/cisa-agentic-attack-frameworks/">CISA's agentic attack framework alert</a>. If you want outside help finding gaps like these, my team runs <a href="https://thezaraai.com/assessments/" rel="noopener">security assessments at TheZaraAI</a>.</p>
+<p>Which of your test environments could an attacker reach with a single stolen credential?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm" rel="noopener">Alphabet Inc., Form 8-K, material cybersecurity incident (signed December 29, 2026)</a></li>
+  <li><a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" rel="noopener">CNBC: Google says attacker stole code of Gemini AI models in cyber breach (December 29, 2026)</a></li>
+</ul>
+<ul class="tags"><li>Google</li><li>Gemini</li><li>AI security</li><li>Data breach</li><li>SEC disclosure</li><li>Credentials</li><li>Cybersecurity leadership</li></ul>
+<div class="card cta-box">
+  <p class="kicker">Need this in front of your team?</p>
+  <p style="font-size:1.15rem;color:var(--ink)">I brief boards, security teams and conference stages on exactly this kind of threat. For hands-on help securing your AI, my team at TheZaraAI does the work.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="/#book">Book Jax to speak</a><a class="btn btn-ghost" href="https://thezaraai.com" rel="noopener">Visit TheZaraAI &#8599;</a></div>
+</div>
+<p style="margin-top:2rem"><a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7v-2zm0-7a16 16 0 0 1 16 16h-2A14 14 0 0 0 4 6V4zm2 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Subscribe to the Security Briefs and Guides RSS feed</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Jax Scott</h3><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h3>Work</h3><ul>
+        <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
+        <li><a href="/#book">Book a keynote</a></li>
+        <li><a href="/speaker/">Speaker kit and bios</a></li>
+        <li><a href="/women-in-ai-security/">Women in AI security</a></li>
+        <li><a href="/#talks">Talks</a></li></ul></div>
+      <div><h3>Read + listen</h3><ul>
+        <li><a href="/blog/">Friday Security Brief</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/#podcast">2 Cyber Chicks</a></li>
+        <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
+      <div><h3>Elsewhere</h3><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
+        <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
+        <li><a href="/legal/privacy.html">Privacy</a></li>
+        <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="/legal/accessibility.html">Accessibility</a></li>
+        <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    </div>
+    <p class="big grad">IAMJAX.ME</p>
+    <p class="copy">&copy; <span data-year>2026</span> Jax Scott. Speaking enquiries: <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>

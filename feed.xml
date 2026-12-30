@@ -64,6 +64,61 @@
 </ul>]]></content:encoded>
   </item>
   <item>
+    <title>Google Says an Attacker Stole Gemini Model Code</title>
+    <link>https://iamjax.me/blog/google-gemini-model-code-stolen/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/google-gemini-model-code-stolen/</guid>
+    <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>Google told the SEC an attacker copied code from two Gemini models through a cloud testing environment. What is confirmed, what is not, and what to check.</description>
+    <category>Google</category><category>Gemini</category><category>AI security</category><category>Data breach</category><category>SEC disclosure</category><category>Credentials</category><category>Cybersecurity leadership</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>What happened:</b> Google told the SEC that on December 24 and 25, 2026, an attacker copied code from versions of two Gemini models, Gemini 4 Hydrogen and Gemini 4 Carbon.</li>
+    <li><b>How:</b> the attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment.</li>
+    <li><b>What Google says is not affected:</b> it reports no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.</li>
+    <li><b>Still unknown:</b> who the attacker is, and how much code was taken. The filing does not say.</li>
+  </ul>
+</section>
+
+<p>Google has confirmed that an attacker broke into a cloud testing environment and copied code from versions of two of its Gemini AI models. Alphabet disclosed it in a filing with the U.S. Securities and Exchange Commission signed December 29, 2026. Google says customer, user and training data were not accessed, and the filing does not name the attacker.</p>
+
+<h2>What is confirmed about the Gemini breach?</h2>
+<p>These points come from <a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm" rel="noopener">Alphabet's Form 8-K</a>, filed under its item for material cybersecurity incidents, and from <a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" rel="noopener">CNBC's report on December 29, 2026</a>.</p>
+<ul>
+  <li><b>When:</b> the intrusion happened on December 24 and 25, 2026.</li>
+  <li><b>Where:</b> a standalone cloud testing environment hosting Gemini models.</li>
+  <li><b>How:</b> the attacker "exploited a vulnerability involving an employee credential," in the filing's words.</li>
+  <li><b>What was taken:</b> copies of code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon.</li>
+  <li><b>Containment:</b> Google's security teams blocked the attacker's access to the environment.</li>
+  <li><b>Scope:</b> Google says it has seen no indication that the attacker reached its other models, and that its products and operations continue to run normally.</li>
+  <li><b>Response:</b> Google says it is working with law enforcement to investigate and identify the attacker.</li>
+</ul>
+
+<h2>What is not known yet?</h2>
+<p>Quite a lot. The filing does not say which vulnerability was exploited, whose credential it was, how much code was copied, or who is responsible. It also does not say whether "model code" includes the trained model weights. I would not assume it does or does not. The filing does not say, so any claim about the damage beyond what Google wrote is a guess.</p>
+
+<h2>Why does this matter if you do not run Gemini?</h2>
+<p>Because the way in was ordinary. A credential, a vulnerability and a test environment. AI labs are not special in this respect: the systems around the model, such as test environments, build pipelines and the keys that connect them, are often guarded less carefully than the product itself.</p>
+<p class="why"><b>My take:</b> companies are quick to ask whether an AI model is safe and slow to ask who can reach the places where it is built, tested and connected to other systems. A test environment that holds anything valuable should be treated like production. I think this is the question to ask your own vendors this week.</p>
+
+<h2>What should you check?</h2>
+<ol>
+  <li><b>Find your test and staging environments.</b> List the ones that hold real code, data or AI models.</li>
+  <li><b>Check who holds credentials to them.</b> Look for old employee, contractor and service credentials that still work.</li>
+  <li><b>Ask your AI vendors one question.</b> How do they separate test environments from production, and would they tell you if one was breached?</li>
+  <li><b>Watch for follow-up.</b> Google has said it is investigating. Details may change as it learns more.</li>
+</ol>
+<p>I covered the earlier warning about attackers using AI tooling in my post on <a href="/blog/cisa-agentic-attack-frameworks/">CISA's agentic attack framework alert</a>. If you want outside help finding gaps like these, my team runs <a href="https://thezaraai.com/assessments/" rel="noopener">security assessments at TheZaraAI</a>.</p>
+<p>Which of your test environments could an attacker reach with a single stolen credential?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm" rel="noopener">Alphabet Inc., Form 8-K, material cybersecurity incident (signed December 29, 2026)</a></li>
+  <li><a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" rel="noopener">CNBC: Google says attacker stole code of Gemini AI models in cyber breach (December 29, 2026)</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>Why I Talk About Quantum Risk (I&#x27;m Not a Cryptographer)</title>
     <link>https://iamjax.me/blog/why-i-talk-about-quantum-risk/</link>
     <guid isPermaLink="true">https://iamjax.me/blog/why-i-talk-about-quantum-risk/</guid>

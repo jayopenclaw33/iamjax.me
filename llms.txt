@@ -32,6 +32,7 @@
 
 ## Recent posts
 - [Ivanti's ITSM Cloud Breach: Rotate What You Shared](https://iamjax.me/blog/ivanti-itsm-cloud-integration-credentials/): Ivanti suspended its ITSM cloud after attackers reached a database of customer integration credentials. What is confirmed, and what to rotate first.
+- [Google Says an Attacker Stole Gemini Model Code](https://iamjax.me/blog/google-gemini-model-code-stolen/): Google told the SEC an attacker copied code from two Gemini models through a cloud testing environment. What is confirmed, what is not, and what to check.
 - [Why I Talk About Quantum Risk (I'm Not a Cryptographer)](https://iamjax.me/blog/why-i-talk-about-quantum-risk/): Why Jax Scott, an AI security speaker and former Deputy CISO, talks about quantum risk: it is a leadership problem with a deadline, and leaders need it plain.
 - [Post-Quantum Deadlines for Your Vendors and Budget](https://iamjax.me/blog/pqc-deadlines-vendors-budgets/): NIST FIPS 203, 204 and 205, HQC, NIST IR 8547 and NSA CNSA 2.0 in plain English: the real dates, and what they mean for your vendors and your budget.
 - [AI Risk at Scale: A Former Deputy CISO's View](https://iamjax.me/blog/deputy-ciso-ai-risk-at-scale/): At scale, AI risk is first a question of ownership and visibility. A former Deputy CISO's five lessons for leaders governing AI in a large organization.
@@ -42,4 +43,3 @@
 - [Harvest Now, Decrypt Later, in Plain English](https://iamjax.me/blog/harvest-now-decrypt-later-explained/): Harvest now, decrypt later means stealing encrypted data today to read it once quantum computers can. What NIST says, and which data to protect first.
 - [What to Ask Before You Book an AI Security Keynote Speaker](https://iamjax.me/blog/booking-an-ai-security-keynote-speaker/): A checklist for event planners booking an AI security speaker: audience fit, technical depth, vendor ties, how current the material is, and takeaways.
 - [Prompt Injection in Plain English: The FBI Warning](https://iamjax.me/blog/prompt-injection-fbi-warning/): What is prompt injection, in plain English? The FBI warns that hidden instructions in emails and invoices can trick internal AI tools. How to limit the harm.
-- [Women Veterans in Cybersecurity: Why It Fits](https://iamjax.me/blog/women-veterans-in-cybersecurity/): Women veterans are the fastest-growing group of veterans, and security teams need them. Why the path fits, what still gets in the way, and what to fix.
