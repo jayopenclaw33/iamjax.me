@@ -6,8 +6,62 @@
   <atom:link href="https://iamjax.me/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
   <image><url>https://iamjax.me/assets/img/og-jax-scott.jpg</url><title>Security Briefs and Guides by Jax Scott</title><link>https://iamjax.me/blog/</link></image>
+  <item>
+    <title>House Leaders Tell Banks: Start a Cryptographic Sprint</title>
+    <link>https://iamjax.me/blog/house-letter-banks-cryptographic-sprint/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/house-letter-banks-cryptographic-sprint/</guid>
+    <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>Four House leaders told financial firms on December 22, 2026 to move to post-quantum cryptography immediately. What the letter says and what it leaves out.</description>
+    <category>Post-quantum cryptography</category><category>Financial services</category><category>Banks</category><category>Congress</category><category>PQC migration</category><category>Cryptographic agility</category><category>Cybersecurity leadership</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Who:</b> the chairs and ranking members of the House Intelligence and Financial Services committees, in a <a href="https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf" rel="noopener">letter dated December 22, 2026</a>.</li>
+    <li><b>The ask:</b> financial institutions should "immediately transition to post-quantum cryptography" and be "leaders in this cryptographic sprint."</li>
+    <li><b>No deadline:</b> the letter names no date. NIST's dates are still the ones to plan with.</li>
+    <li><b>For you:</b> if you run a bank or credit union, or sell to one, I would expect this question from customers soon.</li>
+  </ul>
+</section>
+
+<p>On December 22, 2026, four House leaders from both parties told the financial sector to move to post-quantum cryptography now. Their letter gives no deadline and creates no new rule. It does tell every bank, credit union, insurer and payment company that Congress is watching. The letter points to AI as the reason for the hurry.</p>
+
+<h2>What does the House letter to financial firms say?</h2>
+<p>The letter is signed by Rick Crawford and Jim Himes of the House Permanent Select Committee on Intelligence and French Hill and Maxine Waters of the House Financial Services Committee. It is short. The lines that matter:</p>
+<ul>
+  <li><b>The urgency:</b> it "exists for all critical infrastructure sectors of the United States, but it is particularly pronounced for the financial services industry."</li>
+  <li><b>The reason:</b> "the pace of frontier Artificial Intelligence capability in the spheres of cybersecurity and mathematics has accelerated in ways that were unthinkable just last year."</li>
+  <li><b>The scope:</b> they want "institutions of all sizes" to make the move, and they ask to hear about "any barriers to the PQC transition."</li>
+  <li><b>The stakes:</b> the letter calls this "a no-fail mission for both our economy and national security."</li>
+</ul>
+<p>The letter is copied to 48 organizations, including the American Bankers Association, the Independent Community Bankers of America, America's Credit Unions and the Financial Services Information Sharing and Analysis Center. The committee's <a href="https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=411285" rel="noopener">press release</a> went out the same day. Where the letter points to AI, the press release points to advances in quantum computing.</p>
+
+<h2>Is there a post-quantum deadline for banks?</h2>
+<p>Not in this letter. The dates to plan with come from NIST. In <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547</a> (October 2026), NIST says it will deprecate today's quantum-vulnerable public-key cryptography after 2030 and disallow it under NIST standards after 2035. The same report says the government's most sensitive systems must adopt post-quantum key establishment by December 31, 2030.</p>
+<p>NIST also says that, historically, moving from a new cryptography standard to full use in real systems "can take 10 to 20 years." That is why a letter with no date still reads as urgent.</p>
+
+<h2>What does the letter leave out?</h2>
+<p>How. It says sprint and stops there. NIST's report is more useful on this point. It says a smooth transition "requires building long-term cryptographic agility into organizational infrastructure to allow for seamless updates as post-quantum standards evolve." In plain words: build it so you can change it again.</p>
+<p class="why"><b>My take:</b> I am not a cryptographer, and a board does not need to be either. I read this letter as a signal about expectations. When four committee leaders from both parties write that they "expect you to be leaders," I would plan for examiners and large customers to start asking small institutions and their vendors where they stand. The small ones depend on their core providers for most of this, so the first move is a question to a vendor.</p>
+
+<h2>What I would do in January</h2>
+<ol>
+  <li><b>Name an owner.</b> One person who answers for the post-quantum plan.</li>
+  <li><b>Ask your core provider and top vendors in writing</b> for their post-quantum roadmap and what you must do on your side.</li>
+  <li><b>List the data that must stay secret for years.</b> It goes first.</li>
+  <li><b>Start the inventory</b> of where encryption lives. My <a href="/blog/post-quantum-readiness-checklist/">post-quantum readiness checklist</a> walks through it, and the dates are in my guide to <a href="/blog/pqc-deadlines-vendors-budgets/">post-quantum deadlines</a>.</li>
+</ol>
+<p>If your regulator or your biggest customer asked tomorrow for your post-quantum plan, what would you send them?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf" rel="noopener">House Intelligence and Financial Services committee leaders: letter to financial services leaders (December 22, 2026)</a></li>
+  <li><a href="https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=411285" rel="noopener">House Financial Services Committee: press release on the letter (December 22, 2026)</a></li>
+  <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)</a></li>
+</ul>]]></content:encoded>
+  </item>
   <item>
     <title>Ivanti&#x27;s ITSM Cloud Breach: Rotate What You Shared</title>
     <link>https://iamjax.me/blog/ivanti-itsm-cloud-integration-credentials/</link>

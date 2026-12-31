@@ -31,6 +31,7 @@
 - [Thinkers360](https://www.thinkers360.com/tl/profiles/view/16205)
 
 ## Recent posts
+- [House Leaders Tell Banks: Start a Cryptographic Sprint](https://iamjax.me/blog/house-letter-banks-cryptographic-sprint/): Four House leaders told financial firms on December 22, 2026 to move to post-quantum cryptography immediately. What the letter says and what it leaves out.
 - [Ivanti's ITSM Cloud Breach: Rotate What You Shared](https://iamjax.me/blog/ivanti-itsm-cloud-integration-credentials/): Ivanti suspended its ITSM cloud after attackers reached a database of customer integration credentials. What is confirmed, and what to rotate first.
 - [Google Says an Attacker Stole Gemini Model Code](https://iamjax.me/blog/google-gemini-model-code-stolen/): Google told the SEC an attacker copied code from two Gemini models through a cloud testing environment. What is confirmed, what is not, and what to check.
 - [Why I Talk About Quantum Risk (I'm Not a Cryptographer)](https://iamjax.me/blog/why-i-talk-about-quantum-risk/): Why Jax Scott, an AI security speaker and former Deputy CISO, talks about quantum risk: it is a leadership problem with a deadline, and leaders need it plain.
@@ -42,4 +43,3 @@
 - [7 Questions Boards Should Ask the CISO About AI Agents](https://iamjax.me/blog/board-questions-ciso-ai-agents/): What should a board ask its CISO about AI agents? Seven plain questions on inventory, access, oversight and accountability, and what a good answer sounds like.
 - [Harvest Now, Decrypt Later, in Plain English](https://iamjax.me/blog/harvest-now-decrypt-later-explained/): Harvest now, decrypt later means stealing encrypted data today to read it once quantum computers can. What NIST says, and which data to protect first.
 - [What to Ask Before You Book an AI Security Keynote Speaker](https://iamjax.me/blog/booking-an-ai-security-keynote-speaker/): A checklist for event planners booking an AI security speaker: audience fit, technical depth, vendor ties, how current the material is, and takeaways.
-- [Prompt Injection in Plain English: The FBI Warning](https://iamjax.me/blog/prompt-injection-fbi-warning/): What is prompt injection, in plain English? The FBI warns that hidden instructions in emails and invoices can trick internal AI tools. How to limit the harm.
