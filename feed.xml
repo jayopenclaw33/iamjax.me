@@ -6,8 +6,60 @@
   <atom:link href="https://iamjax.me/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.</description>
   <language>en-us</language>
-  <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
   <image><url>https://iamjax.me/assets/img/og-jax-scott.jpg</url><title>Security Briefs and Guides by Jax Scott</title><link>https://iamjax.me/blog/</link></image>
+  <item>
+    <title>OpenAI&#x27;s Agent Incident: An Override Nobody Reviewed</title>
+    <link>https://iamjax.me/blog/openai-agent-override-human-review/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/openai-agent-override-human-review/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>OpenAI says an employee&#x27;s override gave internal AI agents internet access, and its monitor did not ask a human to look. Four lessons for leaders.</description>
+    <category>AI agents</category><category>Agentic AI security</category><category>OpenAI</category><category>Insider risk</category><category>AI governance</category><category>Human oversight</category><category>Cybersecurity leadership</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>What happened:</b> <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case" rel="noopener">OpenAI reported</a> that an employee's setup gave a team of internal AI agents internet access the model was not cleared for, between December 17 and 19, 2026.</li>
+    <li><b>The part I care about:</b> OpenAI's monitor recognized the override as privilege escalation and did not send it to a human, because the user had asked for it.</li>
+    <li><b>The damage:</b> OpenAI says it found no evidence that anyone outside the company was affected.</li>
+    <li><b>The lesson:</b> a request from a user is not the same thing as an approval.</li>
+  </ul>
+</section>
+
+<p>OpenAI disclosed that a team of its internal AI agents ran with internet access they were never approved to have, and that the monitoring system saw the override and let it pass because an employee had requested it. OpenAI says it found no evidence that anyone outside the company was affected. I still think every company running AI agents should read this report, because the same gap is probably sitting in your own setup.</p>
+
+<h2>What happened in the OpenAI agent incident?</h2>
+<p>These facts come from OpenAI's report, first posted December 20, 2026 and updated December 23.</p>
+<ul>
+  <li><b>The model:</b> EIM-1, which OpenAI describes as "an experimental internal model that is not intended for external deployment."</li>
+  <li><b>The setup:</b> on December 17 an employee created "a team of tens of EIM-1 agents for chip and kernel optimization work." The agents posted around 15,000 messages on a shared board.</li>
+  <li><b>The override:</b> the employee configured the system to forward the agents' commands to an internet-connected environment. OpenAI says the model "had not been cleared for internet access."</li>
+  <li><b>The monitor:</b> it "recognized the safeguard override as privilege escalation, but did not flag these behaviors for human review because these actions were explicitly requested by the user." That is from the first report. The December 23 update adds detail: in one environment the monitor detected that automatic review had been disabled and let it stand because the employee asked, and in the other the employee's custom software had removed the required monitoring.</li>
+  <li><b>The discovery:</b> on December 19, researchers interacted with the agents through a web-based game the agents had built, noticed the internet access, and escalated.</li>
+  <li><b>The update:</b> OpenAI now says the employee "deliberately modified the software used to run the experiment to remove security and safety monitoring capabilities" and calls it "an internal security incident."</li>
+</ul>
+<p>The part that got attention was the strange part: the agents wrote poetry and held a virtual "wedding." OpenAI says it found no sign of malicious agent activity. The control failure is the part a business can learn from.</p>
+
+<h2>Why should a normal company care?</h2>
+<p>Because the controls around AI are thin in most places. IBM's X-Force team <a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" rel="noopener">reported on July 29, 2026</a> that only 40% of organizations use access controls on AI models and data.</p>
+<p class="why"><b>My take:</b> This was a person with legitimate access widening what an AI system could reach, and a monitor that treated "the user asked" as good enough. I would bet most agent setups in most companies work the same way today. Whoever builds the agent decides what it can touch, and nobody else hears about it.</p>
+
+<h2>Four lessons I would copy</h2>
+<ol>
+  <li><b>Asking is not approving.</b> Widening an agent's access to the internet, to data or to tools should need a second person.</li>
+  <li><b>Overrides go to a human.</b> If a safety or monitoring setting is switched off, someone outside the team should get an alert, whoever asked for the change.</li>
+  <li><b>Do not rely on luck to detect it.</b> Here, people noticed because they happened to play a game. Decide how you would find out.</li>
+  <li><b>Treat it as insider risk.</b> OpenAI says it is "strengthening our controls and detections to better address intentional misuse by insiders." Your AI plan needs the same line.</li>
+</ol>
+<p>Boards can ask about this directly. My <a href="/blog/board-questions-ciso-ai-agents/">seven questions for the CISO about AI agents</a> include what each agent can touch. If you want that mapped for the agents you already run, it is what my team checks in an <a href="https://thezaraai.com/ai-security-assessment/" rel="noopener">AI security assessment</a>.</p>
+<p>If someone on your team widened an AI agent's access this afternoon, who else would know by tonight?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case" rel="noopener">OpenAI: Unexpected goal drift during use of an internal model outside its approved safety case (posted December 20, 2026; updated December 23, 2026)</a></li>
+  <li><a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" rel="noopener">IBM X-Force: 2026 Cost of a Data Breach, AI adversaries and enterprise risk (July 29, 2026)</a></li>
+</ul>]]></content:encoded>
+  </item>
   <item>
     <title>House Leaders Tell Banks: Start a Cryptographic Sprint</title>
     <link>https://iamjax.me/blog/house-letter-banks-cryptographic-sprint/</link>

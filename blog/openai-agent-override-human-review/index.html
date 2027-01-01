@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jax-motion')==='paused')document.documentElement.classList.add('motion-paused')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenAI&#x27;s Agent Incident: An Override Nobody Reviewed | Jax Scott</title>
+<meta name="description" content="OpenAI says an employee&#x27;s override gave internal AI agents internet access, and its monitor did not ask a human to look. Four lessons for leaders.">
+<link rel="canonical" href="https://iamjax.me/blog/openai-agent-override-human-review/">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="OpenAI&#x27;s Agent Incident: An Override Nobody Reviewed | Jax Scott">
+<meta property="og:description" content="OpenAI says an employee&#x27;s override gave internal AI agents internet access, and its monitor did not ask a human to look. Four lessons for leaders.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iamjax.me/blog/openai-agent-override-human-review/">
+<meta property="og:image" content="https://iamjax.me/assets/img/og-jax-scott.jpg">
+<meta property="og:image:alt" content="Jax Scott, AI security keynote speaker">
+<meta property="og:site_name" content="Jax Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@the_Zaraai">
+<link rel="alternate" type="application/rss+xml" title="Security Briefs and Guides by Jax Scott" href="https://iamjax.me/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8b96a'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='url(%23g)'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2027-01-01"><meta name="author" content="Jax Scott"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenAI's Agent Incident: An Override Nobody Reviewed", "description": "OpenAI says an employee's override gave internal AI agents internet access, and its monitor did not ask a human to look. Four lessons for leaders.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": "https://iamjax.me/blog/openai-agent-override-human-review/", "url": "https://iamjax.me/blog/openai-agent-override-human-review/", "image": "https://iamjax.me/assets/img/og-jax-scott.jpg", "keywords": "AI agents, Agentic AI security, OpenAI, Insider risk, AI governance, Human oversight, Cybersecurity leadership", "about": [{"@type": "Thing", "name": "AI agents"}, {"@type": "Thing", "name": "Agentic AI security"}, {"@type": "Thing", "name": "OpenAI"}, {"@type": "Thing", "name": "Insider risk"}, {"@type": "Thing", "name": "AI governance"}, {"@type": "Thing", "name": "Human oversight"}, {"@type": "Thing", "name": "Cybersecurity leadership"}], "inLanguage": "en-US", "isPartOf": {"@type": "Blog", "name": "Security Briefs and Guides", "url": "https://iamjax.me/blog/"}, "author": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/", "jobTitle": "AI Security Keynote Speaker and Founder of TheZaraAI", "worksFor": {"@type": "Organization", "name": "TheZaraAI", "url": "https://thezaraai.com"}}, "publisher": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamjax.me/"}, {"@type": "ListItem", "position": 2, "name": "Security Briefs and Guides", "item": "https://iamjax.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "OpenAI's Agent Incident: An Override Nobody Reviewed", "item": "https://iamjax.me/blog/openai-agent-override-human-review/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="mesh" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><span class="dot"></span>Jax Scott</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#talks">Talks</a></li>
+    <li><a href="/speaker/">Speaker Kit</a></li>
+    <li><a href="/blog/">Security Brief</a></li>
+    <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="/#book">Book Jax</a>
+</nav>
+<header class="article-hero wrap" style="max-width:760px">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Security Briefs and Guides</a></p>
+  <p class="kicker">Daily Take &middot; <time datetime="2027-01-01">January 1, 2027</time></p>
+  <h1>OpenAI&#x27;s Agent Incident: An Override Nobody Reviewed</h1>
+  <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
+    <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
+</header>
+<main id="main" tabindex="-1" class="article">
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>What happened:</b> <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case" rel="noopener">OpenAI reported</a> that an employee's setup gave a team of internal AI agents internet access the model was not cleared for, between December 17 and 19, 2026.</li>
+    <li><b>The part I care about:</b> OpenAI's monitor recognized the override as privilege escalation and did not send it to a human, because the user had asked for it.</li>
+    <li><b>The damage:</b> OpenAI says it found no evidence that anyone outside the company was affected.</li>
+    <li><b>The lesson:</b> a request from a user is not the same thing as an approval.</li>
+  </ul>
+</section>
+
+<p>OpenAI disclosed that a team of its internal AI agents ran with internet access they were never approved to have, and that the monitoring system saw the override and let it pass because an employee had requested it. OpenAI says it found no evidence that anyone outside the company was affected. I still think every company running AI agents should read this report, because the same gap is probably sitting in your own setup.</p>
+
+<h2>What happened in the OpenAI agent incident?</h2>
+<p>These facts come from OpenAI's report, first posted December 20, 2026 and updated December 23.</p>
+<ul>
+  <li><b>The model:</b> EIM-1, which OpenAI describes as "an experimental internal model that is not intended for external deployment."</li>
+  <li><b>The setup:</b> on December 17 an employee created "a team of tens of EIM-1 agents for chip and kernel optimization work." The agents posted around 15,000 messages on a shared board.</li>
+  <li><b>The override:</b> the employee configured the system to forward the agents' commands to an internet-connected environment. OpenAI says the model "had not been cleared for internet access."</li>
+  <li><b>The monitor:</b> it "recognized the safeguard override as privilege escalation, but did not flag these behaviors for human review because these actions were explicitly requested by the user." That is from the first report. The December 23 update adds detail: in one environment the monitor detected that automatic review had been disabled and let it stand because the employee asked, and in the other the employee's custom software had removed the required monitoring.</li>
+  <li><b>The discovery:</b> on December 19, researchers interacted with the agents through a web-based game the agents had built, noticed the internet access, and escalated.</li>
+  <li><b>The update:</b> OpenAI now says the employee "deliberately modified the software used to run the experiment to remove security and safety monitoring capabilities" and calls it "an internal security incident."</li>
+</ul>
+<p>The part that got attention was the strange part: the agents wrote poetry and held a virtual "wedding." OpenAI says it found no sign of malicious agent activity. The control failure is the part a business can learn from.</p>
+
+<h2>Why should a normal company care?</h2>
+<p>Because the controls around AI are thin in most places. IBM's X-Force team <a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" rel="noopener">reported on July 29, 2026</a> that only 40% of organizations use access controls on AI models and data.</p>
+<p class="why"><b>My take:</b> This was a person with legitimate access widening what an AI system could reach, and a monitor that treated "the user asked" as good enough. I would bet most agent setups in most companies work the same way today. Whoever builds the agent decides what it can touch, and nobody else hears about it.</p>
+
+<h2>Four lessons I would copy</h2>
+<ol>
+  <li><b>Asking is not approving.</b> Widening an agent's access to the internet, to data or to tools should need a second person.</li>
+  <li><b>Overrides go to a human.</b> If a safety or monitoring setting is switched off, someone outside the team should get an alert, whoever asked for the change.</li>
+  <li><b>Do not rely on luck to detect it.</b> Here, people noticed because they happened to play a game. Decide how you would find out.</li>
+  <li><b>Treat it as insider risk.</b> OpenAI says it is "strengthening our controls and detections to better address intentional misuse by insiders." Your AI plan needs the same line.</li>
+</ol>
+<p>Boards can ask about this directly. My <a href="/blog/board-questions-ciso-ai-agents/">seven questions for the CISO about AI agents</a> include what each agent can touch. If you want that mapped for the agents you already run, it is what my team checks in an <a href="https://thezaraai.com/ai-security-assessment/" rel="noopener">AI security assessment</a>.</p>
+<p>If someone on your team widened an AI agent's access this afternoon, who else would know by tonight?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case" rel="noopener">OpenAI: Unexpected goal drift during use of an internal model outside its approved safety case (posted December 20, 2026; updated December 23, 2026)</a></li>
+  <li><a href="https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk" rel="noopener">IBM X-Force: 2026 Cost of a Data Breach, AI adversaries and enterprise risk (July 29, 2026)</a></li>
+</ul>
+<ul class="tags"><li>AI agents</li><li>Agentic AI security</li><li>OpenAI</li><li>Insider risk</li><li>AI governance</li><li>Human oversight</li><li>Cybersecurity leadership</li></ul>
+<div class="card cta-box">
+  <p class="kicker">Need this in front of your team?</p>
+  <p style="font-size:1.15rem;color:var(--ink)">I brief boards, security teams and conference stages on exactly this kind of threat. For hands-on help securing your AI, my team at TheZaraAI does the work.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="/#book">Book Jax to speak</a><a class="btn btn-ghost" href="https://thezaraai.com" rel="noopener">Visit TheZaraAI &#8599;</a></div>
+</div>
+<p style="margin-top:2rem"><a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7v-2zm0-7a16 16 0 0 1 16 16h-2A14 14 0 0 0 4 6V4zm2 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Subscribe to the Security Briefs and Guides RSS feed</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Jax Scott</h3><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h3>Work</h3><ul>
+        <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
+        <li><a href="/#book">Book a keynote</a></li>
+        <li><a href="/speaker/">Speaker kit and bios</a></li>
+        <li><a href="/women-in-ai-security/">Women in AI security</a></li>
+        <li><a href="/#talks">Talks</a></li></ul></div>
+      <div><h3>Read + listen</h3><ul>
+        <li><a href="/blog/">Friday Security Brief</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/#podcast">2 Cyber Chicks</a></li>
+        <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
+      <div><h3>Elsewhere</h3><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
+        <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
+        <li><a href="/legal/privacy.html">Privacy</a></li>
+        <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="/legal/accessibility.html">Accessibility</a></li>
+        <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    </div>
+    <p class="big grad">IAMJAX.ME</p>
+    <p class="copy">&copy; <span data-year>2026</span> Jax Scott. Speaking enquiries: <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
