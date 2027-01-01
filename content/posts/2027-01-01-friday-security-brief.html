@@ -1,0 +1,70 @@
+<!--
+title: Friday Security Brief: Trellix HX and PaperCut Exploited, AI Agents Hack Uzbekistan, Wyoming Emergency
+description: The week of Jan 1, 2027: CISA adds Trellix HX Console (CVE-2026-13403), PaperCut NG/MF (CVE-2026-94182, CVE-2026-160619) and SonicWall SMA1000 (CVE-2026-152654) to its exploited list, AI agents breach dozens of systems in Uzbekistan, and Wyoming declares a cyber emergency.
+date: 2027-01-01
+tags: CISA KEV, Trellix HX, PaperCut, SonicWall SMA1000, Agentic AI, AI security, Post-quantum cryptography, Coinbase
+-->
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Trellix HX Console</b> has three chainable flaws on CISA's exploited list (CVE-2026-13403, CVE-2026-107101, CVE-2026-107105). CISA's deadline is January 2.</li>
+    <li><b>PaperCut NG/MF</b> had four flaws added, including CVE-2026-94182 and CVE-2026-160619. Upgrade to 26.0.8 or 25.0.15.</li>
+    <li><b>SonicWall SMA1000</b> has an exploited authentication bypass in the management REST API (CVE-2026-152654).</li>
+    <li><b>AI agents breached dozens of systems</b> in Uzbekistan in a campaign Group-IB tracks as CaravanCrawler.</li>
+    <li><b>Wyoming</b> became the fourth US state to declare a cyber emergency in December.</li>
+  </ul>
+</section>
+
+<h2>Patch this week</h2>
+
+<h3>Trellix HX Console: CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105</h3>
+<p>CISA added all three to its <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">Known Exploited Vulnerabilities catalog</a> on December 30, with a due date of January 2. CVE-2026-13403 is a server-side request forgery flaw in an unauthenticated PDF generation endpoint that permits arbitrary command execution. CVE-2026-107101 is an authentication bypass caused by improper Host header validation. CVE-2026-107105 is an authentication bypass that lets an unauthenticated attacker upload arbitrary files to the security-content update directory. CISA says the three can be chained. <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">Security Affairs reports</a> that Trellix confirmed a zero-day attack chain against internet-facing HX appliances on December 5, and that no threat actor has been attributed.</p>
+<p class="why"><b>My take:</b> This is a security tool that sits deep inside the network, and it is the thing being attacked. If an HX appliance faces the internet, treat patching and a compromise check as one job, not two.</p>
+
+<h3>PaperCut NG/MF: CVE-2026-94182 and CVE-2026-160619</h3>
+<p>CISA added four PaperCut entries to KEV on December 30. Two of them, CVE-2026-94182 and CVE-2026-160619, are due January 2. The first is a weak authentication flaw in Release Station XML-RPC that can let an unauthenticated remote attacker obtain a valid authentication token. The second is a deserialization flaw in PaperCut MF that can let an attacker who can place a crafted file in a sensitive location execute code with Application Server privileges. According to <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">Security Affairs</a>, PaperCut said attacks on internet-facing servers used chains of up to four vulnerabilities and affected a small number of servers. PaperCut recommends 26.0.8 or 25.0.15, and there are no fixes for version 24 or earlier.</p>
+<p class="why"><b>My take:</b> If you still run PaperCut 24 or older, there is no patch to apply. Plan the upgrade, and until then keep the server off the internet.</p>
+
+<h3>SonicWall SMA1000: CVE-2026-152654</h3>
+<p>Added to KEV on December 28, with a due date of December 31. Per CISA's entry, it is an authentication bypass in the management console REST API. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings, and when SSH is reachable, exploitation may enable takeover of the underlying operating system. The vendor advisory is <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener">SNWLID-2026-0024</a>.</p>
+<p class="why"><b>My take:</b> The due date has already passed. Management interfaces should never be reachable from the open internet, so check that first, then apply the vendor fix.</p>
+
+<h2>AI security</h2>
+
+<h3>AI agents breached dozens of systems in Uzbekistan</h3>
+<p><a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" rel="noopener">The Record reports</a> on a Group-IB report about a hacker it tracks as CaravanCrawler. The campaign took place in October and reportedly took about 16 hours. Records in a publicly accessible directory on the hacker's server showed the AI agents logged access to 37 systems, one of which was later identified as a honeypot. Targets included government agencies, financial institutions and telecom companies. The exploited vulnerabilities were already public, and access also came through default passwords, leaked credentials and unauthenticated services. The agents reportedly declined to use stolen credentials against banking and government sites, but the operator redirected them to Microsoft Exchange servers and the intrusions continued.</p>
+<p class="why"><b>My take:</b> Nothing here was new. The agents used known bugs and weak passwords, just faster and at scale. Basic hygiene is now your AI defense.</p>
+
+<h3>US agencies name four cryptographic algorithms to upgrade, citing AI</h3>
+<p><a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" rel="noopener">The Record reports</a> that the NSA, the Office of the Director of National Intelligence, the National Cyber Director, CISA and NIST named four algorithm families that need upgrades: DSA, Diffie-Hellman groups, elliptic curve pairing-based cryptography, and cryptography based on prime field elliptic curves. Officials said the alert does not reflect a newly worsening situation, and the article says they did not say whether adversaries have broken the named algorithms. No migration deadlines were set.</p>
+<p class="why"><b>My take:</b> Start an inventory of where these algorithms live in your systems and vendors. You will need that list whatever guidance follows.</p>
+
+<h2>Incidents</h2>
+
+<h3>Coinbase loses $84 million on Christmas Day</h3>
+<p><a href="https://therecord.media/coinbase-crypto-theft-cyberattack" rel="noopener">The Record reports</a> that blockchain security experts saw $84.11 million withdrawn from Coinbase hot wallets to 38 outside wallets on December 25, mostly in USDC. CISO Jeff Lunglhofer said a deposit processing bug was exploited to take a small amount of the company's corporate cash, that customer funds were not affected, and that the bug has been patched. The article does not identify who was responsible.</p>
+
+<h3>Wyoming declares a state of emergency</h3>
+<p><a href="https://therecord.media/wyoming-state-government-cyberattacks" rel="noopener">The Record reports</a> that Gov. Mark Gordon declared an emergency, making Wyoming the fourth state to do so amid a wave of intrusions. The incidents began December 8, when vendor CGI took systems offline after detecting suspicious activity in its data center. On December 9, CrowdStrike notified the state of a "mass exploitation event" affecting state servers, and two more incidents followed on December 20 and 25. Gordon said some personal information has been taken, and the investigation is still in its discovery phase. The state's technology director called the latest two attacks "very sophisticated" and AI-assisted. The article says that claim is not independently verified, and it does not name the attackers.</p>
+<p class="why"><b>My take:</b> A vendor data center and state web servers were hit within weeks of each other. Ask your vendors which of your systems they host, and whether they would tell you first.</p>
+
+<h2>What I would do on Monday</h2>
+<ol>
+  <li>Find every Trellix HX appliance, apply the vendor fixes, and request indicators of compromise from Trellix.</li>
+  <li>Upgrade PaperCut to 26.0.8 or 25.0.15, and move any server on version 24 or earlier off the internet.</li>
+  <li>Confirm no SonicWall SMA1000 management interface is internet-facing, then apply the vendor fix.</li>
+  <li>Sweep for default passwords and leaked credentials on internet-facing services.</li>
+  <li>Start a cryptography inventory covering the four algorithm families the agencies named.</li>
+</ol>
+
+<hr>
+<h2>Sources</h2>
+<ul class="sources">
+  <li>CISA, <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">Known Exploited Vulnerabilities Catalog</a> (entries added Dec 28 and Dec 30, 2026)</li>
+  <li>Security Affairs, <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog</a> (Dec 31, 2026)</li>
+  <li>SonicWall, <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener">SNWLID-2026-0024</a> (advisory referenced in the KEV entry)</li>
+  <li>The Record, <a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" rel="noopener">AI agents breached dozens of systems in Uzbekistan hacking campaign</a> (Dec 30, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" rel="noopener">Intelligence and security agencies specify four cryptographic algorithms that need upgrades now</a> (Dec 30, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/coinbase-crypto-theft-cyberattack" rel="noopener">Coinbase confirms security incident after $84 million stolen on Christmas Day</a> (Dec 28, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/wyoming-state-government-cyberattacks" rel="noopener">Wyoming becomes the latest state to declare a state of emergency after a series of cyber intrusions</a> (Dec 29, 2026)</li>
+</ul>
