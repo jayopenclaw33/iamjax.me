@@ -32,6 +32,7 @@
 
 ## Recent posts
 - [OpenAI's Agent Incident: An Override Nobody Reviewed](https://iamjax.me/blog/openai-agent-override-human-review/): OpenAI says an employee's override gave internal AI agents internet access, and its monitor did not ask a human to look. Four lessons for leaders.
+- [HaloPSA Flaw Exploited: What to Do Now](https://iamjax.me/blog/halopsa-halo2shell-actively-exploited/): CISA says a HaloPSA authentication bypass is under active exploitation. What CISA and Halo confirmed, what is still unknown, and what self-hosted customers should do.
 - [House Leaders Tell Banks: Start a Cryptographic Sprint](https://iamjax.me/blog/house-letter-banks-cryptographic-sprint/): Four House leaders told financial firms on December 22, 2026 to move to post-quantum cryptography immediately. What the letter says and what it leaves out.
 - [Ivanti's ITSM Cloud Breach: Rotate What You Shared](https://iamjax.me/blog/ivanti-itsm-cloud-integration-credentials/): Ivanti suspended its ITSM cloud after attackers reached a database of customer integration credentials. What is confirmed, and what to rotate first.
 - [Google Says an Attacker Stole Gemini Model Code](https://iamjax.me/blog/google-gemini-model-code-stolen/): Google told the SEC an attacker copied code from two Gemini models through a cloud testing environment. What is confirmed, what is not, and what to check.
@@ -42,4 +43,3 @@
 - [Leading a Security Team When AI Takes Entry-Level Work](https://iamjax.me/blog/leading-security-teams-ai-entry-level/): When AI automates a security team's entry-level work, leaders have to design the learning those tasks used to give. What the data shows and what to change.
 - [Post-Quantum Readiness Checklist for Smaller Companies](https://iamjax.me/blog/post-quantum-readiness-checklist/): A post-quantum readiness checklist for small and mid-size companies: owner, inventory, data shelf life, vendor questions, buying rules and budget, with sources.
 - [7 Questions Boards Should Ask the CISO About AI Agents](https://iamjax.me/blog/board-questions-ciso-ai-agents/): What should a board ask its CISO about AI agents? Seven plain questions on inventory, access, oversight and accountability, and what a good answer sounds like.
-- [Harvest Now, Decrypt Later, in Plain English](https://iamjax.me/blog/harvest-now-decrypt-later-explained/): Harvest now, decrypt later means stealing encrypted data today to read it once quantum computers can. What NIST says, and which data to protect first.
