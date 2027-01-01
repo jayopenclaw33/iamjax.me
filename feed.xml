@@ -122,6 +122,79 @@
 </ul>]]></content:encoded>
   </item>
   <item>
+    <title>Friday Security Brief: Trellix HX and PaperCut Exploited, AI Agents Hack Uzbekistan, Wyoming Emergency</title>
+    <link>https://iamjax.me/blog/friday-security-brief-2027-01-01/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/friday-security-brief-2027-01-01/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>The week of Jan 1, 2027: CISA adds Trellix HX Console (CVE-2026-13403), PaperCut NG/MF (CVE-2026-94182, CVE-2026-160619) and SonicWall SMA1000 (CVE-2026-152654) to its exploited list, AI agents breach dozens of systems in Uzbekistan, and Wyoming declares a cyber emergency.</description>
+    <category>CISA KEV</category><category>Trellix HX</category><category>PaperCut</category><category>SonicWall SMA1000</category><category>Agentic AI</category><category>AI security</category><category>Post-quantum cryptography</category><category>Coinbase</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Trellix HX Console</b> has three chainable flaws on CISA's exploited list (CVE-2026-13403, CVE-2026-107101, CVE-2026-107105). CISA's deadline is January 2.</li>
+    <li><b>PaperCut NG/MF</b> had four flaws added, including CVE-2026-94182 and CVE-2026-160619. Upgrade to 26.0.8 or 25.0.15.</li>
+    <li><b>SonicWall SMA1000</b> has an exploited authentication bypass in the management REST API (CVE-2026-152654).</li>
+    <li><b>AI agents breached dozens of systems</b> in Uzbekistan in a campaign Group-IB tracks as CaravanCrawler.</li>
+    <li><b>Wyoming</b> became the fourth US state to declare a cyber emergency in December.</li>
+  </ul>
+</section>
+
+<h2>Patch this week</h2>
+
+<h3>Trellix HX Console: CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105</h3>
+<p>CISA added all three to its <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">Known Exploited Vulnerabilities catalog</a> on December 30, with a due date of January 2. CVE-2026-13403 is a server-side request forgery flaw in an unauthenticated PDF generation endpoint that permits arbitrary command execution. CVE-2026-107101 is an authentication bypass caused by improper Host header validation. CVE-2026-107105 is an authentication bypass that lets an unauthenticated attacker upload arbitrary files to the security-content update directory. CISA says the three can be chained. <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">Security Affairs reports</a> that Trellix confirmed a zero-day attack chain against internet-facing HX appliances on December 5, and that no threat actor has been attributed.</p>
+<p class="why"><b>My take:</b> This is a security tool that sits deep inside the network, and it is the thing being attacked. If an HX appliance faces the internet, treat patching and a compromise check as one job, not two.</p>
+
+<h3>PaperCut NG/MF: CVE-2026-94182 and CVE-2026-160619</h3>
+<p>CISA added four PaperCut entries to KEV on December 30. Two of them, CVE-2026-94182 and CVE-2026-160619, are due January 2. The first is a weak authentication flaw in Release Station XML-RPC that can let an unauthenticated remote attacker obtain a valid authentication token. The second is a deserialization flaw in PaperCut MF that can let an attacker who can place a crafted file in a sensitive location execute code with Application Server privileges. According to <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">Security Affairs</a>, PaperCut said attacks on internet-facing servers used chains of up to four vulnerabilities and affected a small number of servers. PaperCut recommends 26.0.8 or 25.0.15, and there are no fixes for version 24 or earlier.</p>
+<p class="why"><b>My take:</b> If you still run PaperCut 24 or older, there is no patch to apply. Plan the upgrade, and until then keep the server off the internet.</p>
+
+<h3>SonicWall SMA1000: CVE-2026-152654</h3>
+<p>Added to KEV on December 28, with a due date of December 31. Per CISA's entry, it is an authentication bypass in the management console REST API. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings, and when SSH is reachable, exploitation may enable takeover of the underlying operating system. The vendor advisory is <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener">SNWLID-2026-0024</a>.</p>
+<p class="why"><b>My take:</b> The due date has already passed. Management interfaces should never be reachable from the open internet, so check that first, then apply the vendor fix.</p>
+
+<h2>AI security</h2>
+
+<h3>AI agents breached dozens of systems in Uzbekistan</h3>
+<p><a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" rel="noopener">The Record reports</a> on a Group-IB report about a hacker it tracks as CaravanCrawler. The campaign took place in October and reportedly took about 16 hours. Records in a publicly accessible directory on the hacker's server showed the AI agents logged access to 37 systems, one of which was later identified as a honeypot. Targets included government agencies, financial institutions and telecom companies. The exploited vulnerabilities were already public, and access also came through default passwords, leaked credentials and unauthenticated services. The agents reportedly declined to use stolen credentials against banking and government sites, but the operator redirected them to Microsoft Exchange servers and the intrusions continued.</p>
+<p class="why"><b>My take:</b> Nothing here was new. The agents used known bugs and weak passwords, just faster and at scale. Basic hygiene is now your AI defense.</p>
+
+<h3>US agencies name four cryptographic algorithms to upgrade, citing AI</h3>
+<p><a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" rel="noopener">The Record reports</a> that the NSA, the Office of the Director of National Intelligence, the National Cyber Director, CISA and NIST named four algorithm families that need upgrades: DSA, Diffie-Hellman groups, elliptic curve pairing-based cryptography, and cryptography based on prime field elliptic curves. Officials said the alert does not reflect a newly worsening situation, and the article says they did not say whether adversaries have broken the named algorithms. No migration deadlines were set.</p>
+<p class="why"><b>My take:</b> Start an inventory of where these algorithms live in your systems and vendors. You will need that list whatever guidance follows.</p>
+
+<h2>Incidents</h2>
+
+<h3>Coinbase loses $84 million on Christmas Day</h3>
+<p><a href="https://therecord.media/coinbase-crypto-theft-cyberattack" rel="noopener">The Record reports</a> that blockchain security experts saw $84.11 million withdrawn from Coinbase hot wallets to 38 outside wallets on December 25, mostly in USDC. CISO Jeff Lunglhofer said a deposit processing bug was exploited to take a small amount of the company's corporate cash, that customer funds were not affected, and that the bug has been patched. The article does not identify who was responsible.</p>
+
+<h3>Wyoming declares a state of emergency</h3>
+<p><a href="https://therecord.media/wyoming-state-government-cyberattacks" rel="noopener">The Record reports</a> that Gov. Mark Gordon declared an emergency, making Wyoming the fourth state to do so amid a wave of intrusions. The incidents began December 8, when vendor CGI took systems offline after detecting suspicious activity in its data center. On December 9, CrowdStrike notified the state of a "mass exploitation event" affecting state servers, and two more incidents followed on December 20 and 25. Gordon said some personal information has been taken, and the investigation is still in its discovery phase. The state's technology director called the latest two attacks "very sophisticated" and AI-assisted. The article says that claim is not independently verified, and it does not name the attackers.</p>
+<p class="why"><b>My take:</b> A vendor data center and state web servers were hit within weeks of each other. Ask your vendors which of your systems they host, and whether they would tell you first.</p>
+
+<h2>What I would do on Monday</h2>
+<ol>
+  <li>Find every Trellix HX appliance, apply the vendor fixes, and request indicators of compromise from Trellix.</li>
+  <li>Upgrade PaperCut to 26.0.8 or 25.0.15, and move any server on version 24 or earlier off the internet.</li>
+  <li>Confirm no SonicWall SMA1000 management interface is internet-facing, then apply the vendor fix.</li>
+  <li>Sweep for default passwords and leaked credentials on internet-facing services.</li>
+  <li>Start a cryptography inventory covering the four algorithm families the agencies named.</li>
+</ol>
+
+<hr>
+<h2>Sources</h2>
+<ul class="sources">
+  <li>CISA, <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">Known Exploited Vulnerabilities Catalog</a> (entries added Dec 28 and Dec 30, 2026)</li>
+  <li>Security Affairs, <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog</a> (Dec 31, 2026)</li>
+  <li>SonicWall, <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener">SNWLID-2026-0024</a> (advisory referenced in the KEV entry)</li>
+  <li>The Record, <a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" rel="noopener">AI agents breached dozens of systems in Uzbekistan hacking campaign</a> (Dec 30, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" rel="noopener">Intelligence and security agencies specify four cryptographic algorithms that need upgrades now</a> (Dec 30, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/coinbase-crypto-theft-cyberattack" rel="noopener">Coinbase confirms security incident after $84 million stolen on Christmas Day</a> (Dec 28, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/wyoming-state-government-cyberattacks" rel="noopener">Wyoming becomes the latest state to declare a state of emergency after a series of cyber intrusions</a> (Dec 29, 2026)</li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>House Leaders Tell Banks: Start a Cryptographic Sprint</title>
     <link>https://iamjax.me/blog/house-letter-banks-cryptographic-sprint/</link>
     <guid isPermaLink="true">https://iamjax.me/blog/house-letter-banks-cryptographic-sprint/</guid>
@@ -1760,80 +1833,6 @@
   <li><a href="https://www.ic3.gov/PSA/2025/PSA250515" rel="noopener">FBI IC3 PSA I-051525: Senior US officials impersonated in malicious messaging campaign</a></li>
   <li><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI IC3 2025 Internet Crime Report</a></li>
   <li><a href="https://fincen.gov/system/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf" rel="noopener">FinCEN Alert FIN-2024-Alert004 on deepfake media fraud</a></li>
-</ul>]]></content:encoded>
-  </item>
-  <item>
-    <title>Awards for Women in AI and Cybersecurity, 2026</title>
-    <link>https://iamjax.me/blog/ai-cybersecurity-awards-for-women/</link>
-    <guid isPermaLink="true">https://iamjax.me/blog/ai-cybersecurity-awards-for-women/</guid>
-    <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
-    <dc:creator>Jax Scott</dc:creator>
-    <description>A checked list of current awards, lists and scholarships for women in AI and cybersecurity, each linked to its official page, plus how to write a nomination.</description>
-    <category>Women in AI</category><category>Women in cybersecurity</category><category>AI awards for women</category><category>Cybersecurity awards</category><category>Scholarships</category><category>Nominations</category>
-    <content:encoded><![CDATA[<section class="card tldr">
-  <h2>The short version</h2>
-  <ul>
-    <li><b>Cybersecurity:</b> SC Media's Women in IT Security, the Most Inspiring Women in Cyber Awards, and the Cybersecurity Leader category of the Women in Tech and AI Awards.</li>
-    <li><b>AI:</b> the Women in AI (WAI) Awards in North America and Asia Pacific, and the VentureBeat Women in AI Awards.</li>
-    <li><b>Scholarships:</b> WiCyS conference scholarships and ESET's Women in Cybersecurity Scholarship.</li>
-    <li><b>Most cycles below have closed for this year.</b> Bookmark the official pages and write the nomination now, while the work is fresh.</li>
-  </ul>
-</section>
-
-<p>People search for "AI awards for women" and "top women in AI" because recognition opens doors: speaking slots, board seats, budget. I would rather you nominate someone than wait to be noticed. Here is where to do it.</p>
-<p>I only included programs I could confirm on the organizer's own site or announcement. Dates appear only where that official page states them. Programs change every year, so check the official page before you write.</p>
-
-<h2>Women in cybersecurity awards</h2>
-
-<h3>SC Media Women in IT Security</h3>
-<p>Run by CyberRisk Alliance and its news brand SC Media. The 2025 edition was the program's 12th year, with honorees in four categories: Cybersecurity Veterans, Power Players, Advocates and Women to Watch, chosen by a panel of judges, according to the <a href="https://www.cyberriskalliance.com/press-release/cyberrisk-alliance-announces-honorees-for-the-2025-women-in-it-security-program" rel="noopener">2025 honorees announcement</a>. Program news lives on the <a href="https://www.scworld.com/women-in-it-security" rel="noopener">SC Media Women in IT Security page</a>.</p>
-
-<h3>Most Inspiring Women in Cyber Awards</h3>
-<p>A UK program run through IT Security Guru. Nominations for the 2026 awards opened in November 2025, and the physical ceremony took place on February 26, 2026, per the <a href="https://www.itsecurityguru.org/2025/11/25/nominations-open-for-the-most-inspiring-women-in-cyber-awards-2026/" rel="noopener">official nominations announcement</a>. Watch the same site for the next cycle.</p>
-
-<h3>Women in Tech and AI Awards: Cybersecurity Leader of the Year</h3>
-<p>WomenTech Network runs a global, virtual awards program with a Cybersecurity Leader of the Year category and a Responsible AI Leader of the Year category. Its <a href="https://www.womentech.net/women-in-tech-ai-awards" rel="noopener">official awards page</a> lists a virtual ceremony on December 3, 2026. A participation fee applies per category, so read the terms first.</p>
-
-<h2>Women in AI awards</h2>
-
-<h3>Women in AI (WAI) Awards North America</h3>
-<p>Run by Women in AI for women working in AI in Canada, the US and Mexico. Self-nominations are accepted. The <a href="https://www.womeninai.co/waiawardsna" rel="noopener">official page</a> promotes the next edition in Toronto in June 2027 and has an expression of interest form. The <a href="https://www.womeninai.co/na-awards-category" rel="noopener">category list</a> includes Trailblazer, Executive Leader, Rising Star and the AI for Good Award (Responsible AI Leader of the Year).</p>
-
-<h3>Women in AI (WAI) Awards Asia Pacific</h3>
-<p>The same organization's APAC awards have a category called AI in Cybersecurity (Risk Management) and another called AI in Defence and Intelligence. The <a href="https://www.womeninai.co/waiawards2026apac" rel="noopener">2026 APAC page</a> lists applications as closed on June 21, 2026, with the awards night on September 3, 2026, in Sydney.</p>
-
-<h3>VentureBeat Women in AI Awards</h3>
-<p>The public submits nominees and VentureBeat picks winners in AI Entrepreneur, AI Research, AI Mentorship, Responsibility and Ethics of AI, and Rising Star. The seventh annual winners were <a href="https://venturebeat.com/ai/announcing-the-winners-of-venturebeats-7th-annual-women-in-ai-awards" rel="noopener">announced at VB Transform in San Francisco</a> in June 2025. Watch VentureBeat for the next call.</p>
-
-<h2>Scholarships worth nominating for</h2>
-
-<h3>WiCyS conference scholarships</h3>
-<p>Women in CyberSecurity (WiCyS) offers scholarships to its annual conference, covering registration, meals and two nights of shared lodging, less a $75 processing fee. Per the <a href="https://www.wicys.org/events/wicys-2027/wicys-2027-scholarships/" rel="noopener">WiCyS 2027 scholarships page</a>, applications for the March 17 to 19, 2027 conference in Denver closed on September 30, 2026.</p>
-
-<h3>ESET Women in Cybersecurity Scholarship</h3>
-<p>For US citizens or permanent residents studying STEM or a cybersecurity field at an accredited college. The <a href="https://www.eset.com/us/women-in-cybersecurity-scholarship/" rel="noopener">official page</a> says the 2026 season has wrapped up; that cycle's deadline was April 8, 2026.</p>
-
-<h2>How to write a nomination judges remember</h2>
-<ul>
-  <li><b>Lead with outcomes.</b> "Cut phishing losses" beats "passionate about security." Use numbers the nominee can stand behind.</li>
-  <li><b>Show who she lifted.</b> Most of these programs ask about mentoring and community. Name the people and programs.</li>
-  <li><b>Match the category.</b> Read the criteria and answer them in order. Judges score against the rubric, not the vibe.</li>
-  <li><b>Get her permission and her facts.</b> A nomination with a wrong title or date undercuts everything else.</li>
-  <li><b>Nominate yourself if the rules allow it.</b> Several do. Waiting to be noticed is not a strategy.</li>
-</ul>
-<p class="why"><b>My take:</b> Recognition is not vanity in this field. It is how the next person finds out someone like her does this work. If you know a woman doing serious AI security work, nominate her this cycle.</p>
-
-<h2>Sources</h2>
-<ul>
-  <li><a href="https://www.cyberriskalliance.com/press-release/cyberrisk-alliance-announces-honorees-for-the-2025-women-in-it-security-program" rel="noopener">CyberRisk Alliance: 2025 Women in IT Security honorees</a></li>
-  <li><a href="https://www.scworld.com/women-in-it-security" rel="noopener">SC Media: Women in IT Security</a></li>
-  <li><a href="https://www.itsecurityguru.org/2025/11/25/nominations-open-for-the-most-inspiring-women-in-cyber-awards-2026/" rel="noopener">IT Security Guru: Most Inspiring Women in Cyber Awards 2026 nominations</a></li>
-  <li><a href="https://www.womentech.net/women-in-tech-ai-awards" rel="noopener">WomenTech Network: Women in Tech and AI Awards 2026</a></li>
-  <li><a href="https://www.womeninai.co/waiawardsna" rel="noopener">Women in AI: WAI Awards North America</a> and <a href="https://www.womeninai.co/na-awards-category" rel="noopener">categories</a></li>
-  <li><a href="https://www.womeninai.co/waiawards2026apac" rel="noopener">Women in AI: WAI Awards 2026 APAC</a></li>
-  <li><a href="https://venturebeat.com/ai/announcing-the-winners-of-venturebeats-7th-annual-women-in-ai-awards" rel="noopener">VentureBeat: 7th annual Women in AI Awards winners</a></li>
-  <li><a href="https://www.wicys.org/events/wicys-2027/wicys-2027-scholarships/" rel="noopener">WiCyS 2027 scholarships</a></li>
-  <li><a href="https://www.eset.com/us/women-in-cybersecurity-scholarship/" rel="noopener">ESET Women in Cybersecurity Scholarship</a></li>
 </ul>]]></content:encoded>
   </item>
 </channel>

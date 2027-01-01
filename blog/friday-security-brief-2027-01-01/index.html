@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jax-motion')==='paused')document.documentElement.classList.add('motion-paused')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friday Security Brief: Trellix HX and PaperCut Exploited, AI Agents Hack Uzbekistan, Wyoming Emergency | Jax Scott</title>
+<meta name="description" content="The week of Jan 1, 2027: CISA adds Trellix HX Console (CVE-2026-13403), PaperCut NG/MF (CVE-2026-94182, CVE-2026-160619) and SonicWall SMA1000 (CVE-2026-152654) to its exploited list, AI agents breach dozens of systems in Uzbekistan, and Wyoming declares a cyber emergency.">
+<link rel="canonical" href="https://iamjax.me/blog/friday-security-brief-2027-01-01/">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Friday Security Brief: Trellix HX and PaperCut Exploited, AI Agents Hack Uzbekistan, Wyoming Emergency | Jax Scott">
+<meta property="og:description" content="The week of Jan 1, 2027: CISA adds Trellix HX Console (CVE-2026-13403), PaperCut NG/MF (CVE-2026-94182, CVE-2026-160619) and SonicWall SMA1000 (CVE-2026-152654) to its exploited list, AI agents breach dozens of systems in Uzbekistan, and Wyoming declares a cyber emergency.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://iamjax.me/blog/friday-security-brief-2027-01-01/">
+<meta property="og:image" content="https://iamjax.me/assets/img/og-jax-scott.jpg">
+<meta property="og:image:alt" content="Jax Scott, AI security keynote speaker">
+<meta property="og:site_name" content="Jax Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@the_Zaraai">
+<link rel="alternate" type="application/rss+xml" title="Security Briefs and Guides by Jax Scott" href="https://iamjax.me/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8b96a'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='url(%23g)'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="article:published_time" content="2027-01-01"><meta name="author" content="Jax Scott"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Friday Security Brief: Trellix HX and PaperCut Exploited, AI Agents Hack Uzbekistan, Wyoming Emergency", "description": "The week of Jan 1, 2027: CISA adds Trellix HX Console (CVE-2026-13403), PaperCut NG/MF (CVE-2026-94182, CVE-2026-160619) and SonicWall SMA1000 (CVE-2026-152654) to its exploited list, AI agents breach dozens of systems in Uzbekistan, and Wyoming declares a cyber emergency.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": "https://iamjax.me/blog/friday-security-brief-2027-01-01/", "url": "https://iamjax.me/blog/friday-security-brief-2027-01-01/", "image": "https://iamjax.me/assets/img/og-jax-scott.jpg", "keywords": "CISA KEV, Trellix HX, PaperCut, SonicWall SMA1000, Agentic AI, AI security, Post-quantum cryptography, Coinbase", "about": [{"@type": "Thing", "name": "CISA KEV"}, {"@type": "Thing", "name": "Trellix HX"}, {"@type": "Thing", "name": "PaperCut"}, {"@type": "Thing", "name": "SonicWall SMA1000"}, {"@type": "Thing", "name": "Agentic AI"}, {"@type": "Thing", "name": "AI security"}, {"@type": "Thing", "name": "Post-quantum cryptography"}, {"@type": "Thing", "name": "Coinbase"}], "inLanguage": "en-US", "isPartOf": {"@type": "Blog", "name": "Security Briefs and Guides", "url": "https://iamjax.me/blog/"}, "author": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/", "jobTitle": "AI Security Keynote Speaker and Founder of TheZaraAI", "worksFor": {"@type": "Organization", "name": "TheZaraAI", "url": "https://thezaraai.com"}}, "publisher": {"@type": "Person", "@id": "https://iamjax.me/#jax", "name": "Jax Scott", "url": "https://iamjax.me/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamjax.me/"}, {"@type": "ListItem", "position": 2, "name": "Security Briefs and Guides", "item": "https://iamjax.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "Friday Security Brief: Trellix HX and PaperCut Exploited, AI Agents Hack Uzbekistan, Wyoming Emergency", "item": "https://iamjax.me/blog/friday-security-brief-2027-01-01/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="mesh" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><span class="dot"></span>Jax Scott</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#talks">Talks</a></li>
+    <li><a href="/speaker/">Speaker Kit</a></li>
+    <li><a href="/blog/">Security Brief</a></li>
+    <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="/#book">Book Jax</a>
+</nav>
+<header class="article-hero wrap" style="max-width:760px">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Security Briefs and Guides</a></p>
+  <p class="kicker">Security Briefs and Guides &middot; <time datetime="2027-01-01">January 1, 2027</time></p>
+  <h1>Friday Security Brief: Trellix HX and PaperCut Exploited, AI Agents Hack Uzbekistan, Wyoming Emergency</h1>
+  <div class="byline"><img src="/assets/img/jax-scott-headshot-640.webp" alt="" width="44" height="44">
+    <span>By <b style="color:var(--ink)">Jax Scott</b>, former Special Operations cyber warrant officer and founder of TheZaraAI</span></div>
+</header>
+<main id="main" tabindex="-1" class="article">
+<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Trellix HX Console</b> has three chainable flaws on CISA's exploited list (CVE-2026-13403, CVE-2026-107101, CVE-2026-107105). CISA's deadline is January 2.</li>
+    <li><b>PaperCut NG/MF</b> had four flaws added, including CVE-2026-94182 and CVE-2026-160619. Upgrade to 26.0.8 or 25.0.15.</li>
+    <li><b>SonicWall SMA1000</b> has an exploited authentication bypass in the management REST API (CVE-2026-152654).</li>
+    <li><b>AI agents breached dozens of systems</b> in Uzbekistan in a campaign Group-IB tracks as CaravanCrawler.</li>
+    <li><b>Wyoming</b> became the fourth US state to declare a cyber emergency in December.</li>
+  </ul>
+</section>
+
+<h2>Patch this week</h2>
+
+<h3>Trellix HX Console: CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105</h3>
+<p>CISA added all three to its <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">Known Exploited Vulnerabilities catalog</a> on December 30, with a due date of January 2. CVE-2026-13403 is a server-side request forgery flaw in an unauthenticated PDF generation endpoint that permits arbitrary command execution. CVE-2026-107101 is an authentication bypass caused by improper Host header validation. CVE-2026-107105 is an authentication bypass that lets an unauthenticated attacker upload arbitrary files to the security-content update directory. CISA says the three can be chained. <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">Security Affairs reports</a> that Trellix confirmed a zero-day attack chain against internet-facing HX appliances on December 5, and that no threat actor has been attributed.</p>
+<p class="why"><b>My take:</b> This is a security tool that sits deep inside the network, and it is the thing being attacked. If an HX appliance faces the internet, treat patching and a compromise check as one job, not two.</p>
+
+<h3>PaperCut NG/MF: CVE-2026-94182 and CVE-2026-160619</h3>
+<p>CISA added four PaperCut entries to KEV on December 30. Two of them, CVE-2026-94182 and CVE-2026-160619, are due January 2. The first is a weak authentication flaw in Release Station XML-RPC that can let an unauthenticated remote attacker obtain a valid authentication token. The second is a deserialization flaw in PaperCut MF that can let an attacker who can place a crafted file in a sensitive location execute code with Application Server privileges. According to <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">Security Affairs</a>, PaperCut said attacks on internet-facing servers used chains of up to four vulnerabilities and affected a small number of servers. PaperCut recommends 26.0.8 or 25.0.15, and there are no fixes for version 24 or earlier.</p>
+<p class="why"><b>My take:</b> If you still run PaperCut 24 or older, there is no patch to apply. Plan the upgrade, and until then keep the server off the internet.</p>
+
+<h3>SonicWall SMA1000: CVE-2026-152654</h3>
+<p>Added to KEV on December 28, with a due date of December 31. Per CISA's entry, it is an authentication bypass in the management console REST API. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings, and when SSH is reachable, exploitation may enable takeover of the underlying operating system. The vendor advisory is <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener">SNWLID-2026-0024</a>.</p>
+<p class="why"><b>My take:</b> The due date has already passed. Management interfaces should never be reachable from the open internet, so check that first, then apply the vendor fix.</p>
+
+<h2>AI security</h2>
+
+<h3>AI agents breached dozens of systems in Uzbekistan</h3>
+<p><a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" rel="noopener">The Record reports</a> on a Group-IB report about a hacker it tracks as CaravanCrawler. The campaign took place in October and reportedly took about 16 hours. Records in a publicly accessible directory on the hacker's server showed the AI agents logged access to 37 systems, one of which was later identified as a honeypot. Targets included government agencies, financial institutions and telecom companies. The exploited vulnerabilities were already public, and access also came through default passwords, leaked credentials and unauthenticated services. The agents reportedly declined to use stolen credentials against banking and government sites, but the operator redirected them to Microsoft Exchange servers and the intrusions continued.</p>
+<p class="why"><b>My take:</b> Nothing here was new. The agents used known bugs and weak passwords, just faster and at scale. Basic hygiene is now your AI defense.</p>
+
+<h3>US agencies name four cryptographic algorithms to upgrade, citing AI</h3>
+<p><a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" rel="noopener">The Record reports</a> that the NSA, the Office of the Director of National Intelligence, the National Cyber Director, CISA and NIST named four algorithm families that need upgrades: DSA, Diffie-Hellman groups, elliptic curve pairing-based cryptography, and cryptography based on prime field elliptic curves. Officials said the alert does not reflect a newly worsening situation, and the article says they did not say whether adversaries have broken the named algorithms. No migration deadlines were set.</p>
+<p class="why"><b>My take:</b> Start an inventory of where these algorithms live in your systems and vendors. You will need that list whatever guidance follows.</p>
+
+<h2>Incidents</h2>
+
+<h3>Coinbase loses $84 million on Christmas Day</h3>
+<p><a href="https://therecord.media/coinbase-crypto-theft-cyberattack" rel="noopener">The Record reports</a> that blockchain security experts saw $84.11 million withdrawn from Coinbase hot wallets to 38 outside wallets on December 25, mostly in USDC. CISO Jeff Lunglhofer said a deposit processing bug was exploited to take a small amount of the company's corporate cash, that customer funds were not affected, and that the bug has been patched. The article does not identify who was responsible.</p>
+
+<h3>Wyoming declares a state of emergency</h3>
+<p><a href="https://therecord.media/wyoming-state-government-cyberattacks" rel="noopener">The Record reports</a> that Gov. Mark Gordon declared an emergency, making Wyoming the fourth state to do so amid a wave of intrusions. The incidents began December 8, when vendor CGI took systems offline after detecting suspicious activity in its data center. On December 9, CrowdStrike notified the state of a "mass exploitation event" affecting state servers, and two more incidents followed on December 20 and 25. Gordon said some personal information has been taken, and the investigation is still in its discovery phase. The state's technology director called the latest two attacks "very sophisticated" and AI-assisted. The article says that claim is not independently verified, and it does not name the attackers.</p>
+<p class="why"><b>My take:</b> A vendor data center and state web servers were hit within weeks of each other. Ask your vendors which of your systems they host, and whether they would tell you first.</p>
+
+<h2>What I would do on Monday</h2>
+<ol>
+  <li>Find every Trellix HX appliance, apply the vendor fixes, and request indicators of compromise from Trellix.</li>
+  <li>Upgrade PaperCut to 26.0.8 or 25.0.15, and move any server on version 24 or earlier off the internet.</li>
+  <li>Confirm no SonicWall SMA1000 management interface is internet-facing, then apply the vendor fix.</li>
+  <li>Sweep for default passwords and leaked credentials on internet-facing services.</li>
+  <li>Start a cryptography inventory covering the four algorithm families the agencies named.</li>
+</ol>
+
+<hr>
+<h2>Sources</h2>
+<ul class="sources">
+  <li>CISA, <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">Known Exploited Vulnerabilities Catalog</a> (entries added Dec 28 and Dec 30, 2026)</li>
+  <li>Security Affairs, <a href="https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener">CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog</a> (Dec 31, 2026)</li>
+  <li>SonicWall, <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" rel="noopener">SNWLID-2026-0024</a> (advisory referenced in the KEV entry)</li>
+  <li>The Record, <a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" rel="noopener">AI agents breached dozens of systems in Uzbekistan hacking campaign</a> (Dec 30, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" rel="noopener">Intelligence and security agencies specify four cryptographic algorithms that need upgrades now</a> (Dec 30, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/coinbase-crypto-theft-cyberattack" rel="noopener">Coinbase confirms security incident after $84 million stolen on Christmas Day</a> (Dec 28, 2026)</li>
+  <li>The Record, <a href="https://therecord.media/wyoming-state-government-cyberattacks" rel="noopener">Wyoming becomes the latest state to declare a state of emergency after a series of cyber intrusions</a> (Dec 29, 2026)</li>
+</ul>
+<ul class="tags"><li>CISA KEV</li><li>Trellix HX</li><li>PaperCut</li><li>SonicWall SMA1000</li><li>Agentic AI</li><li>AI security</li><li>Post-quantum cryptography</li><li>Coinbase</li></ul>
+<div class="card cta-box">
+  <p class="kicker">Need this in front of your team?</p>
+  <p style="font-size:1.15rem;color:var(--ink)">I brief boards, security teams and conference stages on exactly this kind of threat. For hands-on help securing your AI, my team at TheZaraAI does the work.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="/#book">Book Jax to speak</a><a class="btn btn-ghost" href="https://thezaraai.com" rel="noopener">Visit TheZaraAI &#8599;</a></div>
+</div>
+<p style="margin-top:2rem"><a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h-2a7 7 0 0 0-7-7v-2zm0-7a16 16 0 0 1 16 16h-2A14 14 0 0 0 4 6V4zm2 13a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Subscribe to the Security Briefs and Guides RSS feed</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Jax Scott</h3><p style="color:var(--muted);max-width:34ch;margin:0">AI security keynote speaker, former Special Operations cyber warrant officer, founder of TheZaraAI.</p></div>
+      <div><h3>Work</h3><ul>
+        <li><a href="https://thezaraai.com" rel="noopener">TheZaraAI.com</a></li>
+        <li><a href="/#book">Book a keynote</a></li>
+        <li><a href="/speaker/">Speaker kit and bios</a></li>
+        <li><a href="/women-in-ai-security/">Women in AI security</a></li>
+        <li><a href="/#talks">Talks</a></li></ul></div>
+      <div><h3>Read + listen</h3><ul>
+        <li><a href="/blog/">Friday Security Brief</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/#podcast">2 Cyber Chicks</a></li>
+        <li><a href="https://medium.com/@the_zaraai" rel="noopener">Medium</a></li></ul></div>
+      <div><h3>Elsewhere</h3><ul>
+        <li><a href="https://www.linkedin.com/in/iamjax" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@thezaraai" rel="noopener me">YouTube</a></li>
+        <li><a href="https://thezaraai.substack.com/" rel="noopener me">Substack</a></li>
+        <li><a href="https://instagram.com/the_Zaraai" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/the_Zaraai" rel="noopener">X</a></li>
+        <li><a href="/legal/privacy.html">Privacy</a></li>
+        <li><a href="/legal/terms.html">Terms</a></li>
+        <li><a href="/legal/accessibility.html">Accessibility</a></li>
+        <li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    </div>
+    <p class="big grad">IAMJAX.ME</p>
+    <p class="copy">&copy; <span data-year>2026</span> Jax Scott. Speaking enquiries: <a href="mailto:jax@thezaraai.com">jax@thezaraai.com</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
