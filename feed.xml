@@ -6,8 +6,73 @@
   <atom:link href="https://iamjax.me/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The Friday Security Brief, a weekly plain-English read on the security and AI threats that mattered, plus guides and essays, from Jax Scott, former Special Operations cyber warrant officer and founder of TheZaraAI.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 12:00:00 +0000</lastBuildDate>
   <image><url>https://iamjax.me/assets/img/og-jax-scott.jpg</url><title>Security Briefs and Guides by Jax Scott</title><link>https://iamjax.me/blog/</link></image>
+  <item>
+    <title>Women in Cybersecurity Leadership: What the Numbers Say</title>
+    <link>https://iamjax.me/blog/women-in-cybersecurity-leadership-numbers/</link>
+    <guid isPermaLink="true">https://iamjax.me/blog/women-in-cybersecurity-leadership-numbers/</guid>
+    <pubDate>Sat, 02 Jan 2027 12:00:00 +0000</pubDate>
+    <dc:creator>Jax Scott</dc:creator>
+    <description>Women are about 22% of security teams, and 24% of junior women say they rarely or never see women leading. What ISC2&#x27;s data says and what to do.</description>
+    <category>Women in cybersecurity leadership</category><category>Women in cybersecurity</category><category>Women leaders in AI security</category><category>ISC2</category><category>Sponsorship</category><category>Cybersecurity leadership</category>
+    <content:encoded><![CDATA[<section class="card tldr">
+  <h2>The short version</h2>
+  <ul>
+    <li><b>The base:</b> women account for 22% of security teams on average, according to <a href="https://www.isc2.org/insights/2025/03/women-comprise-22-percent-of-the-cybersecurity-workforce" rel="noopener">ISC2 data published March 6, 2025</a>.</li>
+    <li><b>The view from the bottom:</b> 24% of women in entry and junior roles say they rarely or never see women in leadership or technical positions, per <a href="https://www.isc2.org/Insights/2026/03/isc2-women-in-cybersecurity-study-workplace-ai-skills" rel="noopener">ISC2's March 9, 2026 study</a>.</li>
+    <li><b>The blind spot:</b> 42% of men in that study said they were unaware of any significant barriers for women. 17% of women said the same.</li>
+    <li><b>The opening:</b> a larger share of women than men reported "significant" knowledge of AI and machine learning.</li>
+  </ul>
+</section>
+
+<p>Women make up about a fifth of cybersecurity teams, and nearly a quarter of women in junior roles say they rarely or never see women in leadership or technical positions. I know of no clean public count of women in cybersecurity leadership. The best public data is ISC2's yearly workforce study. My reading of it: women are in these roles, and the gaps are in who can see them and who is backing them.</p>
+
+<h2>How many women are in cybersecurity leadership?</h2>
+<p>There is no census, so be careful with any single number. Here is what ISC2 has published.</p>
+<ul>
+  <li><b>Share of teams:</b> respondents to ISC2's 2024 study said women account for 22% of security teams on average. 16% said their team had no women at all.</li>
+  <li><b>Roles held:</b> in the same study, 55% of the women who responded were in managerial or higher positions, including 7% in C-suite roles. That describes the women who answered the survey. It is not a share of all leaders.</li>
+  <li><b>A year later:</b> in the study ISC2 published in March 2026, with 16,029 participants of whom 2,603 were women, 14% said their security team had no women. ISC2 notes these are individual perceptions and "not representative of global gender distribution in cybersecurity."</li>
+</ul>
+
+<h2>Who actually sees women leading?</h2>
+<p>This is the finding I keep coming back to. In the 2026 study, 83% of all participants said they see women in leadership or technical roles in their organization. Then it splits by seniority:</p>
+<table>
+  <thead><tr><th scope="col">Who was asked</th><th scope="col">What they reported</th></tr></thead>
+  <tbody>
+    <tr><td>Women in C-suite and executive roles</td><td>71% see women in both leadership and technical roles</td></tr>
+    <tr><td>Men in C-suite and executive roles</td><td>57% see the same</td></tr>
+    <tr><td>Women in entry and junior roles</td><td>24% rarely or never see women in leadership or technical positions</td></tr>
+    <tr><td>Men in entry and junior roles</td><td>15% rarely or never see them</td></tr>
+  </tbody>
+</table>
+<p>The women at the top can see each other. The women at the bottom often cannot see them at all.</p>
+
+<h2>What holds women back from leadership?</h2>
+<ul>
+  <li><b>Pay and promotion:</b> 34% of women said pay or promotion inequity has prevented women from moving forward. 19% of men agreed.</li>
+  <li><b>Caregiving:</b> 45% of women named work-life balance and caregiving demands as the top challenge for women in the field, against 29% of men.</li>
+  <li><b>Sponsorship:</b> 40% of women reported access to structured formal mentorship and 32% reported sponsorship from leadership.</li>
+</ul>
+<p class="why"><b>My take:</b> I was Deputy CISO and VP of Cybersecurity at Pearson, and the number that worries me most is the 42% of men who see no barriers. You cannot fix what you do not believe is there. The number that gives me hope is the AI one: 27% of women in the study reported "significant" knowledge of AI and machine learning, against 17% of men. AI security leadership roles are being defined right now. Women are showing up prepared for them.</p>
+
+<h2>What can a security leader do this quarter?</h2>
+<ol>
+  <li><b>Sponsor, in public.</b> Mentoring is advice. Sponsoring is saying a name in the room where promotions are decided.</li>
+  <li><b>Put senior women in front of junior staff.</b> The data says the juniors are not seeing them.</li>
+  <li><b>Look at who gets the AI projects.</b> Those projects are where the next leaders come from.</li>
+  <li><b>Check your own pay and promotion data</b> before someone else does.</li>
+</ol>
+<p>For names to learn from, see my list of <a href="/blog/women-in-ai-security-to-follow/">women leading AI security</a>, and more on why I care about this on my <a href="/women-in-ai-security/">women in AI security</a> page.</p>
+<p>Who was the first woman you saw leading a security team, and how far into your career were you?</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.isc2.org/Insights/2026/03/isc2-women-in-cybersecurity-study-workplace-ai-skills" rel="noopener">ISC2: Study Reveals Women in Cybersecurity Workplace Perceptions, AI Skills Preparation (March 9, 2026)</a></li>
+  <li><a href="https://www.isc2.org/insights/2025/03/women-comprise-22-percent-of-the-cybersecurity-workforce" rel="noopener">ISC2: Survey: Women Comprise 22% of the Cybersecurity Workforce (March 6, 2025)</a></li>
+</ul>]]></content:encoded>
+  </item>
   <item>
     <title>OpenAI&#x27;s Agent Incident: An Override Nobody Reviewed</title>
     <link>https://iamjax.me/blog/openai-agent-override-human-review/</link>
@@ -1769,70 +1834,6 @@
 <ul>
   <li><a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" rel="noopener">NIST AI Risk Management Framework, Section 5: AI RMF Core (GOVERN 3.1, MAP 1.2)</a></li>
   <li><a href="https://www.isc2.org/Insights/2026/03/isc2-women-in-cybersecurity-study-workplace-ai-skills" rel="noopener">ISC2: Women in Cybersecurity workplace perceptions and AI skills (March 9, 2026)</a></li>
-</ul>]]></content:encoded>
-  </item>
-  <item>
-    <title>Deepfake CEO Fraud: What to Train Teams For</title>
-    <link>https://iamjax.me/blog/deepfake-fraud-executive-training/</link>
-    <guid isPermaLink="true">https://iamjax.me/blog/deepfake-fraud-executive-training/</guid>
-    <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
-    <dc:creator>Jax Scott</dc:creator>
-    <description>Deepfake CEO fraud is real: a $25 million video call, a WPP CEO impersonation, FBI and FinCEN warnings. The six scenarios to train for and the controls that hold.</description>
-    <category>Deepfake fraud</category><category>Deepfake CEO fraud</category><category>Deepfake awareness training</category><category>Business email compromise</category><category>Voice cloning</category><category>Social engineering</category>
-    <content:encoded><![CDATA[<section class="card tldr">
-  <h2>The short version</h2>
-  <ul>
-    <li><b>This is not hypothetical.</b> An Arup employee <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" rel="noopener">paid out about $25 million</a> after a video call where the "CFO" and colleagues were deepfakes.</li>
-    <li><b>The FBI counted more than 22,000 AI-related complaints in 2025</b>, with adjusted losses over $893 million, in its <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">2025 Internet Crime Report</a>.</li>
-    <li><b>Detection by eye is not a control.</b> The FBI says AI-generated content <a href="https://www.ic3.gov/PSA/2025/PSA250515" rel="noopener">is often difficult to identify</a>. Train the process, not the eyeballs.</li>
-    <li><b>The fix is boring:</b> call back on a number you already have, require two people for money, and make it safe to say no to the boss.</li>
-  </ul>
-</section>
-
-<h2>What is actually happening</h2>
-
-<h3>A whole video call, faked</h3>
-<p>In 2024, engineering firm Arup confirmed that an employee in its Hong Kong office joined a video call in which the people who appeared to be the chief financial officer and several colleagues were AI-generated fakes. The employee made 15 transfers totaling about $25.6 million, <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" rel="noopener">Fortune reported</a>.</p>
-
-<h3>A CEO impersonation that failed</h3>
-<p>Fraudsters set up a WhatsApp account with WPP CEO Mark Read's public photo and used it to arrange a Microsoft Teams meeting. In the meeting they used a voice clone and YouTube footage of another senior executive, and impersonated Read through the chat window, <a href="https://www.theguardian.com/technology/article/2024/may/10/ceo-wpp-deepfake-scam" rel="noopener">The Guardian reported</a>. They asked an agency leader to set up a new business. It failed, and WPP credited the vigilance of its people.</p>
-
-<h3>What the FBI and FinCEN say</h3>
-<p>The FBI warned in December 2024 that criminals <a href="https://www.ic3.gov/PSA/2024/PSA241203" rel="noopener">generate video for real-time chats with supposed company executives</a> and use cloned voices to request money. In May 2025 it warned of <a href="https://www.ic3.gov/PSA/2025/PSA250515" rel="noopener">text and AI-generated voice messages impersonating senior US officials</a>, often paired with a request to move to another messaging platform.</p>
-<p>The FBI's <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">2025 Internet Crime Report</a> recorded 22,364 complaints with AI-related information and adjusted losses above $893 million. Business email compromise alone drew 24,768 complaints and about $3.05 billion in reported losses; the FBI notes that not all BEC is AI-enabled, but businesses reported more than $30 million lost to BEC involving AI.</p>
-<p>FinCEN's <a href="https://fincen.gov/system/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf" rel="noopener">November 2024 alert</a> says criminals have reportedly impersonated executives to instruct staff to send large payments. Its red flags for banks verifying customers include a third-party webcam plugin during a live check, sudden "technical glitches" that push a switch to another channel, and refusal to use multifactor authentication.</p>
-
-<h2>Six scenarios to train for</h2>
-<ol>
-  <li><b>The urgent video call.</b> A senior leader, and maybe others you know, on camera asking for a confidential transfer today.</li>
-  <li><b>The voice note.</b> A short message in the CEO's voice: "Call me on this number, it's urgent."</li>
-  <li><b>The channel switch.</b> "Let's move this to WhatsApp" or "my camera is broken, use the chat." The FBI warns about the move to another platform, and a version of this shows up in FinCEN's red flags.</li>
-  <li><b>The secret deal.</b> An acquisition or payment no one else can know about. Secrecy is the tell, because it stops you from checking.</li>
-  <li><b>The bank detail change.</b> A known vendor or executive asks to pay a new account. This is classic BEC with a better voice.</li>
-  <li><b>The fake candidate.</b> The FBI's <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">2025 Internet Crime Report</a> describes interviews where lip movement and audio do not line up, with the goal of getting onto the network.</li>
-</ol>
-
-<h2>Controls that beat a perfect fake</h2>
-<ul>
-  <li><b>Call back on a number you already have.</b> Never on the number, link or meeting in the request. The FBI gives the same advice.</li>
-  <li><b>Two people for money and access.</b> No single person can move funds or change bank details on a call or chat alone.</li>
-  <li><b>Agree on a verification phrase.</b> The FBI recommends a secret word for families; executive teams can do the same for high-risk requests.</li>
-  <li><b>Phishing-resistant MFA.</b> FinCEN names it as a best practice for identity checks. Never read a code to anyone.</li>
-  <li><b>No exceptions for rank.</b> Put it in writing: anyone can pause a request from the CEO to verify it, and will be thanked for it.</li>
-</ul>
-<p class="why"><b>My take:</b> Most deepfake training teaches people to spot a glitchy face. That is a losing game. The winning move is a process that does not care how real the voice sounds. If your CFO cannot be talked into a transfer by the real CEO on a call without a callback, a fake one will not get far either.</p>
-
-<h2>How to run the drill</h2>
-<p>Pick the three teams that move money or grant access: finance, HR and the executive assistants. Walk them through each scenario above, then run one live, announced exercise per quarter. Measure one thing: did they verify out of band before acting? Fix the process wherever the answer is no. My <a href="/speaker/">Deepfake Defense workshop</a> is hands-on training for exactly these teams.</p>
-
-<h2>Sources</h2>
-<ul>
-  <li><a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" rel="noopener">Fortune: Arup revealed as victim of $25 million deepfake scam</a></li>
-  <li><a href="https://www.theguardian.com/technology/article/2024/may/10/ceo-wpp-deepfake-scam" rel="noopener">The Guardian: CEO of world's biggest ad firm targeted by deepfake scam</a></li>
-  <li><a href="https://www.ic3.gov/PSA/2024/PSA241203" rel="noopener">FBI IC3 PSA I-120324: Criminals use generative AI to facilitate financial fraud</a></li>
-  <li><a href="https://www.ic3.gov/PSA/2025/PSA250515" rel="noopener">FBI IC3 PSA I-051525: Senior US officials impersonated in malicious messaging campaign</a></li>
-  <li><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI IC3 2025 Internet Crime Report</a></li>
-  <li><a href="https://fincen.gov/system/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf" rel="noopener">FinCEN Alert FIN-2024-Alert004 on deepfake media fraud</a></li>
 </ul>]]></content:encoded>
   </item>
 </channel>
